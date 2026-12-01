@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowDownToLine } from "lucide-react";
 import { ReactComponent as BrandMark } from "../assets/gm-logo.svg";
-import Refraction from "./Refraction";
+import Portrait from "./Portrait";
 import { personalInfo } from "../data/mock";
 import { useMobileLayout, useStaticMotion } from "../hooks/useStaticMotion";
 
@@ -15,8 +15,7 @@ export default function Hero({ onDownloadResume }) {
   const hero = useRef(null);
   const staticMotion = useStaticMotion();
   const mobile = useMobileLayout();
-  const [opening, setOpening] = useState(() => !staticMotion && !hasOpened &&
-    !window.location.hash && window.scrollY === 0);
+  const [opening, setOpening] = useState(() => !staticMotion && !hasOpened && !window.location.hash);
 
   useLayoutEffect(() => {
     hasOpened = true;
@@ -26,6 +25,9 @@ export default function Hero({ onDownloadResume }) {
       return;
     }
 
+    const restoration = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    window.scrollTo({ top: 0, behavior: "instant" });
     const section = hero.current;
     const bounds = section.getBoundingClientRect();
     const anchors = section.querySelectorAll(".name-anchor");
@@ -43,19 +45,17 @@ export default function Hero({ onDownloadResume }) {
 
     const finish = () => setOpening(false);
     const viewportWidth = window.innerWidth;
-    const skipOnScroll = () => { if (window.scrollY !== 0) finish(); };
     const skipOnResize = () => { if (window.innerWidth !== viewportWidth) finish(); };
-    const interrupts = { pointerdown: finish, keydown: finish, scroll: skipOnScroll, resize: skipOnResize };
+    const interrupts = { pointerdown: finish, keydown: finish, wheel: finish, resize: skipOnResize };
     Object.entries(interrupts).forEach(([type, handler]) => window.addEventListener(type, handler, { passive: true }));
-    const timer = window.setTimeout(finish, 1700);
     return () => {
-      clearTimeout(timer);
+      window.history.scrollRestoration = restoration;
       Object.entries(interrupts).forEach(([type, handler]) => window.removeEventListener(type, handler));
     };
   }, [opening, staticMotion]);
 
   return (
-    <section ref={hero} className={mobile ? "folio-hero folio-hero-text-only" : "folio-hero"} data-opening={opening || undefined} aria-labelledby="intro-name">
+    <section ref={hero} className={mobile ? "folio-hero folio-hero-stacked" : "folio-hero"} data-opening={opening || undefined} aria-labelledby="intro-name">
       <div className="intro-copy">
         <p className="folio-meta">{personalInfo.currentRole}</p>
         <h1 id="intro-name" aria-label="Gunvanth Madabattula">
@@ -66,7 +66,9 @@ export default function Hero({ onDownloadResume }) {
                   {opening && <BrandMark className="name-facet" viewBox={`${start} 0 ${width} 58`} focusable="false" />}
                   <span className="name-letter">{word[0]}</span>
                 </span>
-              </span><span className="name-rest">{word.slice(1)}</span>
+              </span><span className="name-rest" onAnimationEnd={(event) => {
+                if (word === "Madabattula" && event.animationName === "reveal-name") setOpening(false);
+              }}>{word.slice(1)}</span>
             </span>
           ))}
         </h1>
@@ -76,7 +78,7 @@ export default function Hero({ onDownloadResume }) {
           <button className="folio-link" onClick={onDownloadResume}>Résumé <ArrowDownToLine size={14} /></button>
         </div>
       </div>
-      {!mobile && <Refraction />}
+      <Portrait opening={opening} staticMotion={staticMotion} />
     </section>
   );
 }

@@ -34,7 +34,36 @@
   min-height: calc(100svh - var(--folio-nav-height));
   padding: clamp(26px, 4vh, 60px) var(--folio-gutter);
 }
-.folio-hero-text-only { grid-template-columns: 1fr; align-content: center; }
+.hero-portrait {
+  filter: grayscale(1);
+  position: relative;
+  justify-self: center;
+  width: min(100%, 58svh, 540px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+.hero-portrait :is(svg, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.folio-hero-stacked {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "name" "portrait" "role" "bio" "actions";
+  align-content: center;
+  row-gap: 0;
+}
+.folio-hero-stacked .intro-copy { display: contents; }
+.folio-hero-stacked h1 { grid-area: name; }
+.folio-hero-stacked .hero-portrait {
+  grid-area: portrait;
+  justify-self: center;
+  width: min(78vw, 42svh, 370px);
+  margin-top: calc(-1 * clamp(26px, 8.2vw, 44px));
+  transform: scale(1.09);
+  transform-origin: 50% 65%;
+  z-index: 1;
+  pointer-events: none;
+}
+.folio-hero-stacked .folio-meta { grid-area: role; margin: 10px 0 0; }
+.folio-hero-stacked .intro-text { grid-area: bio; }
+.folio-hero-stacked .intro-actions { grid-area: actions; }
 .folio-meta, .project-domain, .refraction figcaption { font: 500 13px/1.35 "Barlow", Arial, sans-serif; }
 .folio-meta { margin-bottom: clamp(20px, 3.4vh, 42px); }
 .intro-copy h1, .folio-section-head h2, .about-section > h2, .contact-section h2, .detail-title {

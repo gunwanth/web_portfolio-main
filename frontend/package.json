@@ -61,9 +61,10 @@
         "zod": "^3.24.4"
     },
     "scripts": {
-        "test": "craco test",
+        "dev": "craco start",
+        "start": "craco start",
         "build": "craco build",
-        "start": "craco start"
+        "test": "craco test"
     },
     "proxy": "http://127.0.0.1:8000",
     "browserslist": {

@@ -82,9 +82,9 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
               {/* Compact Dropdown View Switcher */}
-              <div className="flex items-center gap-2">
+              <label className="flex w-full min-w-0 max-w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
                 <span
                   className="text-xs font-mono"
                   style={{ color: "var(--pf-text-muted)" }}
@@ -94,7 +94,7 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
                 <select
                   value={activeTabId}
                   onChange={(e) => setActiveTabId(e.target.value)}
-                  className="pf-select"
+                  className="pf-select w-full min-w-0 max-w-full sm:w-auto"
                   aria-label="Select Engineering Wiki Section"
                 >
                   {engineeringWiki.tabs.map((tab) => (
@@ -103,7 +103,7 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
                     </option>
                   ))}
                 </select>
-              </div>
+              </label>
 
               <button
                 onClick={handleCopyNotionMarkdown}
