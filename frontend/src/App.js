@@ -31,7 +31,8 @@ const BACKEND_URL = (process.env.REACT_APP_BACKEND_URL || "").trim();
 function App() {
   const [activeThemeId, setActiveThemeId] = useState(() => {
     if (typeof window !== "undefined") {
-      return localStorage.getItem("pf_color_context_v2") || "clinical-paper";
+      const savedTheme = localStorage.getItem("pf_color_context_v2");
+      return ["aligno-copper", "neural-slate", "quantized-sage", "ink"].includes(savedTheme) ? "ink" : "clinical-paper";
     }
     return "clinical-paper";
   });

@@ -51,59 +51,18 @@
     --radius: 0.75rem;
   }
 
-  /* Theme Context 2: Neural Slate (Enterprise Cobalt & Cyan) */
-  [data-theme="neural-slate"] {
-    --pf-canvas: #070a12;
-    --pf-canvas-alt: #0b101d;
-    --pf-surface: #0f1626;
-    --pf-surface-raised: #162036;
-    --pf-surface-glass: rgba(11, 16, 29, 0.85);
-    --pf-border: rgba(148, 163, 184, 0.13);
-    --pf-border-strong: rgba(96, 165, 250, 0.48);
-    --pf-grid-line: rgba(148, 163, 184, 0.07);
-    --pf-text-primary: #f8fafc;
-    --pf-text-secondary: #cbd5e1;
-    --pf-text-muted: #7c8ba1;
-    --pf-accent: #60a5fa;
-    --pf-accent-secondary: #38bdf8;
-    --pf-accent-subtle: rgba(96, 165, 250, 0.12);
-    --pf-accent-glow: rgba(59, 130, 246, 0.32);
-    --pf-accent-text: #93c5fd;
-    --pf-accent-contrast: #060911;
-    --pf-title-grad-start: #ffffff;
-    --pf-title-grad-mid: #dbeafe;
-    --pf-title-grad-end: #60a5fa;
-    --pf-success: #34d399;
-    --pf-success-subtle: rgba(52, 211, 153, 0.12);
+  [data-theme="ink"] {
+    --pf-canvas: #24251f;
+    --pf-canvas-alt: #2a2b25;
+    --pf-surface: #292a24;
+    --pf-surface-raised: #33342d;
+    --pf-border: #53544c;
+    --pf-text-primary: #f7f5ee;
+    --pf-text-secondary: #d3d2c9;
+    --pf-text-muted: #b8b8ad;
+    color-scheme: dark;
   }
 
-  /* Theme Context 3: Quantized Sage (Emerald Research & RAG) */
-  [data-theme="quantized-sage"] {
-    --pf-canvas: #060b09;
-    --pf-canvas-alt: #0a120f;
-    --pf-surface: #0e1915;
-    --pf-surface-raised: #152520;
-    --pf-surface-glass: rgba(10, 18, 15, 0.85);
-    --pf-border: rgba(110, 231, 183, 0.12);
-    --pf-border-strong: rgba(52, 211, 153, 0.45);
-    --pf-grid-line: rgba(110, 231, 183, 0.06);
-    --pf-text-primary: #f0fdf4;
-    --pf-text-secondary: #cbd5e1;
-    --pf-text-muted: #7b9389;
-    --pf-accent: #34d399;
-    --pf-accent-secondary: #10b981;
-    --pf-accent-subtle: rgba(52, 211, 153, 0.12);
-    --pf-accent-glow: rgba(16, 185, 129, 0.3);
-    --pf-accent-text: #6ee7b7;
-    --pf-accent-contrast: #04100c;
-    --pf-title-grad-start: #ffffff;
-    --pf-title-grad-mid: #d1fae5;
-    --pf-title-grad-end: #34d399;
-    --pf-success: #34d399;
-    --pf-success-subtle: rgba(52, 211, 153, 0.14);
-  }
-
-  /* Theme Context 4: Clinical Alabaster (Minimalist Light Mode) */
   [data-theme="clinical-paper"] {
     --pf-canvas: #f7f5ee;
     --pf-canvas-alt: #f3f1ed;
@@ -111,22 +70,24 @@
     --pf-surface-raised: #f4f2ee;
     --pf-surface-glass: rgba(255, 255, 255, 0.88);
     --pf-border: #d5d4c8;
-    --pf-border-strong: rgba(180, 98, 48, 0.42);
-    --pf-grid-line: rgba(24, 20, 18, 0.055);
     --pf-text-primary: #24251f;
     --pf-text-secondary: #4d5048;
     --pf-text-muted: #61635a;
-    --pf-accent: #ba4929;
-    --pf-accent-secondary: #9a4416;
-    --pf-accent-subtle: rgba(184, 93, 40, 0.1);
-    --pf-accent-glow: rgba(184, 93, 40, 0.18);
-    --pf-accent-text: #9a4416;
-    --pf-accent-contrast: #ffffff;
-    --pf-title-grad-start: #24251f;
-    --pf-title-grad-mid: #3d2e24;
-    --pf-title-grad-end: #ba4929;
-    --pf-success: #059669;
-    --pf-success-subtle: rgba(5, 150, 105, 0.1);
+    color-scheme: light;
+  }
+
+  :is([data-theme="clinical-paper"], [data-theme="ink"]) {
+    --pf-border-strong: var(--pf-text-muted);
+    --pf-accent: var(--pf-text-primary);
+    --pf-accent-secondary: var(--pf-text-secondary);
+    --pf-accent-text: var(--pf-text-primary);
+    --pf-accent-contrast: var(--pf-canvas);
+    --pf-accent-subtle: var(--pf-surface-raised);
+    --pf-accent-glow: transparent;
+    --pf-success: var(--pf-text-primary);
+    --pf-success-subtle: var(--pf-surface-raised);
+    --pf-grid-line: var(--pf-border);
+    --pf-surface-glass: var(--pf-canvas);
   }
 }
 

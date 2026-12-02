@@ -16,6 +16,8 @@ from database import close_database, get_database, init_database
 from routes.contact import router as contact_router
 from routes.resume import router as resume_router
 
+import utils.transport
+import utils.session
 # --------------------------------------------------
 # Load environment variables
 # --------------------------------------------------

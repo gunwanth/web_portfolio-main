@@ -55,46 +55,8 @@ export const impactMetrics = [
 ];
 
 export const colorContexts = [
-  {
-    id: "aligno-copper",
-    name: "Aligno Obsidian & Copper",
-    badge: "Signature Studio",
-    description: "Deep warm obsidian canvas with champagne-copper horizon confrontation glow",
-    mode: "dark",
-    primaryHex: "#E8A87C",
-    secondaryHex: "#D97736",
-    particleHex: "#E8A87C"
-  },
-  {
-    id: "neural-slate",
-    name: "Neural Slate",
-    badge: "Enterprise Cobalt",
-    description: "Deep anthracite slate with precision cobalt blue & cyan data highlights",
-    mode: "dark",
-    primaryHex: "#60A5FA",
-    secondaryHex: "#38BDF8",
-    particleHex: "#60A5FA"
-  },
-  {
-    id: "quantized-sage",
-    name: "Quantized Sage",
-    badge: "Research Emerald",
-    description: "Obsidian forest surface paired with carbon mint & emerald convergence tokens",
-    mode: "dark",
-    primaryHex: "#34D399",
-    secondaryHex: "#10B981",
-    particleHex: "#34D399"
-  },
-  {
-    id: "clinical-paper",
-    name: "Clinical Alabaster",
-    badge: "Editorial Light",
-    description: "Crisp architectural paper surface with deep espresso ink & warm bronze",
-    mode: "light",
-    primaryHex: "#B85D28",
-    secondaryHex: "#9A4416",
-    particleHex: "#B85D28"
-  }
+  { id: "clinical-paper", name: "Paper", mode: "light", primaryHex: "#f7f5ee" },
+  { id: "ink", name: "Ink", mode: "dark", primaryHex: "#24251f" }
 ];
 
 export const experiences = [

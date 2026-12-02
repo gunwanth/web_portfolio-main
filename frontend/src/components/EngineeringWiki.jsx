@@ -52,7 +52,7 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
   };
 
   return (
-    <div className={isStandaloneScreen ? "folio-detail" : ""}>
+    <main className={isStandaloneScreen ? "folio-detail wiki-page" : "wiki-page"}>
       <div className="folio-wrap">
         {isStandaloneScreen && onBack && (
           <div className="mb-6">
@@ -66,10 +66,10 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
           </div>
         )}
 
-        <div className="pf-card p-6 sm:p-8">
+        <div className="wiki-sheet">
           {/* Top Bar with Dropdown View Selector instead of cluttered button rows */}
           <div
-            className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 mb-6 border-b"
+            className="wiki-heading"
             style={{ borderColor: "var(--pf-border)" }}
           >
             <div>
@@ -99,7 +99,7 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
                 >
                   {engineeringWiki.tabs.map((tab) => (
                     <option key={tab.id} value={tab.id}>
-                      {tab.label} ({tab.badge})
+                      {tab.label}
                     </option>
                   ))}
                 </select>
@@ -318,7 +318,7 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 
