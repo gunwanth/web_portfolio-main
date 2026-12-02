@@ -177,7 +177,7 @@ const CommandPalette = ({
       onClick={onClose}
     >
       <div
-        className="pf-card-static max-w-2xl w-full overflow-hidden shadow-2xl"
+        className="portfolio-search pf-card-static max-w-2xl w-full overflow-hidden shadow-2xl"
         style={{ backgroundColor: "var(--pf-surface)" }}
         onClick={(e) => e.stopPropagation()}
       >

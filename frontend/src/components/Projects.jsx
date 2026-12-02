@@ -28,7 +28,10 @@ export default function Projects() {
           <ScrollReveal as="li" key={project.slug}>
             <Link className="project-row" to={spaceUrl(project.slug)}
               onClick={() => trackProjectClick(project.title, "case_study_screen", spaceUrl(project.slug))}>
-              <span className="project-name">{project.title.split(" – ")[0]}</span>
+              <span className="project-summary">
+                <span className="project-name">{project.title.split(" – ")[0]}</span>
+                <span className="project-subtitle">{project.subtitle}</span>
+              </span>
               <span className="project-domain">{project.category}</span>
               <span className="project-open"><ArrowUpRight size={20} /></span>
             </Link>

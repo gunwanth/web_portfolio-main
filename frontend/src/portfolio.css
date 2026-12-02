@@ -223,3 +223,89 @@
 .folio-detail select { max-width: min(100%, 60vw); }
 .folio-detail .pf-gradient-text { background: none; color: var(--pf-text-primary); -webkit-text-fill-color: currentColor; }
 .about-section .experience-highlights { list-style: disc; padding-left: 20px; margin: 10px 0; gap: 4px; max-width: 75ch; font-size: 14px; }
+
+/* The portrait and masthead establish the scale for the rest of the portfolio. */
+.folio-wrap { max-width: 1680px; }
+.folio-nav nav a:hover, .folio-footer button:hover { text-decoration: underline; text-underline-offset: .35em; }
+.folio-nav .quick-search { padding-right: 3px; }
+.folio-button, .pf-btn-primary { background: var(--pf-text-primary); color: var(--pf-canvas); box-shadow: none; }
+.folio-button:hover, .pf-btn-primary:hover { background: var(--pf-text-secondary); }
+.folio-work, .skills-section, .about-section, .contact-section {
+  padding-block: clamp(32px, 5vw, 84px);
+  border-color: var(--pf-text-primary);
+}
+.folio-section-head h2, .about-section > h2, .contact-section h2 {
+  font-size: clamp(44px, 5.6vw, 94px);
+  line-height: .95;
+}
+.project-row { padding-block: clamp(20px, 2.5vw, 42px); }
+.project-summary { display: grid; gap: 7px; }
+.project-name { font: 600 clamp(27px, 3.25vw, 58px)/1 var(--folio-display); letter-spacing: -.02em; }
+.project-subtitle { max-width: 60ch; color: var(--pf-text-secondary); font-size: clamp(14px, 1.15vw, 18px); }
+.project-domain, .skill-group h3 { font-size: 14px; letter-spacing: .055em; text-transform: uppercase; }
+.project-open { justify-self: end; border: 1px solid var(--pf-border); border-radius: 50%; padding: 7px; }
+.project-row:is(:hover, :focus-visible) .project-open { background: var(--pf-text-primary); color: var(--pf-canvas); }
+.skill-group h3 { font-family: inherit; padding-bottom: 16px; }
+.about-section summary, .contact-section summary { font: 500 clamp(23px, 2.1vw, 35px)/1.2 var(--folio-display); }
+.about-section article + article { border-top: 1px solid var(--pf-border); padding-top: 16px; }
+.contact-layout address > div:first-child { font: 500 clamp(22px, 2.5vw, 42px)/1.2 var(--folio-display); overflow-wrap: anywhere; }
+.contact-layout :is(input,textarea) { background: transparent; border-width: 0 0 1px; border-radius: 0; padding: 12px 0; }
+.folio-footer { padding-block: 30px; }
+@media (min-width: 900px) {
+  .folio-work, .about-section, .contact-section {
+    display: grid;
+    grid-template-columns: minmax(210px, 1fr) minmax(0, 2.35fr);
+    align-content: start;
+    align-items: start;
+    column-gap: 5%;
+  }
+  .folio-work > *, .about-section > *, .contact-section > * { grid-column: 2; }
+  .folio-work > .folio-section-head, .about-section > h2, .contact-section > h2 {
+    grid-column: 1; grid-row: 1 / span 2;
+  }
+  .folio-work .folio-section-head { display: grid; justify-items: start; }
+  .folio-work .folio-filter { max-width: 100%; }
+  .folio-work .folio-filter select { text-align: left; }
+  .project-row { grid-template-columns: minmax(0,1fr) minmax(100px,20%) 38px; }
+  .contact-layout { grid-template-columns: 1.1fr 1fr; }
+}
+
+.folio-detail > .folio-wrap { max-width: 1320px; }
+.folio-detail { padding-block: clamp(24px, 4vw, 64px) clamp(50px, 8vw, 128px); }
+.folio-detail .detail-title { max-width: 22ch; font-size: clamp(46px, 6.3vw, 102px); line-height: .95; }
+.folio-detail :is(.pf-btn-outline,.pf-btn-primary,.pf-select), .portfolio-search {
+  border-radius: 3px; box-shadow: none;
+}
+.folio-detail :is(.pf-btn-outline,.pf-btn-primary,.pf-select) { min-height: 40px; font-family: inherit; font-size: 14px; }
+.folio-detail .pf-btn-outline { background: transparent; }
+.folio-detail .pf-select { background-color: var(--pf-canvas); }
+.folio-detail .pf-card, .folio-detail div.pf-surface-raised {
+  border: 0; border-top: 1px solid var(--pf-border-strong); border-radius: 0;
+  background: transparent; padding: clamp(16px, 2vw, 30px) 0;
+}
+.folio-detail .pf-badge-accent { background: transparent; border: 0; padding-inline: 0; font-weight: 600; }
+.folio-detail .font-mono, .portfolio-search .font-mono { font-family: inherit; }
+.case-intro { padding-block: clamp(10px, 2.5vw, 38px); }
+.case-intro .detail-title { margin-bottom: 22px; }
+.case-intro p { max-width: 66ch; line-height: 1.55; }
+.case-intro span.pf-surface-raised { background: transparent; border-radius: 2px; font-size: 13px; }
+.case-study .pf-card p, .wiki-sheet .leading-relaxed { font-size: 16px; line-height: 1.55; }
+.wiki-heading { display: grid; gap: 26px; margin-bottom: 32px; padding-block: 18px 30px; }
+.wiki-heading p { margin-top: 18px; max-width: 52ch; font-size: 17px; line-height: 1.5; }
+.wiki-page .pf-select { max-width: 100%; }
+.wiki-sheet > .grid { column-gap: clamp(24px, 5vw, 84px); }
+.wiki-sheet h4 { font-size: clamp(24px, 2.2vw, 38px); line-height: 1.1; margin-block: 12px 20px; }
+.wiki-sheet table { font-size: 14px; }
+.wiki-sheet th, .wiki-sheet td { padding-block: 14px; }
+.portfolio-search button { border-radius: 2px; font-size: 15px; }
+.portfolio-search input { font: 500 22px/1.25 var(--folio-display); }
+@media (min-width: 1000px) {
+  .wiki-heading { grid-template-columns: minmax(0,1fr) minmax(300px,.65fr); align-items: end; }
+  .wiki-heading > div:last-child { justify-self: end; }
+}
+@media (max-width: 760px) {
+  .project-row { grid-template-columns: minmax(0,1fr) 38px; }
+  .project-domain { font-size: 11px; margin-top: 5px; }
+  .project-open { align-self: center; }
+  .case-intro .detail-title { overflow-wrap: anywhere; }
+}

@@ -18,7 +18,7 @@ const CaseStudyScreen = ({ project, onBack, onSelectProject }) => {
   if (!project) return null;
 
   return (
-    <main className="folio-detail">
+    <main className="folio-detail case-study">
       <div className="folio-wrap">
         {/* Top Action & Dropdown Switcher Bar */}
         <div
@@ -86,7 +86,7 @@ const CaseStudyScreen = ({ project, onBack, onSelectProject }) => {
         </div>
 
         {/* Case Study Header */}
-        <ScrollReveal className="mb-8">
+        <ScrollReveal className="case-intro mb-8">
           <div className="flex flex-wrap items-center gap-2.5 mb-3">
             <span className="pf-badge-accent px-3 py-1 rounded-md text-xs font-mono font-semibold">
               {project.category}
