@@ -444,3 +444,25 @@
   .portrait-stage .intro-text, .hero-location { font-size: 13px; }
   .portrait-stage .intro-actions > * { padding: 7px 12px; min-height: 34px; }
 }
+
+.nav-toggle, .nav-search-label { display: none; }
+@media (max-width: 760px) {
+  .nav-toggle { display: grid; place-items: center; width: 44px; height: 44px; }
+  .folio-header .folio-nav nav {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100dvh - var(--folio-nav-height));
+    overflow-y: auto;
+    padding: 6px var(--folio-gutter) 12px;
+    background: var(--pf-canvas);
+    border-block: 1px solid var(--pf-border);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .folio-header .folio-nav nav[data-open] { display: flex; }
+  .folio-header .folio-nav nav :is(a, button) { font-size: 16px; }
+  .folio-header .folio-nav .quick-search { border: 0; border-top: 1px solid var(--pf-border); padding: 0; gap: 10px; }
+  .nav-search-label { display: inline; }
+}
