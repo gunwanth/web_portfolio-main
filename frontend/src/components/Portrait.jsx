@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import portrait from "../assets/gunvanth-cutout.png";
+import portrait from "../assets/gunvanth-cutout.webp";
 
 const frame = { width: 640, height: 800 };
 const portraitHeight = 744;

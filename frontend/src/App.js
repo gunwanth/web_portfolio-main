@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React, { useEffect, useState, useCallback, lazy } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { spaceUrl } from "./lib/spaces";
 import "./App.css";
@@ -9,11 +9,7 @@ import Projects from "./components/Projects";
 import Skills from "./components/Skills";
 import ScrollReveal from "./components/ScrollReveal";
 import WorkbenchSection from "./components/WorkbenchSection";
-import CaseStudyScreen from "./components/CaseStudyScreen";
-import EngineeringWiki from "./components/EngineeringWiki";
-import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import CommandPalette from "./components/CommandPalette";
 import SEO from "./components/SEO";
 import { Toaster } from "./components/ui/toaster";
 import { toast } from "./hooks/use-toast";
@@ -26,15 +22,18 @@ import {
   trackProjectClick
 } from "./lib/gtm";
 
+import { ContentBoundary, NearViewport } from "./components/ContentBoundary";
+
+const CaseStudyScreen = lazy(() => import("./components/CaseStudyScreen"));
+const EngineeringWiki = lazy(() => import("./components/EngineeringWiki"));
+const CommandPalette = lazy(() => import("./components/CommandPalette"));
+const Contact = lazy(() => import("./components/Contact"));
+
 const BACKEND_URL = (process.env.REACT_APP_BACKEND_URL || "").trim();
 
 function App() {
   const [activeThemeId, setActiveThemeId] = useState(() => {
-    if (typeof window !== "undefined") {
-      const savedTheme = localStorage.getItem("pf_color_context_v2");
-      return ["aligno-copper", "neural-slate", "quantized-sage", "ink"].includes(savedTheme) ? "ink" : "clinical-paper";
-    }
-    return "clinical-paper";
+    return document.documentElement.dataset.theme === "clinical-paper" ? "clinical-paper" : "ink";
   });
 
   const location = useLocation();
@@ -62,7 +61,7 @@ function App() {
       root.classList.add("dark");
     }
     try {
-      localStorage.setItem("pf_color_context_v2", activeTheme.id);
+      localStorage.setItem("pf_appearance_v3", activeTheme.id);
     } catch {
       // Ignore storage errors
     }
@@ -182,6 +181,7 @@ function App() {
       />
 
       {/* VIEW 1: Dedicated Full-Screen Case Study & Live Motion Architecture Screen */}
+      <ContentBoundary key={spaceId}>
       {selectedProject && (
         <CaseStudyScreen
           key={selectedProject.slug}
@@ -199,10 +199,12 @@ function App() {
         />
       )}
 
+      </ContentBoundary>
+
       {/* VIEW 3: Minimal, Low-Scroll Executive Home */}
       {spaceId === "home" && (
         <main>
-          <Hero onDownloadResume={handleDownloadResume} />
+          <Hero key={location.hash ? "section" : location.key} onDownloadResume={handleDownloadResume} />
 
           <Projects />
           <Skills />
@@ -210,7 +212,7 @@ function App() {
           <WorkbenchSection onOpenWikiScreen={handleOpenWikiScreen} />
 
           <div id="contact">
-            <Contact onDownloadResume={handleDownloadResume} />
+            <NearViewport><Contact onDownloadResume={handleDownloadResume} /></NearViewport>
           </div>
         </main>
       )}
@@ -229,6 +231,7 @@ function App() {
         setActiveThemeId={setActiveThemeId}
       />
 
+      {isCommandOpen && <ContentBoundary overlay onClose={() => setIsCommandOpen(false)}>
       <CommandPalette
         isOpen={isCommandOpen}
         onClose={() => setIsCommandOpen(false)}
@@ -239,6 +242,8 @@ function App() {
         onOpenWikiScreen={handleOpenWikiScreen}
         onNavigateHome={handleNavigateHome}
       />
+
+      </ContentBoundary>}
 
       <Toaster />
     </div>

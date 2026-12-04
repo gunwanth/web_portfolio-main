@@ -67,7 +67,7 @@ const CaseStudyScreen = ({ project, onBack, onSelectProject }) => {
                 className="pf-btn-outline px-3.5 py-2 rounded-xl text-xs font-mono inline-flex items-center gap-1.5"
               >
                 <Github className="w-3.5 h-3.5" />
-                <span>Source Code</span>
+                <span>View source</span>
               </a>
             )}
 
@@ -79,7 +79,7 @@ const CaseStudyScreen = ({ project, onBack, onSelectProject }) => {
                 className="pf-btn-primary px-4 py-2 rounded-xl text-xs font-mono inline-flex items-center gap-1.5"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>Live Platform</span>
+                <span>Open live project</span>
               </a>
             )}
           </div>
@@ -195,7 +195,7 @@ const CaseStudyScreen = ({ project, onBack, onSelectProject }) => {
           </ScrollReveal>
         </div>
 
-        {/* 4. End-to-End Execution Lifecycle (4 Phases) */}
+        {/* 4. How the system works (4 Phases) */}
         {project.endToEnd && (
           <div className="pf-card p-6 mb-8">
             <div
@@ -203,7 +203,7 @@ const CaseStudyScreen = ({ project, onBack, onSelectProject }) => {
               style={{ color: "var(--pf-accent-text)" }}
             >
               <Layers className="w-4 h-4" />
-              <span>End-to-End Execution Lifecycle</span>
+              <span>How the system works</span>
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {project.endToEnd.map((step, idx) => (

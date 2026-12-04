@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 import ScrollReveal from "./ScrollReveal";
+import Disclosure from "./Disclosure";
+import TypedText from "./TypedText";
 import { Copy, Check } from "lucide-react";
 import { personalInfo } from "../data/mock";
 import { toast } from "../hooks/use-toast";
@@ -90,15 +92,15 @@ const Contact = ({ onDownloadResume }) => {
             <button className="folio-link" onClick={onDownloadResume}>Résumé ↓</button>
           </div>
         </ScrollReveal>
-        <ScrollReveal as="details"><summary>Send a message</summary>
+        <Disclosure className="contact-compose" title="Send a message">
           <form onSubmit={handleSubmit}>
-            {["name", "email", "subject"].map(field => <input key={field} name={field}
-              aria-label={field} placeholder={field[0].toUpperCase() + field.slice(1)}
-              type={field === "email" ? "email" : "text"} required value={formData[field]} onChange={handleChange} />)}
-            <textarea aria-label="Message" placeholder="Message" rows={4} name="message" required value={formData.message} onChange={handleChange} />
+            {["name", "email", "subject"].map(field => <label key={field}><TypedText>{field[0].toUpperCase() + field.slice(1)}</TypedText><input name={field}
+              autoComplete={field === "subject" ? "off" : field}
+              type={field === "email" ? "email" : "text"} required value={formData[field]} onChange={handleChange} /></label>)}
+            <label><TypedText>Message</TypedText><textarea rows={4} name="message" required value={formData.message} onChange={handleChange} /></label>
             <button className="folio-button" disabled={isSubmitting}>{isSubmitting ? "Sending…" : "Send message"}</button>
           </form>
-        </ScrollReveal>
+        </Disclosure>
       </div>
     </section>
   );

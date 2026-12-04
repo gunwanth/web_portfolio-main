@@ -101,7 +101,7 @@ const CommandPalette = ({
       }))
     },
     {
-      group: "Theme",
+      group: "Appearance",
       items: colorContexts.map((ctx) => ({
         id: `theme-${ctx.id}`,
         label: `${ctx.name}`,

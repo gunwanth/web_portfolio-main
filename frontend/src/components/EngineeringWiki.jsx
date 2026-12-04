@@ -78,7 +78,7 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
                 className="text-xs sm:text-sm mt-1 max-w-2xl"
                 style={{ color: "var(--pf-text-secondary)" }}
               >
-                {engineeringWiki.statusSummary.corePrinciple}
+                How my projects retrieve information, validate answers, and measure results. Explore the system designs, decisions, and outcomes below.
               </p>
             </div>
 
@@ -89,7 +89,7 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
                   className="text-xs font-mono"
                   style={{ color: "var(--pf-text-muted)" }}
                 >
-                  Wiki Section:
+                  Browse sections
                 </span>
                 <select
                   value={activeTabId}
