@@ -89,7 +89,7 @@ export default function Hero({ onDownloadResume }) {
             </span>
           ))}
         </h1>
-        <div className="intro-text">At {personalInfo.currentCompany} in Bangalore, I build enterprise search systems and evaluate how accurately they answer questions.</div>
+        <div className="intro-text">I build enterprise search systems and evaluate how accurately they answer questions.</div>
         <div className="hero-location"><span className="hero-caption">Working remotely</span>{personalInfo.location.split(",")[0]}, India</div>
         <div className="intro-actions">
           <a className="folio-button" href="#case-studies">View my work <ArrowDown size={15} /></a>

@@ -1,5 +1,5 @@
-import React from "react";
-import { Search } from "lucide-react";
+import React, { useEffect, useRef, useState } from "react";
+import { Menu, Search, X } from "lucide-react";
 import { ReactComponent as BrandMark } from "../assets/gm-logo.svg";
 import { Link } from "react-router-dom";
 import { spaceUrl } from "../lib/spaces";
@@ -11,17 +11,57 @@ const links = [
 ];
 
 export default function Header({ onOpenCommand }) {
+  const [open, setOpen] = useState(false);
+  const header = useRef(null);
+  const toggle = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const desktop = window.matchMedia("(min-width: 761px)");
+    const close = () => setOpen(false);
+    const outside = event => {
+      if (!header.current?.contains(event.target)) close();
+    };
+    const escape = event => {
+      if (event.key === "Escape") {
+        close();
+        toggle.current?.focus();
+      }
+    };
+    desktop.addEventListener("change", close);
+    window.addEventListener("popstate", close);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      desktop.removeEventListener("change", close);
+      window.removeEventListener("popstate", close);
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  function navigate(destination) {
+    setOpen(false);
+    trackNavigationClick(destination, "header");
+  }
+
   return (
-    <header className="folio-header">
+    <header ref={header} className="folio-header">
       <div className="folio-wrap folio-nav">
-        <Link className="wordmark" to={spaceUrl("home")} onClick={() => trackNavigationClick("home", "header")} aria-label="Gunvanth Madabattula, home">
+        <Link className="wordmark" to={spaceUrl("home")} onClick={() => navigate("home")} aria-label="Gunvanth Madabattula, home">
           <BrandMark aria-hidden="true" focusable="false" />
         </Link>
-        <nav aria-label="Main navigation">
+        <button ref={toggle} className="nav-toggle" type="button" aria-controls="portfolio-nav"
+          aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(value => !value)}>
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
+        <nav id="portfolio-nav" data-open={open || undefined} aria-label="Main navigation">
           {links.map(([label, space, section]) => (
-            <Link key={label} to={spaceUrl(space, section)} onClick={() => trackNavigationClick(section || space, "header")}>{label}</Link>
+            <Link key={label} to={spaceUrl(space, section)} onClick={() => navigate(section || space)}>{label}</Link>
           ))}
-          <button className="quick-search" onClick={onOpenCommand} aria-label="Search portfolio" title="Search portfolio (Ctrl or Command + K)"><Search size={17} /></button>
+          <button className="quick-search" onClick={() => { setOpen(false); onOpenCommand(); }} aria-label="Search portfolio" title="Search portfolio (Ctrl or Command + K)"><Search size={17} /><span className="nav-search-label">Search portfolio</span></button>
         </nav>
       </div>
     </header>
