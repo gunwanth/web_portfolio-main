@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { portfolioSections, spaceUrl } from "../lib/spaces";
 import ScrollReveal from "./ScrollReveal";
 
-const HOLD_MS = 2000;
+const HOLD_MS = 650;
 
 export default function HomeDirectory() {
   const [previewSection, setPreviewSection] = useState(null);
