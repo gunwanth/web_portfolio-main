@@ -4,6 +4,15 @@
     <loc>https://gunvanth.dev/</loc>
   </url>
   <url>
+    <loc>https://gunvanth.dev/?space=work</loc>
+  </url>
+  <url>
+    <loc>https://gunvanth.dev/?space=skills</loc>
+  </url>
+  <url>
+    <loc>https://gunvanth.dev/?space=about</loc>
+  </url>
+  <url>
     <loc>https://gunvanth.dev/?space=wiki</loc>
   </url>
   <url>

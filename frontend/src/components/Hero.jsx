@@ -1,15 +1,16 @@
 import React, { useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowDownToLine } from "lucide-react";
+import { Link } from "react-router-dom";
+import { spaceUrl } from "../lib/spaces";
 import Portrait from "./Portrait";
 import { personalInfo } from "../data/mock";
-import { useMobileLayout, useStaticMotion } from "../hooks/useStaticMotion";
+import { useStaticMotion } from "../hooks/useStaticMotion";
 
 const names = ["Gunvanth", "Madabattula"];
 
 export default function Hero({ onDownloadResume }) {
   const hero = useRef(null);
   const staticMotion = useStaticMotion();
-  const mobile = useMobileLayout();
   const [opening, setOpening] = useState(() => !staticMotion && !window.location.hash);
 
   useLayoutEffect(() => {
@@ -69,7 +70,7 @@ export default function Hero({ onDownloadResume }) {
   }, [opening, staticMotion]);
 
   return (
-    <section ref={hero} className={mobile ? "folio-hero folio-hero-stacked portrait-stage" : "folio-hero portrait-stage"} data-opening={opening || undefined} aria-labelledby="intro-name">
+    <section ref={hero} className="folio-hero portrait-stage" data-opening={opening || undefined} aria-labelledby="intro-name">
       {opening && <div className="opening-monogram" aria-hidden="true">
         {names.map(word => (
           <span key={word} className="name-facet">{word[0]}</span>
@@ -90,11 +91,11 @@ export default function Hero({ onDownloadResume }) {
           ))}
         </h1>
         <div className="intro-text">I build enterprise search systems and evaluate how accurately they answer questions.</div>
-        <div className="hero-location"><span className="hero-caption">Working remotely</span>{personalInfo.location.split(",")[0]}, India</div>
         <div className="intro-actions">
-          <a className="folio-button" href="#case-studies">View my work <ArrowDown size={15} /></a>
+          <Link className="folio-button" to={spaceUrl("work")}>View my work <ArrowDown size={15} /></Link>
           <button className="folio-link" onClick={onDownloadResume}>Résumé <ArrowDownToLine size={14} /></button>
         </div>
+        <p className="hero-location">Working remotely from {personalInfo.location.split(",")[0]}, India</p>
       </div>
       <Portrait opening={opening} staticMotion={staticMotion} />
     </section>

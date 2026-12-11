@@ -8,7 +8,7 @@ import Disclosure from "./Disclosure";
 
 export default function WorkbenchSection({ onOpenWikiScreen }) {
   return <section id="workbench" className="folio-wrap about-section">
-    <ScrollReveal as="h2">About</ScrollReveal>
+    <ScrollReveal as="h1">About</ScrollReveal>
     <Disclosure className="about-entry" title="Experience"><div>
       {experiences.map(role => <article key={role.id}>
         <h4><TypedText>{`${role.title} · ${role.company}`}</TypedText></h4>

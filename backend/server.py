@@ -13,6 +13,7 @@ from datetime import datetime, timezone
 from database import close_database, get_database, init_database
 
 # Import routers
+from routes.assistant import router as assistant_router
 from routes.contact import router as contact_router
 from routes.resume import router as resume_router
 
@@ -44,10 +45,15 @@ cors_origins_env = os.environ.get(
     "CORS_ORIGINS",
     "http://localhost:3000,http://localhost:3001,https://career-profile-317.preview.emergentagent.com",
 )
-cors_origins = [o.strip() for o in cors_origins_env.split(",") if o.strip()]
+cors_origins = [
+    o.strip().strip("\"'").rstrip("/")
+    for o in cors_origins_env.split(",")
+    if o.strip().strip("\"'")
+]
 allow_credentials = True
-if len(cors_origins) == 1 and cors_origins[0] == "*":
+if "*" in cors_origins:
     # When allowing all origins, credentials cannot be True.
+    cors_origins = ["*"]
     allow_credentials = False
 
 app.add_middleware(
@@ -123,6 +129,7 @@ async def get_status_checks():
 # ✅ INCLUDE ROUTERS AFTER CORS
 # --------------------------------------------------
 app.include_router(api_router)
+app.include_router(assistant_router)
 app.include_router(contact_router)
 app.include_router(resume_router)
 
@@ -166,6 +173,12 @@ logger = logging.getLogger(__name__)
 # --------------------------------------------------
 # Shutdown event
 # --------------------------------------------------
+@app.on_event("startup")
+def warm_assistant_index():
+    from services.portfolio_rag import portfolio_index
+    portfolio_index()
+
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
     close_database()

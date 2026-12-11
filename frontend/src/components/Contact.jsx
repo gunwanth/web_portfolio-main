@@ -7,7 +7,7 @@ import { personalInfo } from "../data/mock";
 import { toast } from "../hooks/use-toast";
 import axios from "axios";
 
-const BACKEND_URL = (process.env.REACT_APP_BACKEND_URL || "").trim();
+const BACKEND_URL = (process.env.REACT_APP_BACKEND_URL || "").trim().replace(/\/+$/, "");
 const API = BACKEND_URL ? `${BACKEND_URL}/api` : "/api";
 
 const Contact = ({ onDownloadResume }) => {

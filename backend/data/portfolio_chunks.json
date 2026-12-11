@@ -1,0 +1,723 @@
+[
+  {
+    "id": "home/profile",
+    "source": "home",
+    "title": "Gunvanth Madabattula",
+    "section": "profile",
+    "text": "Full Stack AI Engineer at AAVI Labs and B.Tech CSE (AI & ML) graduate from Gayatri Vidya Parishad College of Engineering (Tech Lead, AI Club). I build production AI systems where probabilistic models propose synthesis and actions, while deterministic contracts—Rubric Evaluators, Pydantic Evidence Schemas, Ghost Validation kernels, and Consolidated Numeric Verifiers—enforce runtime truth. AI Engineer with hands-on experience developing and deploying production-oriented Generative AI applications, Agentic AI workflows, and Retrieval-Augmented Generation (RAG) systems. Experienced in Python, LLM orchestration, semantic search, vector embeddings, FastAPI, and REST API integration. Skilled in building end-to-end AI solutions, troubleshooting production systems, integrating external services, and translating technical requirements into reliable applications."
+  },
+  {
+    "id": "home/projects-overview",
+    "source": "home",
+    "title": "Selected projects",
+    "section": "projects-overview",
+    "text": "AI Chatbot – Agentic RAG Pipeline & Evaluation System: Production Agentic RAG pipeline combining multi-stage document retrieval, vector embeddings, semantic similarity ranking, and rubric-based LLM evaluation to deliver context-aware enterprise responses.\nStockGenius (SGAI) – AI Trading & AskGenius Research Engine: Multi-market (India NSE/BSE & USA) AI trading platform featuring the AskGenius tool-calling conversational research agent, Consolidated Numeric Verifier, 6+ broker OAuth integrations, and offline-resilient WebSocket/IndexedDB streaming.\nAAVI Labs – Full Stack Enterprise Service & Product Platform: End-to-end enterprise digital transformation and product showcase platform featuring 15+ Center of Excellence (CoE) hubs, dedicated AI product experiences (Rulecraft, Stride, CyngSource, Primed, Envoy), and a Firebase/Azure blog CMS.\nDataX (DataGlow.ai) – Enterprise Semantic & Decision Intelligence: Autonomous transformation pipeline that ingests legacy SAP BW extracts, resolves semantic ambiguity via an Ontology Knowledge Graph, synthesizes DuckDB validation rules, and writes compliant payloads to SAP S/4HANA and Databricks Unity Catalog.\nDeskhand & ULTRON – Sandboxed Computer Agent & Intelligent OS: Sandboxed AI teammate (Deskhand — Flip the Switch Hackathon Track 01) and Windows Intelligent OS layer (ULTRON) featuring a GPT-4o Vision-Action loop, Dual-Brain cognition (<300ms Reflex Brain + D-Brain DAG planner), 4-stage Ghost Validation kernel, and live mobile/desktop 2FA takeover.\nThinkOva (LvlUp) – Applied AI EdTech Commerce & Learning Platform: Production EdTech platform for an 8-week applied AI & Robotics program featuring a dual-database MongoDB router with circuit-breaker failover, Cashfree v3 payment state machine, dynamic level progression, and automated WhatsApp/Email workflows."
+  },
+  {
+    "id": "wiki/wiki-overview",
+    "source": "wiki",
+    "title": "Engineering Wiki & Architecture Reference",
+    "section": "wiki-overview",
+    "text": "My engineering wiki covers system architecture blueprints, architecture decision records, benchmarks, and delivery impact. Focus areas include Agentic RAG & Rubric Evaluation, Graph-RAG & Neuro-Symbolic Pipelines, Sandboxed Computer-Use Safety Kernels, High-Resilience Full-Stack Systems."
+  },
+  {
+    "id": "wiki/arch-rag",
+    "source": "wiki",
+    "title": "1. Agentic RAG & Rubric Evaluation Pipeline",
+    "section": "arch-rag",
+    "text": "System Architectures (4 Blueprints)\nUnverified RAG outputs suffer from context drift, ungrounded numbers, and brittle single-turn retrieval.\nDecoupled retrieval from generation using semantic vector top-K search, tool-calling orchestration, and a post-generation Rubric / Consolidated Numeric Verifier before returning responses.\nPython · FastAPI · Vector DB · Azure OpenAI · PostgreSQL"
+  },
+  {
+    "id": "wiki/arch-neuro-symbolic",
+    "source": "wiki",
+    "title": "2. Neuro-Symbolic Graph-RAG & ERP Transformation",
+    "section": "arch-neuro-symbolic",
+    "text": "System Architectures (4 Blueprints)\nMulti-hop enterprise dependencies (SAP BW → S/4HANA / Neo4j Supply Chain) break standard text-chunk RAG.\nPaired a Semantic Router & ReAct Agent Harness with Neo4j Cypher templates and DuckDB rule evaluators, wrapped in strongly-typed Pydantic Evidence Contracts.\nPython · FastAPI · Neo4j AuraDB · DuckDB · Pydantic · Databricks"
+  },
+  {
+    "id": "wiki/arch-os-agent",
+    "source": "wiki",
+    "title": "3. Dual-Brain Cognitive OS & 4-Stage Ghost Validation",
+    "section": "arch-os-agent",
+    "text": "System Architectures (4 Blueprints)\nComputer-use agents face high latency on simple tasks and severe safety risks on destructive browser/OS mutations.\nRouted low-complexity intents (<0.35) through a <300ms Reflex Brain and complex multi-step tasks to a D-Brain DAG planner via a compact Semantic Meta State (<1.5KB), gated by T0–T3 Ghost Validation.\nTypeScript · Python · Playwright CDP · GPT-4o Vision · SQLite WAL"
+  },
+  {
+    "id": "wiki/arch-resilience",
+    "source": "wiki",
+    "title": "4. Fault-Tolerant Commerce & Real-Time Client Sync",
+    "section": "arch-resilience",
+    "text": "System Architectures (4 Blueprints)\nNetwork drops on Slow 3G cause blank white screens in trading apps, while unverified checkout states create ghost enrollments.\nBuilt Stale-While-Revalidate IndexedDB caching with WebSocket room auto-resubscription on the client, paired with a Dual-DB circuit-breaker router and cryptographic Cashfree webhook state machines on the server.\nReact · Next.js · MongoDB Atlas · Redis · IndexedDB · Cashfree v3"
+  },
+  {
+    "id": "wiki/adr-01",
+    "source": "wiki",
+    "title": "Deterministic Guardrails Over Raw Model Trust",
+    "section": "adr-01",
+    "text": "Architecture Decisions (ADRs)\nAcross FinTech (StockGenius), ERP (DataX), and OS Automation (Deskhand/ULTRON).\nNever allow an LLM to directly mutate state or report financial metrics without an intermediate deterministic contract (Consolidated Numeric Verifier, Ghost Validation Receipt, or 1-Tap Human Approval Gate)."
+  },
+  {
+    "id": "wiki/adr-02",
+    "source": "wiki",
+    "title": "Graceful Degradation & Offline-First Fallbacks",
+    "section": "adr-02",
+    "text": "Architecture Decisions (ADRs)\nClient and database reliability across Portfolio, StockGenius, AAVI Labs, and SAP Graph-RAG.\nDesign every external integration (MongoDB, Firebase, Neo4j, LLM APIs, Resume Download) with an explicit fallback path—in-memory/circuit-breaker DB routers, IndexedDB cache, static PDF fallback, and deterministic regex/template explainers."
+  },
+  {
+    "id": "wiki/adr-03",
+    "source": "wiki",
+    "title": "Speculative Routing & Token Budget Governance",
+    "section": "adr-03",
+    "text": "Architecture Decisions (ADRs)\nHigh-frequency conversational and vision agents (AskGenius & Deskhand).\nUse fast intent classifiers and compact state handoffs (Semantic Meta State <1.5KB) along with hard disk-persisted call budgets (150-call cap) and on-device STT."
+  },
+  {
+    "id": "wiki/del-1",
+    "source": "wiki",
+    "title": "AAVI Labs Enterprise & RAG Platform",
+    "section": "del-1",
+    "text": "Delivery & Impact Matrix\nDelivered end-to-end RAG pipelines, rubric-based LLM evaluation, Firebase/Azure CMS, and 25+ enterprise product & CoE routes."
+  },
+  {
+    "id": "wiki/del-2",
+    "source": "wiki",
+    "title": "StockGenius (SGAI) Trading & AskGenius",
+    "section": "del-2",
+    "text": "Delivery & Impact Matrix\nIntegrated 6+ broker OAuth flows, AskGenius SSE tool-calling agent, numeric verifier, Redis cluster rate-limiting, and Slow-3G IndexedDB resilience."
+  },
+  {
+    "id": "wiki/del-3",
+    "source": "wiki",
+    "title": "DataX (DataGlow.ai) & SAP Graph-RAG",
+    "section": "del-3",
+    "text": "Delivery & Impact Matrix\nBuilt ReAct agent harness for SAP BW → S/4HANA + Databricks modernization and Neo4j supply-chain blast-radius analysis with Pydantic contracts."
+  },
+  {
+    "id": "wiki/del-4",
+    "source": "wiki",
+    "title": "ThinkOva (LvlUp) & Deskhand / ULTRON",
+    "section": "del-4",
+    "text": "Delivery & Impact Matrix\nEngineered dual-DB failover router, Cashfree v3 webhook state machine, MS Graph + OpenWA automation, and GPT-4o Vision sandboxed computer agent."
+  },
+  {
+    "id": "agentic-rag-chatbot/description",
+    "source": "agentic-rag-chatbot",
+    "title": "AI Chatbot – Agentic RAG Pipeline & Evaluation System",
+    "section": "description",
+    "text": "Production Agentic RAG pipeline combining multi-stage document retrieval, vector embeddings, semantic similarity ranking, and rubric-based LLM evaluation to deliver context-aware enterprise responses."
+  },
+  {
+    "id": "agentic-rag-chatbot/problem",
+    "source": "agentic-rag-chatbot",
+    "title": "AI Chatbot – Agentic RAG Pipeline & Evaluation System",
+    "section": "problem",
+    "text": "Single-shot LLM wrappers hallucinate enterprise service capabilities, suffer from low precision on multi-topic queries, and provide zero runtime verification of whether the generated response faithfully reflects retrieved chunks."
+  },
+  {
+    "id": "agentic-rag-chatbot/tradeoffs",
+    "source": "agentic-rag-chatbot",
+    "title": "AI Chatbot – Agentic RAG Pipeline & Evaluation System",
+    "section": "tradeoffs",
+    "text": "Chose an Agentic RAG + deterministic Rubric Evaluation loop over domain fine-tuning. While rubric verification adds ~35ms of post-processing overhead, it guarantees zero-stale knowledge updates and catches ungrounded claims before they reach the client."
+  },
+  {
+    "id": "agentic-rag-chatbot/impact",
+    "source": "agentic-rag-chatbot",
+    "title": "AI Chatbot – Agentic RAG Pipeline & Evaluation System",
+    "section": "impact",
+    "text": "Eliminated ungrounded hallucinations across enterprise FAQ and product discovery flows while providing automated quality scoring and 24/7 lead capture."
+  },
+  {
+    "id": "agentic-rag-chatbot/gained",
+    "source": "agentic-rag-chatbot",
+    "title": "AI Chatbot – Agentic RAG Pipeline & Evaluation System",
+    "section": "gained",
+    "text": "Mastered vector chunking strategies, semantic threshold tuning, structured JSON rubric evaluation loops, and decoupled FastAPI/Express microservice orchestration."
+  },
+  {
+    "id": "agentic-rag-chatbot/architecture",
+    "source": "agentic-rag-chatbot",
+    "title": "AI Chatbot – Agentic RAG Pipeline & Evaluation System",
+    "section": "architecture",
+    "text": "Intent & Query Decomposition → Vector Embedding & Top-K Semantic Search → Context Re-Ranking & Prompt Assembly → Azure OpenAI Grounded Generation → Rubric-Based Evaluation & Consistency Gate"
+  },
+  {
+    "id": "agentic-rag-chatbot/stack",
+    "source": "agentic-rag-chatbot",
+    "title": "AI Chatbot – Agentic RAG Pipeline & Evaluation System",
+    "section": "stack",
+    "text": "Python, FastAPI, LLMs, RAG, Vector Databases, Semantic Search, Azure OpenAI, Node.js"
+  },
+  {
+    "id": "agentic-rag-chatbot/highlight-1",
+    "source": "agentic-rag-chatbot",
+    "title": "AI Chatbot – Agentic RAG Pipeline & Evaluation System",
+    "section": "highlight-1",
+    "text": "Built an Agentic RAG pipeline that combines document retrieval and LLM-based generation to provide context-aware responses."
+  },
+  {
+    "id": "agentic-rag-chatbot/highlight-2",
+    "source": "agentic-rag-chatbot",
+    "title": "AI Chatbot – Agentic RAG Pipeline & Evaluation System",
+    "section": "highlight-2",
+    "text": "Improved retrieval relevance through vector embeddings, semantic similarity, and structured retrieval workflows."
+  },
+  {
+    "id": "agentic-rag-chatbot/highlight-3",
+    "source": "agentic-rag-chatbot",
+    "title": "AI Chatbot – Agentic RAG Pipeline & Evaluation System",
+    "section": "highlight-3",
+    "text": "Implemented rubric-based LLM evaluation to assess response quality and consistency across generated outputs."
+  },
+  {
+    "id": "agentic-rag-chatbot/highlight-4",
+    "source": "agentic-rag-chatbot",
+    "title": "AI Chatbot – Agentic RAG Pipeline & Evaluation System",
+    "section": "highlight-4",
+    "text": "Integrated API-driven components to support communication between retrieval services and AI application workflows."
+  },
+  {
+    "id": "agentic-rag-chatbot/answer-verification",
+    "source": "agentic-rag-chatbot",
+    "title": "AI Chatbot – Agentic RAG Pipeline & Evaluation System",
+    "section": "answer-verification",
+    "text": "Before a user sees an answer, the chatbot checks its claims against the retrieved documents. Its rubric evaluator flags unsupported or invented answers. This extra verification step trades a small amount of latency for better grounding."
+  },
+  {
+    "id": "stockgenius-ai-trading/description",
+    "source": "stockgenius-ai-trading",
+    "title": "StockGenius (SGAI) – AI Trading & AskGenius Research Engine",
+    "section": "description",
+    "text": "Multi-market (India NSE/BSE & USA) AI trading platform featuring the AskGenius tool-calling conversational research agent, Consolidated Numeric Verifier, 6+ broker OAuth integrations, and offline-resilient WebSocket/IndexedDB streaming."
+  },
+  {
+    "id": "stockgenius-ai-trading/problem",
+    "source": "stockgenius-ai-trading",
+    "title": "StockGenius (SGAI) – AI Trading & AskGenius Research Engine",
+    "section": "problem",
+    "text": "Financial chatbots frequently hallucinate stock prices or ratios when summarizing multi-ticker comparisons, while mobile traders experience blank white screens and dropped WebSocket rooms under unstable 3G networks."
+  },
+  {
+    "id": "stockgenius-ai-trading/tradeoffs",
+    "source": "stockgenius-ai-trading",
+    "title": "StockGenius (SGAI) – AI Trading & AskGenius Research Engine",
+    "section": "tradeoffs",
+    "text": "Rejected a rigid fixed-RAG pipeline for AskGenius in favor of a genuine LLM tool-calling orchestrator backed by a deterministic Consolidated Numeric Verifier. On the client, traded slight IndexedDB storage overhead for Stale-While-Revalidate caching to guarantee zero blank screens during network drops."
+  },
+  {
+    "id": "stockgenius-ai-trading/impact",
+    "source": "stockgenius-ai-trading",
+    "title": "StockGenius (SGAI) – AI Trading & AskGenius Research Engine",
+    "section": "impact",
+    "text": "Guaranteed zero blank-screen failures even under Slow 3G/offline drops, secured live broker & payment webhooks against replay attacks, and enabled grounded multi-company AI research."
+  },
+  {
+    "id": "stockgenius-ai-trading/gained",
+    "source": "stockgenius-ai-trading",
+    "title": "StockGenius (SGAI) – AI Trading & AskGenius Research Engine",
+    "section": "gained",
+    "text": "Deep production expertise in real-time financial WebSocket fan-out, tool-calling LLM numeric verification, offline-first IndexedDB resilience, and multi-broker OAuth security."
+  },
+  {
+    "id": "stockgenius-ai-trading/architecture",
+    "source": "stockgenius-ai-trading",
+    "title": "StockGenius (SGAI) – AI Trading & AskGenius Research Engine",
+    "section": "architecture",
+    "text": "Fast Classifier Router & Speculative Prefetch → AskGenius Tool-Calling Agent (Market Data + Vector News) → Consolidated Numeric Verifier & Postmortem Engine → Multi-Broker OAuth Fan-Out (Upstox, Motilal, 5paisa, HDFC, Dhan) → WebSocket Room Auto-Resubscribe + IndexedDB SWR Cache"
+  },
+  {
+    "id": "stockgenius-ai-trading/stack",
+    "source": "stockgenius-ai-trading",
+    "title": "StockGenius (SGAI) – AI Trading & AskGenius Research Engine",
+    "section": "stack",
+    "text": "Python, FastAPI, Flask, React, Azure OpenAI, PostgreSQL, Redis, WebSockets, IndexedDB"
+  },
+  {
+    "id": "stockgenius-ai-trading/highlight-1",
+    "source": "stockgenius-ai-trading",
+    "title": "StockGenius (SGAI) – AI Trading & AskGenius Research Engine",
+    "section": "highlight-1",
+    "text": "Contributed to an AI-powered financial platform designed to consolidate market information and deliver intelligent stock insights."
+  },
+  {
+    "id": "stockgenius-ai-trading/highlight-2",
+    "source": "stockgenius-ai-trading",
+    "title": "StockGenius (SGAI) – AI Trading & AskGenius Research Engine",
+    "section": "highlight-2",
+    "text": "Built the AskGenius conversational research engine (/chat & SSE /chat/stream) orchestrating Market Data and Vector News microservices with full PostgreSQL session memory."
+  },
+  {
+    "id": "stockgenius-ai-trading/highlight-3",
+    "source": "stockgenius-ai-trading",
+    "title": "StockGenius (SGAI) – AI Trading & AskGenius Research Engine",
+    "section": "highlight-3",
+    "text": "Improved connectivity across financial data services by integrating broker OAuth APIs (Upstox fan-out gateway, Motilal Oswal, 5paisa, HDFC, Dhan auto-renewal)."
+  },
+  {
+    "id": "stockgenius-ai-trading/highlight-4",
+    "source": "stockgenius-ai-trading",
+    "title": "StockGenius (SGAI) – AI Trading & AskGenius Research Engine",
+    "section": "highlight-4",
+    "text": "Implemented WebSocket disconnect/reconnect handlers, room auto-resubscription, and Stale-While-Revalidate IndexedDB fallbacks for Portfolio & Watchlist."
+  },
+  {
+    "id": "stockgenius-ai-trading/highlight-5",
+    "source": "stockgenius-ai-trading",
+    "title": "StockGenius (SGAI) – AI Trading & AskGenius Research Engine",
+    "section": "highlight-5",
+    "text": "Hardened production reliability via Consolidated Numeric Verifier, Redis distributed rate limiting across PM2 clusters, and Cashfree webhook replay protection."
+  },
+  {
+    "id": "aavi-labs-service-platform/description",
+    "source": "aavi-labs-service-platform",
+    "title": "AAVI Labs – Full Stack Enterprise Service & Product Platform",
+    "section": "description",
+    "text": "End-to-end enterprise digital transformation and product showcase platform featuring 15+ Center of Excellence (CoE) hubs, dedicated AI product experiences (Rulecraft, Stride, CyngSource, Primed, Envoy), and a Firebase/Azure blog CMS."
+  },
+  {
+    "id": "aavi-labs-service-platform/problem",
+    "source": "aavi-labs-service-platform",
+    "title": "AAVI Labs – Full Stack Enterprise Service & Product Platform",
+    "section": "problem",
+    "text": "Enterprise portals with 25+ routes and cloud CMS dependencies often crash in staging or client previews when Firebase/Azure environment variables are missing or partially configured, while dynamic SPA routes suffer from poor SEO indexing."
+  },
+  {
+    "id": "aavi-labs-service-platform/tradeoffs",
+    "source": "aavi-labs-service-platform",
+    "title": "AAVI Labs – Full Stack Enterprise Service & Product Platform",
+    "section": "tradeoffs",
+    "text": "Implemented defensive Firebase SDK initialization guards (`isValidConfig` check before `getFirestore()`) and static HTML prerendering over heavy SSR infrastructure—keeping hosting fast and serverless while achieving 100% crash-free bootups and full SEO metadata coverage."
+  },
+  {
+    "id": "aavi-labs-service-platform/impact",
+    "source": "aavi-labs-service-platform",
+    "title": "AAVI Labs – Full Stack Enterprise Service & Product Platform",
+    "section": "impact",
+    "text": "Delivered a production enterprise platform spanning 25+ routes with zero runtime crashes on missing client env configs and self-service blog publishing."
+  },
+  {
+    "id": "aavi-labs-service-platform/gained",
+    "source": "aavi-labs-service-platform",
+    "title": "AAVI Labs – Full Stack Enterprise Service & Product Platform",
+    "section": "gained",
+    "text": "End-to-end architectural ownership, defensive Firebase SDK initialization patterns, static prerendering for SEO, and enterprise design system consistency."
+  },
+  {
+    "id": "aavi-labs-service-platform/architecture",
+    "source": "aavi-labs-service-platform",
+    "title": "AAVI Labs – Full Stack Enterprise Service & Product Platform",
+    "section": "architecture",
+    "text": "React + Vite Modular CoE & Product Router → Defensive Firebase Auth & Firestore SDK Guard → Azure Blob Storage SAS Media Pipeline → Dynamic SEO Meta Manager & Prerender Engine → Embedded RAG Concierge & Lead Capture API"
+  },
+  {
+    "id": "aavi-labs-service-platform/stack",
+    "source": "aavi-labs-service-platform",
+    "title": "AAVI Labs – Full Stack Enterprise Service & Product Platform",
+    "section": "stack",
+    "text": "React, Node.js, TypeScript, Firebase, Firestore, Azure Blob Storage, Tailwind CSS, Framer Motion"
+  },
+  {
+    "id": "aavi-labs-service-platform/highlight-1",
+    "source": "aavi-labs-service-platform",
+    "title": "AAVI Labs – Full Stack Enterprise Service & Product Platform",
+    "section": "highlight-1",
+    "text": "Independently delivered a full-stack service platform across discovery, architecture, development, integration, testing, and deployment."
+  },
+  {
+    "id": "aavi-labs-service-platform/highlight-2",
+    "source": "aavi-labs-service-platform",
+    "title": "AAVI Labs – Full Stack Enterprise Service & Product Platform",
+    "section": "highlight-2",
+    "text": "Established backend services, Firebase storage, application routing, and analytics integration to support platform functionality."
+  },
+  {
+    "id": "aavi-labs-service-platform/highlight-3",
+    "source": "aavi-labs-service-platform",
+    "title": "AAVI Labs – Full Stack Enterprise Service & Product Platform",
+    "section": "highlight-3",
+    "text": "Engineered interactive product showcases for Rulecraft, Stride, CyngSource, Primed, and Envoy alongside Cloud CoE hubs."
+  },
+  {
+    "id": "aavi-labs-service-platform/highlight-4",
+    "source": "aavi-labs-service-platform",
+    "title": "AAVI Labs – Full Stack Enterprise Service & Product Platform",
+    "section": "highlight-4",
+    "text": "Managed integration validation, Git branching, version control, and release workflows to support consistent application delivery."
+  },
+  {
+    "id": "datax-enterprise-semantic-platform/description",
+    "source": "datax-enterprise-semantic-platform",
+    "title": "DataX (DataGlow.ai) – Enterprise Semantic & Decision Intelligence",
+    "section": "description",
+    "text": "Autonomous transformation pipeline that ingests legacy SAP BW extracts, resolves semantic ambiguity via an Ontology Knowledge Graph, synthesizes DuckDB validation rules, and writes compliant payloads to SAP S/4HANA and Databricks Unity Catalog."
+  },
+  {
+    "id": "datax-enterprise-semantic-platform/problem",
+    "source": "datax-enterprise-semantic-platform",
+    "title": "DataX (DataGlow.ai) – Enterprise Semantic & Decision Intelligence",
+    "section": "problem",
+    "text": "Global 2000 enterprises migrating legacy SAP BW InfoCubes to SAP S/4HANA and Databricks face opaque plant codes ('Plant-Dallas' vs 'P1000'), negative quantity anomalies, and compliance risks if an LLM writes unverified records directly to production ERP tables."
+  },
+  {
+    "id": "datax-enterprise-semantic-platform/tradeoffs",
+    "source": "datax-enterprise-semantic-platform",
+    "title": "DataX (DataGlow.ai) – Enterprise Semantic & Decision Intelligence",
+    "section": "tradeoffs",
+    "text": "Combined a neuro-symbolic ReAct Agent Harness (for ontology graph lookup and natural-language rule synthesis) with an embedded DuckDB analytical engine (for deterministic batch rule evaluation) and a mandatory 1-Click Human Governance Gate before S/4HANA BAPI writeback."
+  },
+  {
+    "id": "datax-enterprise-semantic-platform/impact",
+    "source": "datax-enterprise-semantic-platform",
+    "title": "DataX (DataGlow.ai) – Enterprise Semantic & Decision Intelligence",
+    "section": "impact",
+    "text": "Automated legacy-to-modern ERP data remediation with 38ms payload synthesis latency, isolating anomalous records into quarantine before they pollute S/4HANA or Databricks gold tables."
+  },
+  {
+    "id": "datax-enterprise-semantic-platform/gained",
+    "source": "datax-enterprise-semantic-platform",
+    "title": "DataX (DataGlow.ai) – Enterprise Semantic & Decision Intelligence",
+    "section": "gained",
+    "text": "Mastered neuro-symbolic AI patterns that pair LLM tool-calling with deterministic DuckDB rule execution, cryptographic audit chains, and enterprise ERP/Lakehouse schemas."
+  },
+  {
+    "id": "datax-enterprise-semantic-platform/architecture",
+    "source": "datax-enterprise-semantic-platform",
+    "title": "DataX (DataGlow.ai) – Enterprise Semantic & Decision Intelligence",
+    "section": "architecture",
+    "text": "SAP BW InfoCube Batch Ingestion → ReAct Agent (Ontology Graph Lookup + Rule Synthesizer) → DuckDB Analytical Rule Evaluator & Quarantine Router → AI Firewall, FPE Privacy Gateway & Merkle SIEM Audit → SAP S/4HANA BAPI_PO_CREATE1 + Databricks Delta Gold Writer"
+  },
+  {
+    "id": "datax-enterprise-semantic-platform/stack",
+    "source": "datax-enterprise-semantic-platform",
+    "title": "DataX (DataGlow.ai) – Enterprise Semantic & Decision Intelligence",
+    "section": "stack",
+    "text": "Python, FastAPI, DuckDB, React 18, PostgreSQL, Knowledge Graphs, SAP S/4HANA OData, Databricks"
+  },
+  {
+    "id": "datax-enterprise-semantic-platform/highlight-1",
+    "source": "datax-enterprise-semantic-platform",
+    "title": "DataX (DataGlow.ai) – Enterprise Semantic & Decision Intelligence",
+    "section": "highlight-1",
+    "text": "Engineered an autonomous ReAct Agent Loop with verified enterprise tools (ontology_graph_lookup, dynamic_rule_synthesizer, business_rule_evaluator)."
+  },
+  {
+    "id": "datax-enterprise-semantic-platform/highlight-2",
+    "source": "datax-enterprise-semantic-platform",
+    "title": "DataX (DataGlow.ai) – Enterprise Semantic & Decision Intelligence",
+    "section": "highlight-2",
+    "text": "Built FastAPI backend engines including a DuckDB analytical rule engine, AI Firewall for RAG prompt defense, FPE privacy gateway, and Merkle SIEM logging."
+  },
+  {
+    "id": "datax-enterprise-semantic-platform/highlight-3",
+    "source": "datax-enterprise-semantic-platform",
+    "title": "DataX (DataGlow.ai) – Enterprise Semantic & Decision Intelligence",
+    "section": "highlight-3",
+    "text": "Implemented 1-click human-in-the-loop governance gate before posting schema-compliant BAPI_PO_CREATE1 payloads to SAP S/4HANA and Delta tables to Databricks."
+  },
+  {
+    "id": "datax-enterprise-semantic-platform/highlight-4",
+    "source": "datax-enterprise-semantic-platform",
+    "title": "DataX (DataGlow.ai) – Enterprise Semantic & Decision Intelligence",
+    "section": "highlight-4",
+    "text": "Designed the interactive DataX CleanFlow UI with LiveChart telemetry, LiveActivityFeed, and multi-thread execution traces."
+  },
+  {
+    "id": "deskhand-ultron-computer-agent/description",
+    "source": "deskhand-ultron-computer-agent",
+    "title": "Deskhand & ULTRON – Sandboxed Computer Agent & Intelligent OS",
+    "section": "description",
+    "text": "Sandboxed AI teammate (Deskhand — Flip the Switch Hackathon Track 01) and Windows Intelligent OS layer (ULTRON) featuring a GPT-4o Vision-Action loop, Dual-Brain cognition (<300ms Reflex Brain + D-Brain DAG planner), 4-stage Ghost Validation kernel, and live mobile/desktop 2FA takeover."
+  },
+  {
+    "id": "deskhand-ultron-computer-agent/problem",
+    "source": "deskhand-ultron-computer-agent",
+    "title": "Deskhand & ULTRON – Sandboxed Computer Agent & Intelligent OS",
+    "section": "problem",
+    "text": "Legacy admin portals and vendor sites lack APIs, forcing manual UI chores. However, autonomous computer-use agents suffer from high latency on simple actions, runaway vision API bills, and catastrophic risk if an LLM executes destructive clicks or shell commands unguarded."
+  },
+  {
+    "id": "deskhand-ultron-computer-agent/tradeoffs",
+    "source": "deskhand-ultron-computer-agent",
+    "title": "Deskhand & ULTRON – Sandboxed Computer Agent & Intelligent OS",
+    "section": "tradeoffs",
+    "text": "Enforced the core security invariant: 'Models only propose ActionProposals; deterministic policy executes.' Routed simple T0/T1 intents via a <300ms Reflex Brain, enforced a compact <1.5KB Semantic Meta State (SMS) handoff to D-Brain, persisted a hard 150-call disk budget cap, and required 4-stage Ghost Validation receipts before any engine execution."
+  },
+  {
+    "id": "deskhand-ultron-computer-agent/impact",
+    "source": "deskhand-ultron-computer-agent",
+    "title": "Deskhand & ULTRON – Sandboxed Computer Agent & Intelligent OS",
+    "section": "impact",
+    "text": "Enabled reliable automation of non-API legacy web workflows (bug reproduction, admin updates with 2FA) with zero budget overruns and tamper-evident JSONL audit trails."
+  },
+  {
+    "id": "deskhand-ultron-computer-agent/gained",
+    "source": "deskhand-ultron-computer-agent",
+    "title": "Deskhand & ULTRON – Sandboxed Computer Agent & Intelligent OS",
+    "section": "gained",
+    "text": "Pioneered strict separation between model action proposals and deterministic policy execution, shadow dry-run impact simulation, and resource-governed local/cloud dual-brain routing."
+  },
+  {
+    "id": "deskhand-ultron-computer-agent/architecture",
+    "source": "deskhand-ultron-computer-agent",
+    "title": "Deskhand & ULTRON – Sandboxed Computer Agent & Intelligent OS",
+    "section": "architecture",
+    "text": "Cognitive Gate: Reflex Brain (<300ms) + D-Brain (DAG Planner) → Semantic Meta State (SMS <1.5KB) Context Handoff → 4-Stage Ghost Validation (Schema → Sandbox → Shadow Dry-Run → Receipt) → Sandboxed Playwright Vision-Action Loop + 150-Call Hard Disk Budget → Safety Switch (1-Tap FaceID Approval) & Live CDP 2FA Takeover"
+  },
+  {
+    "id": "deskhand-ultron-computer-agent/stack",
+    "source": "deskhand-ultron-computer-agent",
+    "title": "Deskhand & ULTRON – Sandboxed Computer Agent & Intelligent OS",
+    "section": "stack",
+    "text": "TypeScript, Node.js 22, Python, Playwright (CDP), Azure OpenAI GPT-4o Vision, Fastify, WebSockets, SwiftUI"
+  },
+  {
+    "id": "deskhand-ultron-computer-agent/highlight-1",
+    "source": "deskhand-ultron-computer-agent",
+    "title": "Deskhand & ULTRON – Sandboxed Computer Agent & Intelligent OS",
+    "section": "highlight-1",
+    "text": "Built Deskhand (Flip the Switch Hackathon Track 01: Best Business Workflow) featuring an isolated Playwright Chromium runtime, GPT-4o VisionPlanner, and real-time Switch/WebSocket protocol bridge."
+  },
+  {
+    "id": "deskhand-ultron-computer-agent/highlight-2",
+    "source": "deskhand-ultron-computer-agent",
+    "title": "Deskhand & ULTRON – Sandboxed Computer Agent & Intelligent OS",
+    "section": "highlight-2",
+    "text": "Implemented a deterministic + model-backed Safety Switch that pauses high-risk mutations for 1-tap human approval, plus live CDP screen takeover for 2FA challenges."
+  },
+  {
+    "id": "deskhand-ultron-computer-agent/highlight-3",
+    "source": "deskhand-ultron-computer-agent",
+    "title": "Deskhand & ULTRON – Sandboxed Computer Agent & Intelligent OS",
+    "section": "highlight-3",
+    "text": "Enforced a hard 150-call disk-persisted budget guard and zero-API-call on-device Apple SFSpeechRecognizer voice transcription."
+  },
+  {
+    "id": "deskhand-ultron-computer-agent/highlight-4",
+    "source": "deskhand-ultron-computer-agent",
+    "title": "Deskhand & ULTRON – Sandboxed Computer Agent & Intelligent OS",
+    "section": "highlight-4",
+    "text": "Architected ULTRON's 6-pillar Windows Intelligent OS specification with T0–T3 permission tiers, 4-stage Ghost Validation receipts, and 3-tier semantic memory."
+  },
+  {
+    "id": "thinkova-edtech-platform/description",
+    "source": "thinkova-edtech-platform",
+    "title": "ThinkOva (LvlUp) – Applied AI EdTech Commerce & Learning Platform",
+    "section": "description",
+    "text": "Production EdTech platform for an 8-week applied AI & Robotics program featuring a dual-database MongoDB router with circuit-breaker failover, Cashfree v3 payment state machine, dynamic level progression, and automated WhatsApp/Email workflows."
+  },
+  {
+    "id": "thinkova-edtech-platform/problem",
+    "source": "thinkova-edtech-platform",
+    "title": "ThinkOva (LvlUp) – Applied AI EdTech Commerce & Learning Platform",
+    "section": "problem",
+    "text": "Stale client simulation data caused new users to jump to Level 6 without enrolling or paying, while unverified checkout clicks granted premature course access and abandoned checkouts lacked automated recovery."
+  },
+  {
+    "id": "thinkova-edtech-platform/tradeoffs",
+    "source": "thinkova-edtech-platform",
+    "title": "ThinkOva (LvlUp) – Applied AI EdTech Commerce & Learning Platform",
+    "section": "tradeoffs",
+    "text": "Pre-created enrollment intents with `status: PENDING_PAYMENT` linked to `AWAITING_PAYMENT` orders upon Cashfree session initialization. This powers 60-minute abandoned-cart recovery crons and instant webhook correlation while strictly gating all learning portal routes behind `status === ENROLLED`."
+  },
+  {
+    "id": "thinkova-edtech-platform/impact",
+    "source": "thinkova-edtech-platform",
+    "title": "ThinkOva (LvlUp) – Applied AI EdTech Commerce & Learning Platform",
+    "section": "impact",
+    "text": "Closed unauthorized course access loopholes, automated seat-recovery reminders for abandoned checkouts (>60 mins), and streamlined parent-student onboarding."
+  },
+  {
+    "id": "thinkova-edtech-platform/gained",
+    "source": "thinkova-edtech-platform",
+    "title": "ThinkOva (LvlUp) – Applied AI EdTech Commerce & Learning Platform",
+    "section": "gained",
+    "text": "Deep command of payment gateway webhook idempotency, multi-tenant database routing, and event-driven transactional messaging across WhatsApp and Microsoft 365."
+  },
+  {
+    "id": "thinkova-edtech-platform/architecture",
+    "source": "thinkova-edtech-platform",
+    "title": "ThinkOva (LvlUp) – Applied AI EdTech Commerce & Learning Platform",
+    "section": "architecture",
+    "text": "Parent/Ward Onboarding & Mandatory Session Guard → Cashfree v3 Order Hold (PENDING_PAYMENT) & Webhook Correlator → Dual-Database Router (thinkova_schools & thinkova_commerce) + Circuit Breaker → Dynamic Level 1–8 Curriculum & Learning State Analyzer → Cron Pre-Aggregators → Microsoft Graph Email + OpenWA WhatsApp"
+  },
+  {
+    "id": "thinkova-edtech-platform/stack",
+    "source": "thinkova-edtech-platform",
+    "title": "ThinkOva (LvlUp) – Applied AI EdTech Commerce & Learning Platform",
+    "section": "stack",
+    "text": "Next.js 16, TypeScript, React 19, MongoDB Atlas, Cashfree PG v3, Microsoft Graph API, OpenWA WhatsApp, Vitest"
+  },
+  {
+    "id": "thinkova-edtech-platform/highlight-1",
+    "source": "thinkova-edtech-platform",
+    "title": "ThinkOva (LvlUp) – Applied AI EdTech Commerce & Learning Platform",
+    "section": "highlight-1",
+    "text": "Architected a domain-partitioned Dual-Database Router with automatic circuit-breaker failover and universal schema normalization."
+  },
+  {
+    "id": "thinkova-edtech-platform/highlight-2",
+    "source": "thinkova-edtech-platform",
+    "title": "ThinkOva (LvlUp) – Applied AI EdTech Commerce & Learning Platform",
+    "section": "highlight-2",
+    "text": "Integrated live Cashfree v3 checkout and webhook verification, ensuring enrollments transition from PENDING_PAYMENT to ENROLLED only upon payment confirmation."
+  },
+  {
+    "id": "thinkova-edtech-platform/highlight-3",
+    "source": "thinkova-edtech-platform",
+    "title": "ThinkOva (LvlUp) – Applied AI EdTech Commerce & Learning Platform",
+    "section": "highlight-3",
+    "text": "Eliminated all stale simulation states so newly enrolled students dynamically initialize at Level 1 with real-time weekly milestone tracking."
+  },
+  {
+    "id": "thinkova-edtech-platform/highlight-4",
+    "source": "thinkova-edtech-platform",
+    "title": "ThinkOva (LvlUp) – Applied AI EdTech Commerce & Learning Platform",
+    "section": "highlight-4",
+    "text": "Wired automated cron jobs (15-min abandoned cart recovery, installment reminders, and instant enrollment confirmations) via Microsoft Graph API and OpenWA."
+  },
+  {
+    "id": "sap-supply-chain-graph-rag/description",
+    "source": "sap-supply-chain-graph-rag",
+    "title": "SAP Agentic Supply Chain Control Plane & Rootwise GVC Analyzer",
+    "section": "description",
+    "text": "Graph-RAG supply chain control plane modeled on SAP S/4HANA tables (LFA1, MARA, EKPO, RESB, AFKO, LIPS) that calculates supplier delay blast radius, EUR revenue exposure, and alternate sourcing mitigations, paired with the Rootwise GVC variance workspace."
+  },
+  {
+    "id": "sap-supply-chain-graph-rag/problem",
+    "source": "sap-supply-chain-graph-rag",
+    "title": "SAP Agentic Supply Chain Control Plane & Rootwise GVC Analyzer",
+    "section": "problem",
+    "text": "Answering 'If Supplier X is delayed, which plants, production orders, and customer deliveries are affected?' requires 4-hop relational traversal where vector text RAG hallucinates links and flags unaffected orders."
+  },
+  {
+    "id": "sap-supply-chain-graph-rag/tradeoffs",
+    "source": "sap-supply-chain-graph-rag",
+    "title": "SAP Agentic Supply Chain Control Plane & Rootwise GVC Analyzer",
+    "section": "tradeoffs",
+    "text": "Used GPT-4o strictly for semantic parameter extraction and grounded narrative synthesis, while delegating graph traversal to parameterized Neo4j Cypher templates and a deterministic Python Impact Engine wrapped in a Pydantic Evidence Contract—plus a 100% offline regex/template fallback."
+  },
+  {
+    "id": "sap-supply-chain-graph-rag/impact",
+    "source": "sap-supply-chain-graph-rag",
+    "title": "SAP Agentic Supply Chain Control Plane & Rootwise GVC Analyzer",
+    "section": "impact",
+    "text": "Delivered instant, provenance-cited blast-radius analysis and interactive PyVis graph visualizations with offline regex/template fallback support."
+  },
+  {
+    "id": "sap-supply-chain-graph-rag/gained",
+    "source": "sap-supply-chain-graph-rag",
+    "title": "SAP Agentic Supply Chain Control Plane & Rootwise GVC Analyzer",
+    "section": "gained",
+    "text": "Expertise in Graph-RAG architecture, ontology-constrained Cypher generation, and combining deterministic operations-research calculations with LLM narrative synthesis."
+  },
+  {
+    "id": "sap-supply-chain-graph-rag/architecture",
+    "source": "sap-supply-chain-graph-rag",
+    "title": "SAP Agentic Supply Chain Control Plane & Rootwise GVC Analyzer",
+    "section": "architecture",
+    "text": "Natural Language Query → Semantic Router Agent → Domain Agents (SupplierImpact · DeliveryRootCause · PlantImpact) → Parameterized Cypher Traversal on Neo4j SAP Ontology → Deterministic Impact Engine (Safety Stock & EUR Revenue Exposure) → Zero-Hallucination Pydantic Evidence Contract → Grounded Explainer"
+  },
+  {
+    "id": "sap-supply-chain-graph-rag/stack",
+    "source": "sap-supply-chain-graph-rag",
+    "title": "SAP Agentic Supply Chain Control Plane & Rootwise GVC Analyzer",
+    "section": "stack",
+    "text": "Python, Neo4j AuraDB, Cypher, GPT-4o, Pydantic, Streamlit, PyVis, React"
+  },
+  {
+    "id": "sap-supply-chain-graph-rag/highlight-1",
+    "source": "sap-supply-chain-graph-rag",
+    "title": "SAP Agentic Supply Chain Control Plane & Rootwise GVC Analyzer",
+    "section": "highlight-1",
+    "text": "Modeled a 5-entity, 5-relationship SAP S/4HANA ontology in Neo4j AuraDB with full table provenance (LFA1, MARA, MARC, RESB, AFKO, LIKP/LIPS)."
+  },
+  {
+    "id": "sap-supply-chain-graph-rag/highlight-2",
+    "source": "sap-supply-chain-graph-rag",
+    "title": "SAP Agentic Supply Chain Control Plane & Rootwise GVC Analyzer",
+    "section": "highlight-2",
+    "text": "Built specialized domain microservice agents and a deterministic Impact & Sourcing Engine that computes inventory buffer status, EUR revenue at risk, and alternate supplier lead times."
+  },
+  {
+    "id": "sap-supply-chain-graph-rag/highlight-3",
+    "source": "sap-supply-chain-graph-rag",
+    "title": "SAP Agentic Supply Chain Control Plane & Rootwise GVC Analyzer",
+    "section": "highlight-3",
+    "text": "Enforced strict Pydantic Evidence Contracts so the Grounded Explainer Agent cites exact SAP source tables without hallucinating unaffected orders."
+  },
+  {
+    "id": "sap-supply-chain-graph-rag/highlight-4",
+    "source": "sap-supply-chain-graph-rag",
+    "title": "SAP Agentic Supply Chain Control Plane & Rootwise GVC Analyzer",
+    "section": "highlight-4",
+    "text": "Built the companion Rootwise React prototype for 4-stage agentic comparison of Global Value Chain (GVC) and Cost Analyst variance thresholds."
+  },
+  {
+    "id": "nexacore-adp-sentinel/description",
+    "source": "nexacore-adp-sentinel",
+    "title": "NexaCore, AI Rule Builder (ADP) & Sentinel Security Suite",
+    "section": "description",
+    "text": "Foundational AI engineering suite: NexaCore (Dino 1.0 ReAct agent with web grounding & self-learning PostgreSQL RAG), AI Rule Builder (visual React Flow pipeline studio & Agent Data Protocol SFT exporter), and Sentinel (multi-channel phishing detection with agentic Threat RAG)."
+  },
+  {
+    "id": "nexacore-adp-sentinel/problem",
+    "source": "nexacore-adp-sentinel",
+    "title": "NexaCore, AI Rule Builder (ADP) & Sentinel Security Suite",
+    "section": "problem",
+    "text": "Solved three core bottlenecks: ephemeral chat sessions lacking persistent self-learning memory (NexaCore), incompatible multi-agent trajectory formats for supervised fine-tuning (ADP), and opaque single-model phishing filters (Sentinel)."
+  },
+  {
+    "id": "nexacore-adp-sentinel/tradeoffs",
+    "source": "nexacore-adp-sentinel",
+    "title": "NexaCore, AI Rule Builder (ADP) & Sentinel Security Suite",
+    "section": "tradeoffs",
+    "text": "In NexaCore, used PostgreSQL full-text chunked retrieval + provider-cascade fallbacks (SambaNova/HF/local) for high uptime. In ADP, enforced strict Pydantic trajectory validation before JSONL SFT export."
+  },
+  {
+    "id": "nexacore-adp-sentinel/impact",
+    "source": "nexacore-adp-sentinel",
+    "title": "NexaCore, AI Rule Builder (ADP) & Sentinel Security Suite",
+    "section": "impact",
+    "text": "Created reusable blueprints for autonomous knowledge accumulation, visual rule simulation, and explainable cybersecurity risk scoring."
+  },
+  {
+    "id": "nexacore-adp-sentinel/gained",
+    "source": "nexacore-adp-sentinel",
+    "title": "NexaCore, AI Rule Builder (ADP) & Sentinel Security Suite",
+    "section": "gained",
+    "text": "Practical command of ReAct loop state management, visual node-graph execution engines, SFT dataset schema standardization, and adversarial NLP feature engineering."
+  },
+  {
+    "id": "nexacore-adp-sentinel/architecture",
+    "source": "nexacore-adp-sentinel",
+    "title": "NexaCore, AI Rule Builder (ADP) & Sentinel Security Suite",
+    "section": "architecture",
+    "text": "NexaCore: Dino 1.0 ReAct Loop + Chunked PostgreSQL RAG + Image Cascade → AI Rule Builder: React Flow Node Graph → Simulation Lab → ADP SFT JSONL → Sentinel: Gmail/SMS Ingestion → Ensemble ML + URL/NLP Scorer → Threat RAG"
+  },
+  {
+    "id": "nexacore-adp-sentinel/stack",
+    "source": "nexacore-adp-sentinel",
+    "title": "NexaCore, AI Rule Builder (ADP) & Sentinel Security Suite",
+    "section": "stack",
+    "text": "Python, Node.js, React Flow, PostgreSQL, SambaNova API, Pydantic, Scikit-Learn, Flask"
+  },
+  {
+    "id": "nexacore-adp-sentinel/highlight-1",
+    "source": "nexacore-adp-sentinel",
+    "title": "NexaCore, AI Rule Builder (ADP) & Sentinel Security Suite",
+    "section": "highlight-1",
+    "text": "NexaCore: Engineered the Dino 1.0 ReAct loop with live web search, persistent chunked RAG knowledge storage, and a multi-provider image generation cascade."
+  },
+  {
+    "id": "nexacore-adp-sentinel/highlight-2",
+    "source": "nexacore-adp-sentinel",
+    "title": "NexaCore, AI Rule Builder (ADP) & Sentinel Security Suite",
+    "section": "highlight-2",
+    "text": "AI Rule Builder & ADP: Built a visual React Flow rule designer and Simulation Lab that converts raw agent trajectories into validated SFT training datasets."
+  },
+  {
+    "id": "nexacore-adp-sentinel/highlight-3",
+    "source": "nexacore-adp-sentinel",
+    "title": "NexaCore, AI Rule Builder (ADP) & Sentinel Security Suite",
+    "section": "highlight-3",
+    "text": "Sentinel (SafeChat): Combined ensemble ML models, URL/behavioral feature extraction, and an agentic RAG threat intelligence loop for real-time phishing detection."
+  }
+]

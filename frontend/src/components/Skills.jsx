@@ -20,7 +20,7 @@ const skillNames = {
 export default function Skills() {
   return (
     <section id="skills" className="folio-wrap skills-section" aria-labelledby="skills-heading">
-      <ScrollReveal className="folio-section-head"><h2 id="skills-heading">Skills & tools</h2></ScrollReveal>
+      <ScrollReveal className="folio-section-head"><h1 id="skills-heading">Skills & tools</h1></ScrollReveal>
       <div className="skills-grid">
         {groups.map(({ title, tools }) => (
           <ScrollReveal className="skill-group" key={title}>

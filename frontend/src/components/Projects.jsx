@@ -16,7 +16,7 @@ export default function Projects() {
   return (
     <section id="case-studies" className="folio-wrap folio-work">
       <ScrollReveal className="folio-section-head">
-        <h2>Selected work</h2>
+        <h1>Selected work</h1>
         <label className="folio-filter">
           <select aria-label="Filter projects" value={category} onChange={e => setCategory(e.target.value)}>
             {["All disciplines", "Résumé projects", ...new Set(projects.map(p => p.category))].map(value => <option key={value}>{value}</option>)}
@@ -29,11 +29,12 @@ export default function Projects() {
             <Link className="project-row" to={spaceUrl(project.slug)}
               onClick={() => trackProjectClick(project.title, "case_study_screen", spaceUrl(project.slug))}>
               <span className="project-summary">
+                <span className="project-domain">{project.category}</span>
                 <span className="project-name">{project.title.split(" – ")[0]}</span>
                 <span className="project-subtitle">{project.subtitle}</span>
               </span>
-              <span className="project-domain">{project.category}</span>
-              <span className="project-open"><ArrowUpRight size={20} /></span>
+              <span className="project-role">{project.role}</span>
+              <span className="project-open" aria-hidden="true"><ArrowUpRight size={20} /></span>
             </Link>
           </ScrollReveal>
         ))}

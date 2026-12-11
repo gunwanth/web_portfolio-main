@@ -3,10 +3,10 @@ import portrait from "../assets/gunvanth-cutout.webp";
 
 const frame = { width: 640, height: 800 };
 const portraitHeight = 744;
-const portraitWidth = portraitHeight * 959 / 1639;
+const portraitWidth = portraitHeight * 768 / 1312;
 const placement = {
   x: (frame.width - portraitWidth) / 2,
-  y: (frame.height - portraitHeight) / 2,
+  y: frame.height - portraitHeight,
   width: portraitWidth,
   height: portraitHeight
 };

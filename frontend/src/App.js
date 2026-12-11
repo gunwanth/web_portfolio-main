@@ -1,14 +1,13 @@
 import React, { useEffect, useState, useCallback, lazy } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { spaceUrl } from "./lib/spaces";
+import { homeDestination, portfolioSections, spaceUrl } from "./lib/spaces";
 import "./App.css";
 import "./portfolio.css";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
-import Projects from "./components/Projects";
-import Skills from "./components/Skills";
+import HomeDirectory from "./components/HomeDirectory";
+import HomePractice from "./components/HomePractice";
 import ScrollReveal from "./components/ScrollReveal";
-import WorkbenchSection from "./components/WorkbenchSection";
 import Footer from "./components/Footer";
 import SEO from "./components/SEO";
 import { Toaster } from "./components/ui/toaster";
@@ -24,9 +23,13 @@ import {
 
 import { ContentBoundary, NearViewport } from "./components/ContentBoundary";
 
+const Projects = lazy(() => import("./components/Projects"));
+const Skills = lazy(() => import("./components/Skills"));
+const WorkbenchSection = lazy(() => import("./components/WorkbenchSection"));
 const CaseStudyScreen = lazy(() => import("./components/CaseStudyScreen"));
 const EngineeringWiki = lazy(() => import("./components/EngineeringWiki"));
 const CommandPalette = lazy(() => import("./components/CommandPalette"));
+const PortfolioAssistant = lazy(() => import("./components/PortfolioAssistant"));
 const Contact = lazy(() => import("./components/Contact"));
 
 const BACKEND_URL = (process.env.REACT_APP_BACKEND_URL || "").trim();
@@ -39,9 +42,13 @@ function App() {
   const location = useLocation();
   const navigate = useNavigate();
   const spaceId = new URLSearchParams(location.search).get("space") ?? "home";
+  const sectionPage = portfolioSections.find(section => section.id === spaceId);
+  const legacyDestination = spaceId === "home" ? homeDestination(location.hash.slice(1)) : "";
+  const legacySection = legacyDestination && !legacyDestination.startsWith(spaceUrl("home"));
   const selectedProject = projects.find(project => project.slug === spaceId);
   const pagePath = spaceId === "home" ? "/" : "/" + spaceUrl(spaceId);
   const pageTitle = selectedProject ? selectedProject.title + " | Gunvanth Madabattula" :
+    sectionPage ? sectionPage.title + " | Gunvanth Madabattula" :
     spaceId === "wiki" ? "Architecture wiki | Gunvanth Madabattula" :
     spaceId === "home" ? undefined : "Page not found | Gunvanth Madabattula";
   const [isCommandOpen, setIsCommandOpen] = useState(false);
@@ -76,10 +83,14 @@ function App() {
   }, [pagePath]);
 
   useEffect(() => {
+    if (legacySection) {
+      navigate(legacyDestination, { replace: true });
+      return;
+    }
     const section = spaceId === "home" && location.hash && document.getElementById(location.hash.slice(1));
     if (section) section.scrollIntoView({ behavior: "instant" });
     else window.scrollTo({ top: 0, behavior: "instant" });
-  }, [spaceId, location.hash, location.key]);
+  }, [spaceId, location.hash, location.key, legacyDestination, legacySection, navigate]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -105,7 +116,7 @@ function App() {
 
   const handleNavigateHome = useCallback((targetSectionId) => {
     trackNavigationClick(targetSectionId || "home", "view_switch");
-    navigate(spaceUrl("home", targetSectionId));
+    navigate(homeDestination(targetSectionId));
   }, [navigate]);
 
   const handleDownloadResume = useCallback(async () => {
@@ -175,8 +186,9 @@ function App() {
       data-theme={activeTheme.id}
       data-space-id={spaceId}
     >
-      <SEO path={pagePath} title={pageTitle} description={selectedProject?.description} />
+      <SEO path={pagePath} title={pageTitle} description={selectedProject?.description ?? sectionPage?.description} />
       <Header
+        activeSpace={selectedProject ? "work" : spaceId}
         onOpenCommand={() => setIsCommandOpen(true)}
       />
 
@@ -202,14 +214,12 @@ function App() {
       </ContentBoundary>
 
       {/* VIEW 3: Minimal, Low-Scroll Executive Home */}
-      {spaceId === "home" && (
+      {spaceId === "home" && !legacySection && (
         <main>
           <Hero key={location.hash ? "section" : location.key} onDownloadResume={handleDownloadResume} />
 
-          <Projects />
-          <Skills />
-
-          <WorkbenchSection onOpenWikiScreen={handleOpenWikiScreen} />
+          <HomeDirectory />
+          <HomePractice />
 
           <div id="contact">
             <NearViewport><Contact onDownloadResume={handleDownloadResume} /></NearViewport>
@@ -217,7 +227,17 @@ function App() {
         </main>
       )}
 
-      {!selectedProject && spaceId !== "home" && spaceId !== "wiki" && (
+      {sectionPage && (
+        <main className="portfolio-section-page" key={spaceId}>
+          <ContentBoundary>
+            {spaceId === "work" && <Projects />}
+            {spaceId === "skills" && <Skills />}
+            {spaceId === "about" && <WorkbenchSection onOpenWikiScreen={handleOpenWikiScreen} />}
+          </ContentBoundary>
+        </main>
+      )}
+
+      {!selectedProject && !sectionPage && spaceId !== "home" && spaceId !== "wiki" && (
         <main className="folio-wrap folio-detail">
           <ScrollReveal>
             <h1 className="detail-title">Page not found</h1>
@@ -226,6 +246,7 @@ function App() {
         </main>
       )}
 
+      <React.Suspense fallback={null}><PortfolioAssistant /></React.Suspense>
       <Footer
         activeTheme={activeTheme}
         setActiveThemeId={setActiveThemeId}

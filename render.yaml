@@ -17,9 +17,23 @@ services:
         value: "portfolio_db"
       - key: MONGO_URL
         sync: false
-      - key: SMTP_EMAIL
+      - key: SMTP_HOST
+        value: "smtp.gmail.com"
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
         sync: false
       - key: SMTP_PASSWORD
         sync: false
       - key: RECIPIENT_EMAIL
         sync: false
+      - key: ASSISTANT_API_KEY
+        sync: false
+      - key: ASSISTANT_MODEL
+        value: "gpt-4o-mini"
+      - key: ASSISTANT_API_BASE
+        value: "https://api.openai.com/v1"
+      - key: NVIDIA_API_KEY
+        sync: false
+      - key: NVIDIA_GENERATION_MODEL
+        value: "nvidia/nemotron-3.5-bolt-e4b"

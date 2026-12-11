@@ -81,11 +81,13 @@ async def submit_contact_form(contact: ContactSubmissionCreate, request: Request
 
         # Store in database
         db = get_database()
+        stored = False
         try:
             if db is None:
                 logger.warning("MongoDB is not configured. Contact submission was not stored.")
             else:
                 await db.contact_submissions.insert_one(submission.dict())
+                stored = True
                 logger.info(f"Contact submission stored in database from {contact.email}")
         except Exception as e:
             logger.error(f"Failed to store contact submission: {str(e)}")
@@ -106,7 +108,9 @@ async def submit_contact_form(contact: ContactSubmissionCreate, request: Request
                 email_sent=True,
             )
 
-        logger.warning(f"Email notification was not sent for contact submission from {contact.email}")
+        logger.warning("Email notification was not sent for a contact submission")
+        if not stored:
+            raise HTTPException(status_code=503, detail="The inquiry could not be saved or delivered.")
         return ContactResponse(
             success=True,
             message="Your message was saved, but email delivery is not configured on the server.",

@@ -6,11 +6,11 @@ import { spaceUrl } from "../lib/spaces";
 import { trackNavigationClick } from "../lib/gtm";
 
 const links = [
-  ["Work", "home", "case-studies"], ["Skills", "home", "skills"],
-  ["About", "home", "workbench"], ["Wiki", "wiki"], ["Contact", "home", "contact"]
+  ["Work", "work"], ["Skills", "skills"],
+  ["About", "about"], ["Wiki", "wiki"], ["Contact", "home", "contact"]
 ];
 
-export default function Header({ onOpenCommand }) {
+export default function Header({ onOpenCommand, activeSpace }) {
   const [open, setOpen] = useState(false);
   const header = useRef(null);
   const toggle = useRef(null);
@@ -59,7 +59,7 @@ export default function Header({ onOpenCommand }) {
         </button>
         <nav id="portfolio-nav" data-open={open || undefined} aria-label="Main navigation">
           {links.map(([label, space, section]) => (
-            <Link key={label} to={spaceUrl(space, section)} onClick={() => navigate(section || space)}>{label}</Link>
+            <Link key={label} to={spaceUrl(space, section)} aria-current={activeSpace === space && !section ? "page" : undefined} onClick={() => navigate(section || space)}>{label}</Link>
           ))}
           <button className="quick-search" onClick={() => { setOpen(false); onOpenCommand(); }} aria-label="Search portfolio" title="Search portfolio (Ctrl or Command + K)"><Search size={17} /><span className="nav-search-label">Search portfolio</span></button>
         </nav>

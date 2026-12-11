@@ -1,6 +1,7 @@
 import React from "react";
 import {
   ArrowLeft,
+  ArrowRight,
   Github,
   ExternalLink,
   Lightbulb,
@@ -12,10 +13,12 @@ import {
   Layers
 } from "lucide-react";
 import { projects } from "../data/mock";
+import ArchitectureDiagram from "./ArchitectureDiagram";
 import ScrollReveal from "./ScrollReveal";
 
 const CaseStudyScreen = ({ project, onBack, onSelectProject }) => {
   if (!project) return null;
+  const nextProject = projects[(projects.findIndex(entry => entry.slug === project.slug) + 1) % projects.length];
 
   return (
     <main className="folio-detail case-study">
@@ -53,7 +56,7 @@ const CaseStudyScreen = ({ project, onBack, onSelectProject }) => {
               >
                 {projects.map((p) => (
                   <option key={p.id} value={p.slug}>
-                    {p.title}
+                    {p.title.split(" – ")[0]}
                   </option>
                 ))}
               </select>
@@ -128,6 +131,8 @@ const CaseStudyScreen = ({ project, onBack, onSelectProject }) => {
             ))}
           </div>
         </ScrollReveal>
+
+        {project.motionNodes?.length > 0 && <ArchitectureDiagram key={project.slug} nodes={project.motionNodes} />}
 
         {/* 1. Hard Numbers & Verified Benchmarks */}
         {project.benchmarks && (
@@ -286,6 +291,15 @@ const CaseStudyScreen = ({ project, onBack, onSelectProject }) => {
             </ScrollReveal>
           </div>
         </div>
+        <nav className="case-study-pagination" aria-label="Case study navigation">
+          <button className="folio-link" type="button" onClick={onBack}>
+            <ArrowLeft size={16} aria-hidden="true" /> All work
+          </button>
+          <button className="folio-link case-study-next" type="button" onClick={() => onSelectProject(nextProject)}>
+            <span><span>Next case study</span>{nextProject.title.split(" – ")[0]}</span>
+            <ArrowRight size={18} aria-hidden="true" />
+          </button>
+        </nav>
       </div>
     </main>
   );
