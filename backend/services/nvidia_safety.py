@@ -1,20 +1,24 @@
+import logging
 import os
+import re
 
 import httpx
 from fastapi import HTTPException
 
+logger = logging.getLogger(__name__)
+
 
 async def allow_prompt(prompt: str) -> bool:
-    key = os.getenv("NVIDIA_API_KEY")
+    key = re.sub(r"\s+", "", os.getenv("NVIDIA_API_KEY") or "")
     if not key:
         return True
     try:
-        async with httpx.AsyncClient(timeout=8) as client:
+        async with httpx.AsyncClient(timeout=15) as client:
             result = await client.post(
                 "https://integrate.api.nvidia.com/v1/chat/completions",
                 headers={"Authorization": f"Bearer {key}"},
                 json={
-                    "model": "nvidia/nemotron-3.5-embed-8b",
+                    "model": "nvidia/nemotron-3.5-content-safety",
                     "messages": [{"role": "user", "content": prompt}],
                     "stream": False,
                     "max_tokens": 64,
@@ -41,5 +45,9 @@ async def allow_prompt(prompt: str) -> bool:
                         return True
                     return False
             raise ValueError("Missing safety verdict")
+    except httpx.HTTPStatusError as exc:
+        logger.warning("NVIDIA safety service returned HTTP %s: %s", exc.response.status_code, exc.response.text[:200])
+        raise HTTPException(503, "Safety service unavailable") from exc
     except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as exc:
+        logger.warning("NVIDIA safety check failed (%s): %s", type(exc).__name__, exc)
         raise HTTPException(503, "Safety service unavailable") from exc

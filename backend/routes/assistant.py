@@ -121,12 +121,12 @@ def retrieve(query: RetrievalQuery):
 
 @router.post("/assistant")
 async def answer_question(question: Question, request: Request):
-    key = os.getenv("ASSISTANT_API_KEY")
+    key = re.sub(r"\s+", "", os.getenv("ASSISTANT_API_KEY") or "")
     base = os.getenv("ASSISTANT_API_BASE", "https://api.openai.com/v1").rstrip("/")
     model = os.getenv("ASSISTANT_MODEL", "gpt-4o-mini")
     generation_options = {}
     if not key:
-        key = os.getenv("NVIDIA_API_KEY")
+        key = re.sub(r"\s+", "", os.getenv("NVIDIA_API_KEY") or "")
         base = "https://integrate.api.nvidia.com/v1"
         model = (os.getenv("NVIDIA_GENERATION_MODEL") or "").strip()
         non_generation_models = {
