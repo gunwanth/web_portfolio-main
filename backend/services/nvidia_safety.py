@@ -14,7 +14,7 @@ async def allow_prompt(prompt: str) -> bool:
                 "https://integrate.api.nvidia.com/v1/chat/completions",
                 headers={"Authorization": f"Bearer {key}"},
                 json={
-                    "model": "nvidia/nemotron-3.5-content-safety",
+                    "model": "nvidia/nemotron-3.5-embed-8b",
                     "messages": [{"role": "user", "content": prompt}],
                     "stream": False,
                     "max_tokens": 64,
