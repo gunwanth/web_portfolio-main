@@ -137,7 +137,12 @@ export default function PortfolioAssistant() {
   const log = useRef(null);
   const pending = useRef(null);
   useEffect(() => () => pending.current?.abort(), []);
-  useEffect(() => { if (open) input.current?.focus(); }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    input.current?.focus();
+    // Wake sleeping Render free-tier backend while the visitor types.
+    fetch(api + "/", { mode: "no-cors" }).catch(() => {});
+  }, [open]);
   useEffect(() => { if (log.current) log.current.scrollTop = log.current.scrollHeight; }, [messages, busy, open, error, inquiry]);
   function close() {setOpen(false); trigger.current?.focus();}
   async function send(event) {
@@ -165,7 +170,7 @@ export default function PortfolioAssistant() {
     setMessages(next); setDraft(""); setError(""); setBusy(true);
     const controller = new AbortController();
     pending.current = controller;
-    const timer = setTimeout(() => controller.abort(), 45000);
+    const timer = setTimeout(() => controller.abort(), 90000);
     try {
       const history = next.slice(-7).map(({role, content}) => ({role, content}));
       const result = await reply(history, controller.signal);
