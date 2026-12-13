@@ -4,6 +4,7 @@
 export const personalInfo = {
   name: "GUNVANTH MADABATTULA",
   shortName: "Gunvanth",
+  introduction: "I build enterprise search systems and evaluate how accurately they answer questions.",
   roleBadge: "AI Engineer · Agentic RAG · Multi-Agent Systems · Full Stack",
   title: "AI Engineer | Generative AI | Agentic AI | Full Stack Development",
   positioning:
@@ -16,6 +17,7 @@ export const personalInfo = {
   availability: "Available for AI Engineer & Full-Stack Roles",
   currentCompany: "AAVIL",
   currentRole: "Full Stack AI Engineer",
+  assistantTitle: "AI Engineer",
   linkedin: "https://www.linkedin.com/in/gunvanth-m/",
   github: "https://github.com/gunwanth",
   resumeUrl: "/Gunvanth_Madabattula_Resume.pdf",
@@ -55,8 +57,8 @@ export const impactMetrics = [
 ];
 
 export const colorContexts = [
-  { id: "clinical-paper", name: "Paper", mode: "light", primaryHex: "#f7f5ee" },
-  { id: "ink", name: "Ink", mode: "dark", primaryHex: "#24251f" }
+  { id: "clinical-paper", name: "Light", mode: "light", primaryHex: "#f7f5ee" },
+  { id: "ink", name: "Dark", mode: "dark", primaryHex: "#24251f" }
 ];
 
 export const experiences = [
@@ -64,6 +66,7 @@ export const experiences = [
     id: 1,
     title: "Full Stack AI Engineer",
     company: "AAVIL",
+    companyName: "AAVI Labs (AAVIL)",
     location: "Remote from Visakhapatnam, India",
     period: "March 2026 – Present",
     type: "Full-Time · Current",
@@ -151,6 +154,12 @@ export const experiences = [
     technologies: ["Python", "Generative AI", "Google Cloud Platform (GCP)", "Prompt Engineering", "Cloud Storage"]
   }
 ];
+
+// Shared with the backend chunk builder so the chat and About page use the same dates.
+export function describeCurrentRole(role) {
+  const start = role.period.split(/\s+[–—-]\s+/)[0];
+  return `I work as an ${personalInfo.assistantTitle} at ${role.companyName || role.company}. I've been working there since ${start}, ${role.location.replace(/^Remote/, "remotely")}.`;
+}
 
 export const projects = [
   {

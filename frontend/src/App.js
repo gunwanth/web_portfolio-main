@@ -188,6 +188,8 @@ function App() {
     >
       <SEO path={pagePath} title={pageTitle} description={selectedProject?.description ?? sectionPage?.description} />
       <Header
+        dark={activeTheme.mode === "dark"}
+        onToggleTheme={() => setActiveThemeId(activeTheme.mode === "dark" ? "clinical-paper" : "ink")}
         activeSpace={selectedProject ? "work" : spaceId}
         onOpenCommand={() => setIsCommandOpen(true)}
       />
@@ -247,10 +249,7 @@ function App() {
       )}
 
       <React.Suspense fallback={null}><PortfolioAssistant /></React.Suspense>
-      <Footer
-        activeTheme={activeTheme}
-        setActiveThemeId={setActiveThemeId}
-      />
+      <Footer />
 
       {isCommandOpen && <ContentBoundary overlay onClose={() => setIsCommandOpen(false)}>
       <CommandPalette

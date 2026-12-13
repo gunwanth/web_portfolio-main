@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { ReactComponent as BrandMark } from "../assets/gm-logo.svg";
 import { Link } from "react-router-dom";
 import { spaceUrl } from "../lib/spaces";
@@ -10,7 +10,7 @@ const links = [
   ["About", "about"], ["Wiki", "wiki"], ["Contact", "home", "contact"]
 ];
 
-export default function Header({ onOpenCommand, activeSpace }) {
+export default function Header({ onOpenCommand, activeSpace, dark, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   const header = useRef(null);
   const toggle = useRef(null);
@@ -63,6 +63,15 @@ export default function Header({ onOpenCommand, activeSpace }) {
           ))}
           <button className="quick-search" onClick={() => { setOpen(false); onOpenCommand(); }} aria-label="Search portfolio" title="Search portfolio (Ctrl or Command + K)"><Search size={17} /><span className="nav-search-label">Search portfolio</span></button>
         </nav>
+        <button type="button" className="theme-switch" role="switch" aria-label="Dark mode"
+          aria-checked={dark} onClick={onToggleTheme} title={dark ? "Switch to light mode" : "Switch to dark mode"}>
+          <span className="theme-track" aria-hidden="true">
+            <span className="theme-thumb">
+              <Sun size={16} fill="currentColor" />
+              <Moon size={16} fill="currentColor" />
+            </span>
+          </span>
+        </button>
       </div>
     </header>
   );

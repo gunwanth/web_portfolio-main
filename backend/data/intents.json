@@ -1,0 +1,36 @@
+{
+  "threshold": 0.64,
+  "margin": 0.06,
+  "ignore": "a an the i me are is am s at please can could would tell share about you your ur u r gunvanth he his does us currently right now these days today presently",
+  "examples": {
+    "current-role": [
+      "where do you work", "where are you working", "where is he employed", "where does Gunvanth work",
+      "which company are you working for", "who do you work for", "who are you working with",
+      "who employs you", "which firm employs you", "where do you work at present", "place of employment",
+      "current employer", "employer", "company name", "what company do you work for", "which organisation do you belong to",
+      "which organization are you with", "current job", "your job title", "what is your role", "your designation",
+      "what do you do", "what do you do for a living", "what's your profession", "occupation", "where do you work from",
+      "what is your job", "what company do you work with", "what do you do for work", "working at which firm",
+      "current workplace", "where were you placed", "what's your company", "your role at AAVIL", "which company", "where you work"
+    ],
+    "location": [
+      "where do you live", "where are you based", "where are you located", "where are you from",
+      "which city do you live in", "your location", "do you live in Bangalore", "are you based in Bengaluru",
+      "working remotely", "are you remote", "do you work from home", "are you in Visakhapatnam",
+      "where do you stay", "working in Bangalore or Vizag", "which city are you working in",
+      "where is your office", "where is the employer located", "where are you living", "where is Gunvanth now"
+    ],
+    "introduction": ["who are you", "introduce yourself", "tell me about yourself", "give me a quick intro", "your bio", "describe yourself"],
+    "education": ["where did you study", "what did you study", "which college", "where did you graduate", "academic background", "education", "qualification", "your degree", "which university did you attend"],
+    "duties": ["what do you do at AAVIL", "what are your responsibilities", "what do you do as an engineer", "what is your day to day work", "what do you do there", "what are you working on", "what are you building"],
+    "tenure": ["since when", "how long", "how long there", "how long have you been there", "how many months there", "when did you join", "how long have you been working there"],
+    "other": [
+      "what project are you working on", "show me your work", "where have you worked", "where did you intern",
+      "what do you think", "what do you recommend", "find work", "how do you work", "what do you use",
+      "work experience", "how does it work", "looking for work", "do you freelance", "are you hiring",
+      "how long have you been using python", "where did you work before", "previous employer", "internship",
+      "what did you work on at aavil", "what does your company do", "what do you do at work", "where can I find your projects",
+      "who made you", "role in project", "what do you charge", "what is your salary"
+    ]
+  }
+}

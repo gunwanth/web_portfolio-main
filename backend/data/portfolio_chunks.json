@@ -4,7 +4,181 @@
     "source": "home",
     "title": "Gunvanth Madabattula",
     "section": "profile",
-    "text": "Full Stack AI Engineer at AAVI Labs and B.Tech CSE (AI & ML) graduate from Gayatri Vidya Parishad College of Engineering (Tech Lead, AI Club). I build production AI systems where probabilistic models propose synthesis and actions, while deterministic contracts—Rubric Evaluators, Pydantic Evidence Schemas, Ghost Validation kernels, and Consolidated Numeric Verifiers—enforce runtime truth. AI Engineer with hands-on experience developing and deploying production-oriented Generative AI applications, Agentic AI workflows, and Retrieval-Augmented Generation (RAG) systems. Experienced in Python, LLM orchestration, semantic search, vector embeddings, FastAPI, and REST API integration. Skilled in building end-to-end AI solutions, troubleshooting production systems, integrating external services, and translating technical requirements into reliable applications."
+    "text": "AI Engineer at AAVI Labs and B.Tech CSE (AI & ML) graduate from Gayatri Vidya Parishad College of Engineering (Tech Lead, AI Club). I build production AI systems where probabilistic models propose synthesis and actions, while deterministic contracts—Rubric Evaluators, Pydantic Evidence Schemas, Ghost Validation kernels, and Consolidated Numeric Verifiers—enforce runtime truth. AI Engineer with hands-on experience developing and deploying production-oriented Generative AI applications, Agentic AI workflows, and Retrieval-Augmented Generation (RAG) systems. Experienced in Python, LLM orchestration, semantic search, vector embeddings, FastAPI, and REST API integration. Skilled in building end-to-end AI solutions, troubleshooting production systems, integrating external services, and translating technical requirements into reliable applications. Core focus: Architecting production Agentic RAG pipelines, neuro-symbolic Graph-RAG control planes, deterministic LLM evaluation harnesses, and fault-tolerant full-stack systems.",
+    "introduction": "I'm Gunvanth Madabattula. I build enterprise search systems and evaluate how accurately they answer questions."
+  },
+  {
+    "id": "about/contact-location",
+    "source": "about",
+    "title": "Location, Availability & Contact",
+    "section": "contact-location",
+    "text": "I am GUNVANTH MADABATTULA, currently working as an AI Engineer at AAVIL (AAVI Labs), based in Visakhapatnam, India. Status: Available for AI Engineer & Full-Stack Roles. You can reach me at gunvanth752004@gmail.com, LinkedIn (https://www.linkedin.com/in/gunvanth-m/), or GitHub (https://github.com/gunwanth)."
+  },
+  {
+    "id": "about/location",
+    "source": "about",
+    "title": "Work location",
+    "section": "location",
+    "text": "I live in Visakhapatnam, India, and work remotely for AAVIL, a Bangalore-based company."
+  },
+  {
+    "id": "about/education-1",
+    "source": "about",
+    "title": "Education",
+    "section": "education-1",
+    "text": "I earned a B.Tech – Computer Science and Engineering (Artificial Intelligence & Machine Learning) from Gayatri Vidya Parishad College of Engineering — GVPC(E) in Visakhapatnam, India in April 2026. My CGPA was 7.8 / 10."
+  },
+  {
+    "id": "about/coursework-1",
+    "source": "about",
+    "title": "Academic leadership and coursework",
+    "section": "coursework-1",
+    "text": "Served as Tech Lead of the AI Club at GVPC(E), conducting 2 AI/ML workshops and mentoring 5 junior students. Key coursework includes: Artificial Intelligence & Machine Learning, Deep Learning & Natural Language Processing, Data Structures & Algorithms, Database Management Systems, Cloud Computing & Distributed Systems, Software Engineering & System Design."
+  },
+  {
+    "id": "about/duties",
+    "source": "about",
+    "title": "Current responsibilities",
+    "section": "duties",
+    "text": "At AAVI Labs (AAVIL), I build enterprise search systems and evaluate how accurately they answer questions. I connect language models to backend services and databases so people can find information and automate routine tasks."
+  },
+  {
+    "id": "about/current-role",
+    "source": "about",
+    "title": "Current employer, company, job title and workplace",
+    "section": "current-role",
+    "text": "I work as an AI Engineer at AAVI Labs (AAVIL). I've been working there since March 2026, remotely from Visakhapatnam, India."
+  },
+  {
+    "id": "about/career-duration",
+    "source": "about",
+    "title": "Total professional experience in months and years including internships",
+    "section": "career-duration",
+    "text": "AI Engineer at AAVI Labs (AAVIL): March 2026 to present. Data Analyst Intern at Naveen PVC Bend Works & Marketing Agencies: January 2025 to March 2025. AI/ML Virtual Intern at AICTE Eduskills – Cohort 9: July 2024 to September 2024.",
+    "roles": [
+      {
+        "title": "AI Engineer",
+        "company": "AAVI Labs (AAVIL)",
+        "start": "March 2026",
+        "end": null,
+        "location": "Remote from Visakhapatnam, India",
+        "internship": false
+      },
+      {
+        "title": "Data Analyst Intern",
+        "company": "Naveen PVC Bend Works & Marketing Agencies",
+        "start": "January 2025",
+        "end": "March 2025",
+        "location": "Visakhapatnam, India",
+        "internship": true
+      },
+      {
+        "title": "AI/ML Virtual Intern",
+        "company": "AICTE Eduskills – Cohort 9",
+        "start": "July 2024",
+        "end": "September 2024",
+        "location": "Remote",
+        "internship": true
+      }
+    ]
+  },
+  {
+    "id": "about/experience-overview",
+    "source": "about",
+    "title": "Work Experience",
+    "section": "experience-overview",
+    "text": "AI Engineer at AAVIL (March 2026 – Present, Remote from Visakhapatnam, India): Owning end-to-end architecture, RAG pipeline engineering, rubric-based LLM evaluation, and full-stack delivery for production enterprise AI applications and service platforms. Impact: Shipped the AAVIL Inc. enterprise platform (25+ CoE & product routes including Rulecraft, Stride, and CyngSource) and an Azure OpenAI-powered RAG concierge with rubric-based quality assurance.\nData Analyst Intern at Naveen PVC Bend Works & Marketing Agencies (January 2025 – March 2025, Visakhapatnam, India): Transformed raw operational and sales datasets into automated executive Power BI dashboards while managing live production server infrastructure. Impact: Cut recurring reporting turnaround by 40% across 5+ business views and maintained high availability across 700+ production application requests.\nAI/ML Virtual Intern at AICTE Eduskills – Cohort 9 (July 2024 – September 2024, Remote): Applied Python and Google Cloud Generative AI services to automate laboratory workflows and deploy cloud-backed AI implementations. Impact: Automated repetitive lab workflows using Python and earned Google Cloud Study Jam recognitions in Generative AI and Cloud Computing."
+  },
+  {
+    "id": "about/experience-1",
+    "source": "about",
+    "title": "AI Engineer — AAVIL",
+    "section": "experience-1",
+    "text": "AI Engineer at AAVIL (March 2026 – Present, Remote from Visakhapatnam, India, Full-Time · Current). Domain: Enterprise Generative AI, Agentic RAG & Full-Stack Platforms. Owning end-to-end architecture, RAG pipeline engineering, rubric-based LLM evaluation, and full-stack delivery for production enterprise AI applications and service platforms. Key highlights: Delivered production-oriented AI applications integrating LLM workflows, backend services, and databases, enabling intelligent information retrieval and automated application workflows. Improved information retrieval capabilities by implementing RAG pipelines, vector embeddings, and semantic search for context-aware responses. Strengthened application reliability by validating API responses, database outputs, and AI-generated results, identifying inconsistencies and resolving integration issues. Owned end-to-end feature delivery across architecture, development, integration, testing, deployment, and release management. Improved cross-functional delivery by translating requirements into technical specifications, API documentation, and implementation workflows. Supported stable production releases through Git-based version control, CI/CD workflows, deployment validation, and debugging. Impact: Shipped the AAVIL Inc. enterprise platform (25+ CoE & product routes including Rulecraft, Stride, and CyngSource) and an Azure OpenAI-powered RAG concierge with rubric-based quality assurance. What I gained: Mastered production LLM orchestration, deterministic validation of stochastic model outputs, defensive Firebase/Azure cloud integrations, and full-lifecycle CI/CD ownership. Technologies: Python, FastAPI, React.js, Node.js, TypeScript, LLMs & RAG, Vector Embeddings, Firebase, CI/CD."
+  },
+  {
+    "id": "about/experience-2",
+    "source": "about",
+    "title": "Data Analyst Intern — Naveen PVC Bend Works & Marketing Agencies",
+    "section": "experience-2",
+    "text": "Data Analyst Intern at Naveen PVC Bend Works & Marketing Agencies (January 2025 – March 2025, Visakhapatnam, India, Internship). Domain: Business Intelligence, Power BI Analytics & Production Server Ops. Transformed raw operational and sales datasets into automated executive Power BI dashboards while managing live production server infrastructure. Key highlights: Developed 5+ Power BI dashboards that converted structured business data into actionable sales insights, reducing reporting time by 40%. Identified business trends and performance patterns through dataset analysis, helping stakeholders make more informed decisions. Improved reporting visibility by organizing analytical findings into structured dashboards and stakeholder-ready reports. Managed a production server handling 700+ requests, supporting application responsiveness and reliability through monitoring, configuration, and troubleshooting. Impact: Cut recurring reporting turnaround by 40% across 5+ business views and maintained high availability across 700+ production application requests. What I gained: Built strong foundations in KPI data modeling, automated preprocessing pipelines, stakeholder visual analytics, and live server fault recovery. Technologies: Power BI, Python, Pandas, SQL, Data Preprocessing, Server Monitoring."
+  },
+  {
+    "id": "about/experience-3",
+    "source": "about",
+    "title": "AI/ML Virtual Intern — AICTE Eduskills – Cohort 9",
+    "section": "experience-3",
+    "text": "AI/ML Virtual Intern at AICTE Eduskills – Cohort 9 (July 2024 – September 2024, Remote, Virtual Internship). Domain: Generative AI & Google Cloud Platform Infrastructure. Applied Python and Google Cloud Generative AI services to automate laboratory workflows and deploy cloud-backed AI implementations. Key highlights: Applied Python and Generative AI concepts to automate laboratory workflows and develop cloud-based AI project implementations. Worked with Google Cloud Platform services, gaining practical exposure to cloud computing and storage for AI application requirements. Impact: Automated repetitive lab workflows using Python and earned Google Cloud Study Jam recognitions in Generative AI and Cloud Computing. What I gained: Hands-on fluency in GCP compute/storage primitives, prompt engineering patterns, and cloud-native AI deployment lifecycles. Technologies: Python, Generative AI, Google Cloud Platform (GCP), Prompt Engineering, Cloud Storage."
+  },
+  {
+    "id": "skills/skills-overview",
+    "source": "skills",
+    "title": "Skills & Technical Stack",
+    "section": "skills-overview",
+    "text": "Programming Languages: Python, Java, C, SQL, JavaScript, TypeScript\nAI & Machine Learning: Generative AI, Agentic AI, LLMs, RAG (Retrieval-Augmented Generation), Graph-RAG, NLP, Prompt Engineering, Model Evaluation (Rubric QA), Semantic Search, Vector Embeddings\nFrameworks & APIs: FastAPI, Flask, Django, REST APIs, React.js, Next.js, Node.js, Express.js, Tailwind CSS\nAI Infrastructure & Orchestration: Vector Databases, Retrieval Pipelines, LLM Orchestration, Embedding Models, API-based AI Services (Azure OpenAI, SambaNova, HF), ReAct & Tool-Calling Agents, Neo4j Knowledge Graphs\nCloud & DevOps: Google Cloud Platform (GCP), Firebase (Firestore, Auth, Storage), Azure Blob Storage & Graph API, Git & GitHub, CI/CD Workflows, Deployment Validation, Production Debugging\nData Analytics & BI: Pandas, NumPy, Power BI, DuckDB, Data Analysis, Data Preprocessing, Dashboard Development\nDatabases & Developer Tools: PostgreSQL, MongoDB Atlas, Redis, Supabase, Oracle, VS Code, Postman, Playwright, MS Office"
+  },
+  {
+    "id": "skills/programming",
+    "source": "skills",
+    "title": "Skills — Programming Languages",
+    "section": "programming",
+    "text": "My programming languages skills include: Python, Java, C, SQL, JavaScript, TypeScript."
+  },
+  {
+    "id": "skills/ai-ml",
+    "source": "skills",
+    "title": "Skills — AI & Machine Learning",
+    "section": "ai-ml",
+    "text": "My ai & machine learning skills include: Generative AI, Agentic AI, LLMs, RAG (Retrieval-Augmented Generation), Graph-RAG, NLP, Prompt Engineering, Model Evaluation (Rubric QA), Semantic Search, Vector Embeddings."
+  },
+  {
+    "id": "skills/frameworks-apis",
+    "source": "skills",
+    "title": "Skills — Frameworks & APIs",
+    "section": "frameworks-apis",
+    "text": "My frameworks & apis skills include: FastAPI, Flask, Django, REST APIs, React.js, Next.js, Node.js, Express.js, Tailwind CSS."
+  },
+  {
+    "id": "skills/ai-infrastructure",
+    "source": "skills",
+    "title": "Skills — AI Infrastructure & Orchestration",
+    "section": "ai-infrastructure",
+    "text": "My ai infrastructure & orchestration skills include: Vector Databases, Retrieval Pipelines, LLM Orchestration, Embedding Models, API-based AI Services (Azure OpenAI, SambaNova, HF), ReAct & Tool-Calling Agents, Neo4j Knowledge Graphs."
+  },
+  {
+    "id": "skills/cloud-devops",
+    "source": "skills",
+    "title": "Skills — Cloud & DevOps",
+    "section": "cloud-devops",
+    "text": "My cloud & devops skills include: Google Cloud Platform (GCP), Firebase (Firestore, Auth, Storage), Azure Blob Storage & Graph API, Git & GitHub, CI/CD Workflows, Deployment Validation, Production Debugging."
+  },
+  {
+    "id": "skills/data-analytics",
+    "source": "skills",
+    "title": "Skills — Data Analytics & BI",
+    "section": "data-analytics",
+    "text": "My data analytics & bi skills include: Pandas, NumPy, Power BI, DuckDB, Data Analysis, Data Preprocessing, Dashboard Development."
+  },
+  {
+    "id": "skills/tools-databases",
+    "source": "skills",
+    "title": "Skills — Databases & Developer Tools",
+    "section": "tools-databases",
+    "text": "My databases & developer tools skills include: PostgreSQL, MongoDB Atlas, Redis, Supabase, Oracle, VS Code, Postman, Playwright, MS Office."
+  },
+  {
+    "id": "about/certifications",
+    "source": "about",
+    "title": "Certifications",
+    "section": "certifications",
+    "text": "My certifications include: Google Cloud Study Jam Badges — Generative AI & Cloud Computing (Google Cloud, 2024); Google Cloud Generative AI Virtual Internship Certificate (AICTE Eduskills · Cohort 9, 2024); Prompt Engineering & Cognitive AI Certification (Cognitive AI Classes / Codecademy, 2024); Power BI & Business Data Analytics Certification (Infosys Springboard / Codecademy, 2024); Python for Data Science & AI Programming (GUVI / Infosys Springboard, 2024); Data Analytics & Enterprise Virtual Experience (APSSDC / Accenture, 2024); Java Programming & Software Engineering (edX / CareerNinja, 2024)."
+  },
+  {
+    "id": "about/achievements",
+    "source": "about",
+    "title": "Achievements & Impact",
+    "section": "achievements",
+    "text": "Production Server Operations (700+ Requests): Managed a live production server handling 700+ application requests, supporting responsiveness and high availability through proactive monitoring, configuration tuning, and troubleshooting.\nTech Lead — AI Club at GVPC(E): Served as Tech Lead of the college AI Club, organizing and conducting 2 hands-on AI/ML technical workshops and directly mentoring 5 junior engineering students on end-to-end project delivery.\nGoogle Cloud Study Jam Badges (2024): Earned official Google Cloud Study Jam recognition badges in Generative AI and Cloud Computing for completing practical cloud architecture and LLM deployment labs.\n40% Reporting Time Reduction via Power BI Automation: Designed and deployed 5+ automated Power BI dashboards for Naveen PVC Bend Works & Marketing Agencies, cutting manual sales reporting cycles by 40%.\nEnd-to-End Agentic AI & Enterprise Systems Delivery: Architected and delivered production-grade RAG pipelines, rubric-based LLM evaluation systems, multi-broker financial trading integrations, and sandboxed computer-use agents.\nJuspay Hiring Challenge 2025 — Round 1.2 Qualifier: Qualified for Round 1.2 of the national Juspay Hiring Challenge 2025 and completed industry technology virtual experiences with Accenture and PwC.\nKey impact metrics: Dual-Brain & Speculative Intent Routing (<300ms Fast-Path Router — Bypasses heavy DAG reasoning on T0/T1 queries); Automated Power BI & Data Pipelines (-40% BI Turnaround — 5+ production stakeholder dashboards deployed); Live Server Operations & Fault Recovery (700+ Prod Requests — High-availability monitoring & configuration); Rubric & Schema-Gated LLM Outputs (100% Deterministic QA — Zero unverified numeric or state mutations)."
   },
   {
     "id": "home/projects-overview",
@@ -18,7 +192,7 @@
     "source": "wiki",
     "title": "Engineering Wiki & Architecture Reference",
     "section": "wiki-overview",
-    "text": "My engineering wiki covers system architecture blueprints, architecture decision records, benchmarks, and delivery impact. Focus areas include Agentic RAG & Rubric Evaluation, Graph-RAG & Neuro-Symbolic Pipelines, Sandboxed Computer-Use Safety Kernels, High-Resilience Full-Stack Systems."
+    "text": "My engineering wiki covers system architecture blueprints, architecture decision records, benchmarks, and delivery impact. Focus areas include Agentic RAG & Rubric Evaluation, Graph-RAG & Neuro-Symbolic Pipelines, Sandboxed Computer-Use Safety Kernels, High-Resilience Full-Stack Systems. Core engineering principle: Models propose actions and synthesis; deterministic contracts (Pydantic schemas, Ghost Validation, Rubric Evaluators, and Numeric Verifiers) govern execution and truth."
   },
   {
     "id": "wiki/arch-rag",
@@ -53,21 +227,21 @@
     "source": "wiki",
     "title": "Deterministic Guardrails Over Raw Model Trust",
     "section": "adr-01",
-    "text": "Architecture Decisions (ADRs)\nAcross FinTech (StockGenius), ERP (DataX), and OS Automation (Deskhand/ULTRON).\nNever allow an LLM to directly mutate state or report financial metrics without an intermediate deterministic contract (Consolidated Numeric Verifier, Ghost Validation Receipt, or 1-Tap Human Approval Gate)."
+    "text": "Architecture Decisions (ADRs)\nAcross FinTech (StockGenius), ERP (DataX), and OS Automation (Deskhand/ULTRON).\nNever allow an LLM to directly mutate state or report financial metrics without an intermediate deterministic contract (Consolidated Numeric Verifier, Ghost Validation Receipt, or 1-Tap Human Approval Gate).\nEliminated numeric hallucinations in stock analysis and prevented unauthorized mutations in browser automation while maintaining a complete JSONL/Merkle audit trail."
   },
   {
     "id": "wiki/adr-02",
     "source": "wiki",
     "title": "Graceful Degradation & Offline-First Fallbacks",
     "section": "adr-02",
-    "text": "Architecture Decisions (ADRs)\nClient and database reliability across Portfolio, StockGenius, AAVI Labs, and SAP Graph-RAG.\nDesign every external integration (MongoDB, Firebase, Neo4j, LLM APIs, Resume Download) with an explicit fallback path—in-memory/circuit-breaker DB routers, IndexedDB cache, static PDF fallback, and deterministic regex/template explainers."
+    "text": "Architecture Decisions (ADRs)\nClient and database reliability across Portfolio, StockGenius, AAVI Labs, and SAP Graph-RAG.\nDesign every external integration (MongoDB, Firebase, Neo4j, LLM APIs, Resume Download) with an explicit fallback path—in-memory/circuit-breaker DB routers, IndexedDB cache, static PDF fallback, and deterministic regex/template explainers.\nApplications remain 100% bootable and testable in sandboxed, offline, or Slow 3G environments with zero unhandled runtime crashes."
   },
   {
     "id": "wiki/adr-03",
     "source": "wiki",
     "title": "Speculative Routing & Token Budget Governance",
     "section": "adr-03",
-    "text": "Architecture Decisions (ADRs)\nHigh-frequency conversational and vision agents (AskGenius & Deskhand).\nUse fast intent classifiers and compact state handoffs (Semantic Meta State <1.5KB) along with hard disk-persisted call budgets (150-call cap) and on-device STT."
+    "text": "Architecture Decisions (ADRs)\nHigh-frequency conversational and vision agents (AskGenius & Deskhand).\nUse fast intent classifiers and compact state handoffs (Semantic Meta State <1.5KB) along with hard disk-persisted call budgets (150-call cap) and on-device STT.\nReduced tail latency for common queries and guaranteed zero runaway API cost overruns during live multi-step vision loops."
   },
   {
     "id": "wiki/del-1",

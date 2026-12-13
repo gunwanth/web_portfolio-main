@@ -90,7 +90,7 @@ export default function Hero({ onDownloadResume }) {
             </span>
           ))}
         </h1>
-        <div className="intro-text">I build enterprise search systems and evaluate how accurately they answer questions.</div>
+        <div className="intro-text">{personalInfo.introduction}</div>
         <div className="intro-actions">
           <Link className="folio-button" to={spaceUrl("work")}>View my work <ArrowDown size={15} /></Link>
           <button className="folio-link" onClick={onDownloadResume}>Résumé <ArrowDownToLine size={14} /></button>

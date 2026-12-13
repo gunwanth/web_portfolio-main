@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 import portrait from "../assets/gunvanth-cutout.webp";
 
-const frame = { width: 640, height: 800 };
-const portraitHeight = 744;
-const portraitWidth = portraitHeight * 768 / 1312;
+const frame = { width: 640, height: 630 };
+const portraitWidth = 600;
+const portraitHeight = portraitWidth * 1190 / 1322;
 const placement = {
   x: (frame.width - portraitWidth) / 2,
   y: frame.height - portraitHeight,
@@ -81,7 +81,7 @@ export default function Portrait({ opening, staticMotion }) {
   }, [opening, still]);
 
   return (
-    <div className="hero-portrait" role="img" aria-label="Gunvanth Madabattula wearing a jacket">
+    <div className="hero-portrait" role="img" aria-label="Portrait of Gunvanth Madabattula in a blazer">
       <svg aria-hidden="true" viewBox={`0 0 ${frame.width} ${frame.height}`} style={{ visibility: still ? "visible" : "hidden" }}>
         <image href={portrait} {...placement} />
       </svg>

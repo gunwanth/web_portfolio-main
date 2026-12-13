@@ -1,8 +1,45 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUp, MessageCircle, X } from "lucide-react";
+import { DotLottieReact, setWasmUrl } from "@lottiefiles/dotlottie-react";
+import playerUrl from "@lottiefiles/dotlottie-web/dotlottie-player.wasm";
 import { Link } from "react-router-dom";
 import { spaceUrl } from "../lib/spaces";
 import AssistantReply from "./AssistantReply";
+import CatRun from "./CatRun";
+import { classify, publicReply } from "../lib/portfolioIntent";
+
+setWasmUrl(playerUrl);
+
+function CatLauncher() {
+  const [player, setPlayer] = useState(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (!player) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      if (!player.isLoaded) return;
+      setReady(true);
+      if (reduced.matches) player.pause();
+      else player.play();
+    };
+    player.addEventListener("load", sync);
+    reduced.addEventListener("change", sync);
+    sync();
+    return () => {
+      player.removeEventListener("load", sync);
+      reduced.removeEventListener("change", sync);
+    };
+  }, [player]);
+  return <>
+    {!ready && <MessageCircle size={21}/>}
+    <span className="assistant-cat" aria-hidden="true" data-ready={ready}>
+      <span className="cat-idle">
+        <DotLottieReact src="/8-bit-cat.json" dotLottieRefCallback={setPlayer} loop autoplay />
+      </span>
+      <CatRun />
+    </span>
+  </>;
+}
 
 const api = (process.env.REACT_APP_BACKEND_URL || "").trim().replace(/\/+$/, "") + "/api";
 const endpoint = api + "/assistant";
@@ -12,6 +49,8 @@ const contactCommand = /^(?:please\s+)?(?:send(?:\s+(?:me|you|gunvanth))?\s+(?:a
 class ChatServiceError extends Error {}
 
 async function reply(messages, signal) {
+  const local = publicReply(classify(messages.at(-1).content));
+  if (local) return local;
   const response = await fetch(endpoint, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({messages}), signal});
   if (response.status === 429) throw new ChatServiceError("Too many questions in a short time. Try again in a minute.");
   if (response.status === 404 || response.status === 405 || (response.ok && !response.headers.get("content-type")?.includes("application/json"))) {
@@ -26,6 +65,18 @@ async function reply(messages, signal) {
   if (!response.ok) throw new ChatServiceError("The chat service is temporarily unavailable. Your question is ready to retry.");
   const data = await response.json();
   if (!data.answer) throw new Error("Empty answer");
+  const plain = data.answer.replace(/[*_`]/g, "");
+  const employment = publicReply("current-role");
+  if (/\b(?:i['’]m|i am|i live|i work|i reside) (?:currently )?(?:based |located )?in (?:bangalore|bengaluru)\b/i.test(plain)) {
+    return publicReply("location");
+  }
+  if (employment && /\b(?:i am|i['’]m|i work as|my (?:role|title) is|gunvanth is|as an?)\s+(?:currently )?(?:an? )?(?:back[ -]?end|front[ -]?end|product|software|full[ -]?stack(?: AI)?) (?:engineer|developer)\b/i.test(plain)) {
+    return employment;
+  }
+  // Older deployments may return the inference provider's biography.
+  if (employment && /\b(?:i am|i['’]m|i work|my name is|my employer is)\b[^.!?\n]{0,100}\b(?:at nvidia|for nvidia|nemotron|an? (?:ai |language )model)\b/i.test(plain)) {
+    return employment;
+  }
   return data;
 }
 
@@ -133,7 +184,10 @@ export default function PortfolioAssistant() {
     <section id="assistant-panel" className="assistant-panel" role="dialog" aria-labelledby="assistant-title" hidden={!open}>
       <header><h2 id="assistant-title">Chat with Gunvanth</h2><button aria-label="Close assistant" onClick={close}><X size={18}/></button></header>
       <div className="assistant-log" ref={log} role="log" aria-live="polite">
-        {!messages.length && <p>Ask me about my work, how I build, or a project you have in mind.</p>}
+        <div className="assistant-turn" data-role="assistant">
+          <span className="assistant-speaker">Gunvanth</span>
+          <p>Hi I'm Gunvanth</p>
+        </div>
         {messages.map((m,i) => <div key={i}>
           <div className="assistant-turn" data-role={m.role}>
             <span className="assistant-speaker">{m.role === "user" ? "You" : "Gunvanth"}</span>
@@ -159,6 +213,6 @@ export default function PortfolioAssistant() {
         <button type="submit" aria-label="Send question" disabled={busy || !draft.trim()}><ArrowUp size={18}/></button>
       </form>
     </section>
-    <button ref={trigger} className="assistant-launch" aria-label={open ? "Close chat" : "Open assistant"} aria-expanded={open} onClick={() => open ? close() : setOpen(true)}>{open ? <X size={21}/> : <MessageCircle size={21}/>}</button>
+    <button ref={trigger} className="assistant-launch" aria-label={open ? "Close chat" : "Open assistant"} aria-controls="assistant-panel" aria-expanded={open} onClick={() => open ? close() : setOpen(true)}>{open ? <X size={21}/> : <CatLauncher/>}</button>
   </aside>;
 }
