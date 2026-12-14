@@ -3,15 +3,34 @@ import { ArrowUp, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { spaceUrl } from "../lib/spaces";
 import AssistantReply from "./AssistantReply";
-import CatRun, { CatIdle } from "./CatRun";
+import CatRun, { CatIdle, CatPlay } from "./CatRun";
 import { classify, publicReply } from "../lib/portfolioIntent";
 
+const poses = ["sit", "lie", "nap"];
+const games = ["wave", "pounce", "butterfly"];
+function choose(items, previous) {
+  const options = items.filter(item => item !== previous);
+  return options[Math.floor(Math.random() * options.length)];
+}
+
 function CatLauncher() {
+  const [pose, setPose] = useState(() => choose(poses));
+  const [game, setGame] = useState(() => choose(games));
+  function nextPose(event) {
+    if (event.animationName.startsWith("cat-face-dir")) {
+      setPose(choose(poses, pose));
+      setGame(choose(games, game));
+    }
+  }
   return (
-    <span className="assistant-cat" aria-hidden="true">
-      <span className="cat-run-stage"><CatRun /></span>
-      <span className="cat-idle-stage"><CatIdle /></span>
-    </span>
+    <>
+      <span className="assistant-cat" aria-hidden="true" onAnimationIteration={nextPose}>
+        <span className="cat-run-stage"><CatRun /></span>
+        <span className="cat-play-stage"><CatPlay game={game} /></span>
+        <span className="cat-idle-stage"><CatIdle pose={pose} /></span>
+      </span>
+      <span className="cat-thought" aria-hidden="true">Why don't you pet me?</span>
+    </>
   );
 }
 
