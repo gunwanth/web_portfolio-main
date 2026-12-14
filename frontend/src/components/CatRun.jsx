@@ -203,7 +203,58 @@ export default function CatRun() {
   );
 }
 
-export function CatIdle() {
+export function CatPlay({ game }) {
+  return (
+    <svg className={`cat-play cat-${game}`} viewBox="0 0 256 256" shapeRendering="crispEdges" fill={FUR}>
+      <ellipse cx="118" cy="226" rx="90" ry="12" fill={SHADOW} />
+      <g className="cat-spring">
+        <path className="cat-tail" fill={DARK} d="M85 218H35v-10H22v-52h16v40h10v8h37z" />
+        <path d="M60 216v-52h12v-12h25v-26h66v90z" />
+        <path fill={DARK} d="M60 216v-46h10v35h28v11zm60 0v-45h10v45z" />
+        <path fill={PAW} d="M83 212h30v12H83zm52 0h32v12h-32z" />
+        <g transform="translate(78 55)">
+          {CAT_HEAD_RECTS.map(([x, y, w, h, fill], i) =>
+            <rect key={i} x={x} y={y} width={w} height={h} fill={fill} />)}
+        </g>
+        <g className="cat-wave-paw">
+          <path fill={DARK} d="M150 164h24v-10h12v-22h19v34h-9v11h-46z" />
+          <path d="M180 142v-23h7v-7h19v7h7v23z" />
+          <path fill="#ef899d" d="M190 129h13v9h-13zm-4-9h6v6h-6zm15 0h6v6h-6z" />
+        </g>
+      </g>
+      {game === "butterfly" && <g className="cat-flutter">
+        <path fill="#ec915e" d="M202 63h-12V45h8v5h7v10h5V49h7v-6h8v20h-10v8h-17v-8z" />
+        <path d="M205 54h6v18h-6z" />
+      </g>}
+    </svg>
+  );
+}
+
+function CatRest({ asleep }) {
+  return (
+    <svg viewBox="0 0 256 256" shapeRendering="crispEdges" fill={FUR}>
+      <ellipse cx="128" cy="226" rx="116" ry="12" fill={SHADOW} />
+      <path className="cat-tail" fill={DARK} d="M70 218H25v-8H13v-24h9v-10h13v17H29v7h41z" />
+      <path d="M44 216v-40h10v-14h13v-9h63v9h23v16h32v38z" />
+      <path fill={DARK} d="M44 216h72v-10H78v-18H66v18H44z" />
+      <path fill={PAW} d="M76 212h36v10H76zm77 0h30v10h-30zm44 0h35v10h-35z" />
+      <g transform={asleep ? "translate(120 110)" : "translate(120 91)"}>
+        {CAT_HEAD_RECTS.map(([x, y, w, h, fill], i) => (
+          fill === EYE && asleep
+            ? <path key={i} fill={MOUTH} d={`M${x - 5} 51h5v4h9v-4h5v8h-19z`} />
+            : <rect key={i} x={x} y={y} width={w} height={h} fill={fill} />
+        ))}
+      </g>
+      {asleep && <g className="cat-snore" fill={FUR}>
+        <path id="cat-z" d="M95 105h24v6h-6v6h-6v6h12v6H95v-6h6v-6h6v-6H95z" />
+        <use href="#cat-z" transform="translate(-64 -66) scale(1.25)" />
+      </g>}
+    </svg>
+  );
+}
+
+export function CatIdle({ pose }) {
+  if (pose === "nap" || pose === "lie") return <CatRest asleep={pose === "nap"} />;
   return (
     <svg className="cat-idle-sprite" viewBox="0 0 512 256" shapeRendering="crispEdges">
       {IDLE_FRAMES.map((rects, frameIndex) => (
