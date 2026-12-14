@@ -1,0 +1,9 @@
+#!/bin/sh
+# Git post-merge / post-pull security checkpoint
+if ! node scripts/security-check.mjs --all; then
+  echo ""
+  echo "!!! WARNING: The merge/pull you just completed contains suspicious files !!!"
+  echo "Run: git reset --hard ORIG_HEAD   to undo immediately."
+  echo ""
+  exit 1
+fi

@@ -1,0 +1,3 @@
+#!/bin/sh
+# Git pre-push security checkpoint
+node scripts/security-check.mjs --all

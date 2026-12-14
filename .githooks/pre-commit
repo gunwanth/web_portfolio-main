@@ -1,0 +1,3 @@
+#!/bin/sh
+# Git pre-commit security checkpoint
+node scripts/security-check.mjs --staged
