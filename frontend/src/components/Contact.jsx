@@ -5,6 +5,7 @@ import TypedText from "./TypedText";
 import { Copy, Check } from "lucide-react";
 import { personalInfo } from "../data/mock";
 import { toast } from "../hooks/use-toast";
+import { copyToClipboard } from "../lib/utils";
 import axios from "axios";
 
 const BACKEND_URL = (process.env.REACT_APP_BACKEND_URL || "").trim().replace(/\/+$/, "");
@@ -20,8 +21,9 @@ const Contact = ({ onDownloadResume }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copiedField, setCopiedField] = useState(null);
 
-  const handleCopy = (label, value) => {
-    navigator.clipboard.writeText(value);
+  const handleCopy = async (label, value) => {
+    const copied = await copyToClipboard(value);
+    if (!copied) return;
     setCopiedField(label);
     toast({
       title: `${label} Copied`,
@@ -96,6 +98,9 @@ const Contact = ({ onDownloadResume }) => {
           <form onSubmit={handleSubmit}>
             {["name", "email", "subject"].map(field => <label key={field}><TypedText>{field[0].toUpperCase() + field.slice(1)}</TypedText><input name={field}
               autoComplete={field === "subject" ? "off" : field}
+              inputMode={field === "email" ? "email" : undefined}
+              autoCapitalize={field === "email" ? "none" : undefined}
+              autoCorrect={field === "email" ? "off" : undefined}
               type={field === "email" ? "email" : "text"} required value={formData[field]} onChange={handleChange} /></label>)}
             <label><TypedText>Message</TypedText><textarea rows={4} name="message" required value={formData.message} onChange={handleChange} /></label>
             <button className="folio-button" disabled={isSubmitting}>{isSubmitting ? "Sending…" : "Send message"}</button>

@@ -22,7 +22,11 @@ export default function Hero({ onDownloadResume }) {
 
     const restoration = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
-    window.scrollTo({ top: 0, behavior: "instant" });
+    try {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } catch {
+      window.scrollTo(0, 0);
+    }
     const section = hero.current;
     let cancelled = false;
     let frame;

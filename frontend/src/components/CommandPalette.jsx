@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { colorContexts, projects, personalInfo } from "../data/mock";
 import { toast } from "../hooks/use-toast";
+import { copyToClipboard } from "../lib/utils";
 
 const CommandPalette = ({
   isOpen,
@@ -26,9 +27,13 @@ const CommandPalette = ({
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    if (isOpen) {
-      setQuery("");
-    }
+    if (!isOpen) return;
+    setQuery("");
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
   }, [isOpen]);
 
   if (!isOpen) return null;
@@ -59,12 +64,14 @@ const CommandPalette = ({
           id: "act-email",
           label: `Copy Email Address (${personalInfo.email})`,
           icon: <Mail className="w-4 h-4" />,
-          onSelect: () => {
-            navigator.clipboard.writeText(personalInfo.email);
-            toast({
-              title: "Email Copied",
-              description: personalInfo.email
-            });
+          onSelect: async () => {
+            const copied = await copyToClipboard(personalInfo.email);
+            if (copied) {
+              toast({
+                title: "Email Copied",
+                description: personalInfo.email
+              });
+            }
             onClose();
           }
         },
@@ -171,7 +178,7 @@ const CommandPalette = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-20 p-4 bg-black/75 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-[max(5rem,calc(env(safe-area-inset-top)+1rem))] pb-[max(1rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] bg-black/75 backdrop-blur-sm animate-fade-in"
       role="dialog" aria-modal="true" aria-label="Search portfolio"
       onKeyDown={e => { if (e.key === "Escape") onClose(); }}
       onClick={onClose}
@@ -188,6 +195,7 @@ const CommandPalette = ({
           <Search className="w-4 h-4" style={{ color: "var(--pf-accent)" }} />
           <input
             type="text"
+            enterKeyHint="search"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -198,13 +206,13 @@ const CommandPalette = ({
           <button
             onClick={onClose}
             aria-label="Close search"
-            className="pf-btn-outline p-1.5 rounded-md text-xs font-mono"
+            className="pf-btn-outline min-w-[44px] min-h-[44px] inline-flex items-center justify-center p-1.5 rounded-md text-xs font-mono"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="max-h-[65vh] overflow-y-auto p-3 space-y-4">
+        <div className="max-h-[65dvh] overflow-y-auto p-3 space-y-4" style={{ WebkitOverflowScrolling: "touch" }}>
           {filteredGroups.length === 0 ? (
             <div
               className="py-8 text-center text-xs font-mono"
@@ -226,7 +234,7 @@ const CommandPalette = ({
                     <button
                       key={item.id}
                       onClick={item.onSelect}
-                      className={`w-full text-left px-3 py-2 rounded-lg text-xs font-mono flex items-center justify-between gap-3 transition-colors ${
+                      className={`w-full text-left min-h-[44px] px-3 py-2.5 rounded-lg text-xs font-mono flex items-center justify-between gap-3 transition-colors ${
                         item.active
                           ? "pf-badge-accent"
                           : "hover:bg-[var(--pf-surface-raised)]"
@@ -256,8 +264,8 @@ const CommandPalette = ({
             color: "var(--pf-text-muted)"
           }}
         >
-          <span>Press ESC or click outside to close</span>
-          <span>⌘K / Ctrl+K Command Palette</span>
+          <span>Tap outside or press ESC to close</span>
+          <span className="hidden sm:inline">⌘K / Ctrl+K Command Palette</span>
         </div>
       </div>
     </div>

@@ -1,44 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUp, MessageCircle, X } from "lucide-react";
-import { DotLottieReact, setWasmUrl } from "@lottiefiles/dotlottie-react";
-import playerUrl from "@lottiefiles/dotlottie-web/dotlottie-player.wasm";
+import { ArrowUp, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { spaceUrl } from "../lib/spaces";
 import AssistantReply from "./AssistantReply";
-import CatRun from "./CatRun";
+import CatRun, { CatIdle } from "./CatRun";
 import { classify, publicReply } from "../lib/portfolioIntent";
 
-setWasmUrl(playerUrl);
-
 function CatLauncher() {
-  const [player, setPlayer] = useState(null);
-  const [ready, setReady] = useState(false);
-  useEffect(() => {
-    if (!player) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      if (!player.isLoaded) return;
-      setReady(true);
-      if (reduced.matches) player.pause();
-      else player.play();
-    };
-    player.addEventListener("load", sync);
-    reduced.addEventListener("change", sync);
-    sync();
-    return () => {
-      player.removeEventListener("load", sync);
-      reduced.removeEventListener("change", sync);
-    };
-  }, [player]);
-  return <>
-    {!ready && <MessageCircle size={21}/>}
-    <span className="assistant-cat" aria-hidden="true" data-ready={ready}>
-      <span className="cat-idle">
-        <DotLottieReact src="/8-bit-cat.json" dotLottieRefCallback={setPlayer} loop autoplay />
-      </span>
-      <CatRun />
+  return (
+    <span className="assistant-cat" aria-hidden="true">
+      <span className="cat-run-stage"><CatRun /></span>
+      <span className="cat-idle-stage"><CatIdle /></span>
     </span>
-  </>;
+  );
 }
 
 const api = (process.env.REACT_APP_BACKEND_URL || "").trim().replace(/\/+$/, "") + "/api";
@@ -113,7 +87,7 @@ function ContactDraft({ draft, onCancel }) {
   return <form className="assistant-contact-draft" onSubmit={submit}>
     {!sent && <>
       <label>Name<input name="name" required defaultValue={draft.name} maxLength={100} /></label>
-      <label>Reply email<input name="email" type="email" required defaultValue={draft.email} autoComplete="email" /></label>
+      <label>Reply email<input name="email" type="email" inputMode="email" autoCapitalize="none" autoCorrect="off" required defaultValue={draft.email} autoComplete="email" /></label>
       {/^[^@]+@(?:gamil|gmial)\.com$/i.test(draft.email) && <p>Did you mean gmail.com? Check your reply address before sending.</p>}
       <label>Project details<textarea name="message" required defaultValue={draft.message} maxLength={2000} rows={3} /></label>
       <div className="assistant-draft-actions">
@@ -132,11 +106,39 @@ export default function PortfolioAssistant() {
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
   const [inquiry, setInquiry] = useState(null);
+  const [pageHidden, setPageHidden] = useState(
+    () => typeof document !== "undefined" && document.hidden
+  );
+  const dockRef = useRef(null);
   const trigger = useRef(null);
   const input = useRef(null);
   const log = useRef(null);
   const pending = useRef(null);
   useEffect(() => () => pending.current?.abort(), []);
+  useEffect(() => {
+    const onVis = () => setPageHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+  useEffect(() => {
+    const dock = dockRef.current;
+    if (!open || !dock || !window.visualViewport) {
+      dock?.style.removeProperty("--vv-height");
+      return;
+    }
+    const vv = window.visualViewport;
+    const syncViewport = () => {
+      dock.style.setProperty("--vv-height", `${Math.round(vv.height)}px`);
+    };
+    syncViewport();
+    vv.addEventListener("resize", syncViewport);
+    vv.addEventListener("scroll", syncViewport);
+    return () => {
+      vv.removeEventListener("resize", syncViewport);
+      vv.removeEventListener("scroll", syncViewport);
+      dock.style.removeProperty("--vv-height");
+    };
+  }, [open]);
   useEffect(() => {
     if (!open) return;
     input.current?.focus();
@@ -185,7 +187,7 @@ export default function PortfolioAssistant() {
       clearTimeout(timer); pending.current = null; setBusy(false);
     }
   }
-  return <aside className="assistant-dock" onKeyDown={e => {if (e.key === "Escape" && open) close();}}>
+  return <aside ref={dockRef} className="assistant-dock" onKeyDown={e => {if (e.key === "Escape" && open) close();}}>
     <section id="assistant-panel" className="assistant-panel" role="dialog" aria-labelledby="assistant-title" hidden={!open}>
       <header><h2 id="assistant-title">Chat with Gunvanth</h2><button aria-label="Close assistant" onClick={close}><X size={18}/></button></header>
       <div className="assistant-log" ref={log} role="log" aria-live="polite">
@@ -208,16 +210,18 @@ export default function PortfolioAssistant() {
       </div>
       <form className="assistant-composer" onSubmit={send}>
         <textarea aria-label="Your question" placeholder="Ask a question..." ref={input} rows={2} maxLength={2000}
+          enterKeyHint="send"
           value={draft} onChange={e => setDraft(e.target.value)} disabled={busy}
           onKeyDown={e => {
             if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
               e.preventDefault();
-              e.currentTarget.form.requestSubmit();
+              if (e.currentTarget.form?.requestSubmit) e.currentTarget.form.requestSubmit();
+              else send(e);
             }
           }} />
         <button type="submit" aria-label="Send question" disabled={busy || !draft.trim()}><ArrowUp size={18}/></button>
       </form>
     </section>
-    <button ref={trigger} className="assistant-launch" aria-label={open ? "Close chat" : "Open assistant"} aria-controls="assistant-panel" aria-expanded={open} onClick={() => open ? close() : setOpen(true)}>{open ? <X size={21}/> : <CatLauncher/>}</button>
+    <button ref={trigger} className="assistant-launch" data-cat={!open ? "ready" : undefined} data-paused={open || pageHidden ? "true" : undefined} aria-label={open ? "Close chat" : "Open assistant"} aria-controls="assistant-panel" aria-expanded={open} onClick={() => open ? close() : setOpen(true)}>{open ? <X size={21}/> : <CatLauncher/>}</button>
   </aside>;
 }

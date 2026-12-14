@@ -11,12 +11,14 @@ export default function HomeDirectory() {
   const [holdingId, setHoldingId] = useState(null);
   const timerRef = useRef(null);
   const heldRef = useRef(false);
+  const startPosRef = useRef(null);
 
   const clearHold = () => {
     if (timerRef.current) {
       clearTimeout(timerRef.current);
       timerRef.current = null;
     }
+    startPosRef.current = null;
     setHoldingId(null);
   };
 
@@ -32,15 +34,26 @@ export default function HomeDirectory() {
     return () => window.removeEventListener("keydown", dismiss);
   }, [previewSection]);
 
-  const startHold = (section) => {
+  const startHold = (section, event) => {
     clearHold();
     heldRef.current = false;
+    if (!window.matchMedia("(max-width: 760px)").matches) return;
+    startPosRef.current = { x: event.clientX, y: event.clientY };
     setHoldingId(section.id);
     timerRef.current = window.setTimeout(() => {
       heldRef.current = true;
+      startPosRef.current = null;
       setHoldingId(null);
       setPreviewSection(section);
     }, HOLD_MS);
+  };
+
+  const handlePointerMove = (event) => {
+    const start = startPosRef.current;
+    if (!start) return;
+    if (Math.hypot(event.clientX - start.x, event.clientY - start.y) > 10) {
+      clearHold();
+    }
   };
 
   const handleClick = (event) => {
@@ -63,7 +76,8 @@ export default function HomeDirectory() {
                 to={spaceUrl(id)}
                 data-holding={holdingId === id || undefined}
                 data-previewing={previewSection?.id === id || undefined}
-                onPointerDown={() => startHold(section)}
+                onPointerDown={(e) => startHold(section, e)}
+                onPointerMove={handlePointerMove}
                 onPointerUp={clearHold}
                 onPointerLeave={clearHold}
                 onPointerCancel={clearHold}

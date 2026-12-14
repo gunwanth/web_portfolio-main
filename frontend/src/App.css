@@ -1,7 +1,19 @@
 /* Aligno-Inspired Minimalist Wireframe, Under-Glow Pills & Motion Architecture Styles */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 76px;
+  scroll-padding-top: calc(var(--folio-nav-height, 72px) + env(safe-area-inset-top, 0px) + 8px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+a,
+button,
+summary,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 ::-webkit-scrollbar {
@@ -26,6 +38,7 @@ html {
   overflow-x: clip;
   width: 100%;
   min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
   background-color: var(--pf-canvas);
   color: var(--pf-text-primary);

@@ -26,10 +26,13 @@ export default function Portrait({ opening, staticMotion }) {
     }
 
     let animationFrame;
+    const step = window.matchMedia("(max-width: 760px), (hover: none) and (pointer: coarse)").matches ? 8 : tile;
     const photo = new Image();
+    photo.decoding = "async";
+    photo.fetchPriority = "high";
     photo.onload = () => {
-      const cols = frame.width / tile;
-      const rows = frame.height / tile;
+      const cols = Math.floor(frame.width / step);
+      const rows = Math.floor(frame.height / step);
       const cutout = document.createElement("canvas");
       cutout.width = frame.width;
       cutout.height = frame.height;
@@ -44,7 +47,7 @@ export default function Portrait({ opening, staticMotion }) {
         const angle = Math.random() * 2 * Math.PI;
         const distance = 45 + Math.random() * 245;
         particles.push({
-          x: (i % cols) * tile, y: Math.floor(i / cols) * tile,
+          x: (i % cols) * step, y: Math.floor(i / cols) * step,
           dx: Math.cos(angle) * distance, dy: Math.sin(angle) * distance,
           delay: Math.random() * 0.22,
           color: `rgba(${data[i * 4]}, ${data[i * 4 + 1]}, ${data[i * 4 + 2]}, ${alpha})`
@@ -60,7 +63,7 @@ export default function Portrait({ opening, staticMotion }) {
           if (!progress) continue;
           const drift = (1 - progress) ** 3;
           ctx.fillStyle = p.color;
-          const size = tile * (1 - 0.8 * drift);
+          const size = step * (1 - 0.8 * drift);
           ctx.fillRect(Math.round(p.x + p.dx * drift), Math.round(p.y + p.dy * drift), size, size);
         }
         const detail = Math.min(1, Math.max(0, (time - 1.17) / 0.32));

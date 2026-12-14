@@ -52,6 +52,7 @@ function App() {
     spaceId === "wiki" ? "Architecture wiki | Gunvanth Madabattula" :
     spaceId === "home" ? undefined : "Page not found | Gunvanth Madabattula";
   const [isCommandOpen, setIsCommandOpen] = useState(false);
+  const [assistantReady, setAssistantReady] = useState(false);
 
   const activeTheme =
     colorContexts.find((t) => t.id === activeThemeId) || colorContexts[0];
@@ -75,6 +76,15 @@ function App() {
   }, [activeTheme]);
 
   useEffect(() => {
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(() => setAssistantReady(true), { timeout: 1200 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(() => setAssistantReady(true), 300);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
     initGTM();
   }, []);
 
@@ -88,8 +98,19 @@ function App() {
       return;
     }
     const section = spaceId === "home" && location.hash && document.getElementById(location.hash.slice(1));
-    if (section) section.scrollIntoView({ behavior: "instant" });
-    else window.scrollTo({ top: 0, behavior: "instant" });
+    if (section) {
+      try {
+        section.scrollIntoView({ behavior: "instant" });
+      } catch {
+        section.scrollIntoView({ behavior: "auto" });
+      }
+    } else {
+      try {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      } catch {
+        window.scrollTo(0, 0);
+      }
+    }
   }, [spaceId, location.hash, location.key, legacyDestination, legacySection, navigate]);
 
   useEffect(() => {
@@ -121,6 +142,24 @@ function App() {
 
   const handleDownloadResume = useCallback(async () => {
     trackResumeDownload("started");
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    if (isIOS) {
+      const isStandalone = window.navigator.standalone === true ||
+        window.matchMedia?.("(display-mode: standalone)")?.matches;
+      if (isStandalone) {
+        window.location.assign("/Gunvanth_Madabattula_Resume.pdf");
+      } else {
+        const popup = window.open("/Gunvanth_Madabattula_Resume.pdf", "_blank", "noopener");
+        if (!popup) window.location.assign("/Gunvanth_Madabattula_Resume.pdf");
+      }
+      trackResumeDownload("success", {
+        source: "ios_direct",
+        filename: "Gunvanth_Madabattula_Resume.pdf"
+      });
+      return;
+    }
+
     const triggerBlobDownload = (blob) => {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -129,7 +168,7 @@ function App() {
       document.body.appendChild(a);
       a.click();
       a.remove();
-      window.URL.revokeObjectURL(url);
+      window.setTimeout(() => window.URL.revokeObjectURL(url), 60000);
     };
 
     try {
@@ -248,7 +287,7 @@ function App() {
         </main>
       )}
 
-      <React.Suspense fallback={null}><PortfolioAssistant /></React.Suspense>
+      {assistantReady && <React.Suspense fallback={null}><PortfolioAssistant /></React.Suspense>}
       <Footer />
 
       {isCommandOpen && <ContentBoundary overlay onClose={() => setIsCommandOpen(false)}>

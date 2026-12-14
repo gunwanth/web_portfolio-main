@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { engineeringWiki, personalInfo } from "../data/mock";
 import { toast } from "../hooks/use-toast";
+import { copyToClipboard } from "../lib/utils";
 
 const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
   const [activeTabId, setActiveTabId] = useState("architecture");
@@ -18,7 +19,7 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
     engineeringWiki.tabs.find((t) => t.id === activeTabId) ||
     engineeringWiki.tabs[0];
 
-  const handleCopyNotionMarkdown = () => {
+  const handleCopyNotionMarkdown = async () => {
     const mdLines = [
       `# ${personalInfo.name} — Engineering Wiki & Architecture Reference`,
       `> **Active Role:** ${engineeringWiki.statusSummary.activeRole}`,
@@ -42,7 +43,8 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
       )
     ];
 
-    navigator.clipboard.writeText(mdLines.join("\n"));
+    const copied = await copyToClipboard(mdLines.join("\n"));
+    if (!copied) return;
     setCopiedWiki(true);
     toast({
       title: "Engineering Wiki Copied as Notion Markdown",
@@ -267,7 +269,7 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
 
           {/* Tab 3: Delivery & Impact Log Table */}
           {activeTab.id === "delivery" && (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" style={{ WebkitOverflowScrolling: "touch" }}>
               <table className="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr
@@ -290,16 +292,17 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
                       className="border-b hover:bg-[var(--pf-surface-raised)] transition-colors"
                       style={{ borderColor: "var(--pf-border)" }}
                     >
-                      <td className="py-3.5 px-4 font-display font-bold">
+                      <td className="py-3.5 px-4 font-display font-bold" data-label="System / Platform">
                         {row.system}
                       </td>
                       <td
                         className="py-3.5 px-4 font-mono text-xs"
                         style={{ color: "var(--pf-accent-text)" }}
+                        data-label="Role"
                       >
                         {row.role}
                       </td>
-                      <td className="py-3.5 px-4">
+                      <td className="py-3.5 px-4" data-label="Status">
                         <span className="pf-badge-accent px-2.5 py-0.5 rounded text-xs font-mono whitespace-nowrap">
                           {row.state}
                         </span>
@@ -307,6 +310,7 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
                       <td
                         className="py-3.5 px-4 leading-relaxed"
                         style={{ color: "var(--pf-text-secondary)" }}
+                        data-label="Verified Delivery & Impact"
                       >
                         {row.outcome}
                       </td>
