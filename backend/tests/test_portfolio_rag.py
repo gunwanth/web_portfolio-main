@@ -40,7 +40,7 @@ class RetrievalTests(unittest.TestCase):
     def test_provider_biography_never_reaches_visitor(self):
         app = FastAPI()
         app.include_router(router)
-        with TestClient(app) as client, patch.dict("os.environ", {"ASSISTANT_API_KEY": "test"}), patch(
+        with TestClient(app) as client, patch.dict("os.environ", {"NVIDIA_API_KEY": "test"}), patch(
             "routes.assistant.allow_prompt", return_value=True
         ), patch("routes.assistant.httpx.AsyncClient") as provider:
             post = provider.return_value.__aenter__.return_value.post = AsyncMock()

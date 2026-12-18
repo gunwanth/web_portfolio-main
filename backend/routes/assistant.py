@@ -1,6 +1,5 @@
 import json
 import logging
-import os
 import re
 from time import monotonic
 from typing import Literal
@@ -8,7 +7,7 @@ from typing import Literal
 import httpx
 from fastapi import APIRouter, HTTPException, Request
 from starlette.concurrency import run_in_threadpool
-from services.nvidia_safety import allow_prompt
+from services.assistant_provider import allow_prompt, complete
 from services.portfolio_rag import MIN_COSINE, portfolio_index
 from models.contact import ContactSubmissionCreate
 from pydantic import BaseModel, Field, ValidationError
@@ -18,7 +17,7 @@ router = APIRouter(prefix="/api")
 requests_by_ip = {}
 PROVIDER_IDENTITY = re.compile(
     r"\b(?:i am|i['’]m|i work|i was|my (?:name|employer) is|as an?)\b"
-    r"[^.!?\n]{0,110}\b(?:(?:at|by|for|from) nvidia|nemotron|(?:large |ai |language )+model|ai assistant)\b"
+    r"[^.!?\n]{0,110}\b(?:(?:at|by|for|from) (?:nvidia|deepseek|bansos)|deepseek|nemotron|(?:large |ai |language )+model|ai assistant)\b"
     r"|\b(?:my employer is|i am|i['’]m) nvidia\b", re.I
 )
 
@@ -74,7 +73,10 @@ CONTACT_TOOL = {
 }
 
 
-def contact_draft(model_message, history):
+EMAIL = re.compile(r"[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}")
+
+
+def contact_draft(model_message, history, aliases=None):
     for call in model_message.get("tool_calls") or []:
         function = call.get("function", {})
         if function.get("name") != "prepare_contact":
@@ -82,7 +84,9 @@ def contact_draft(model_message, history):
         try:
             args = json.loads(function["arguments"])
             email = args["email"].strip()
-            if not any(turn.role == "user" and email.lower() in turn.content.lower() for turn in history):
+            if aliases:
+                email = aliases.get(email.lower(), "")
+            if not email or not any(turn.role == "user" and email.lower() in turn.content.lower() for turn in history):
                 continue
             return ContactSubmissionCreate(
                 email=email, name=(args.get("name") or "Portfolio visitor").strip(),
@@ -119,26 +123,15 @@ def retrieve(query: RetrievalQuery):
 
 
 
+def portfolio_excerpts(hits):
+    # No generated text, user input or contact actions during an outage.
+    excerpts = dict.fromkeys(hit["text"] for hit in hits)
+    return {"answer": "Live chat is unavailable. From my portfolio\n\n" + "\n\n".join(excerpts),
+            "sources": hits}
+
+
 @router.post("/assistant")
 async def answer_question(question: Question, request: Request):
-    key = re.sub(r"\s+", "", os.getenv("ASSISTANT_API_KEY") or "")
-    base = os.getenv("ASSISTANT_API_BASE", "https://api.openai.com/v1").rstrip("/")
-    model = os.getenv("ASSISTANT_MODEL", "gpt-4o-mini")
-    generation_options = {}
-    if not key:
-        key = re.sub(r"\s+", "", os.getenv("NVIDIA_API_KEY") or "")
-        base = "https://integrate.api.nvidia.com/v1"
-        model = (os.getenv("NVIDIA_GENERATION_MODEL") or "").strip()
-        non_generation_models = {
-            "nvidia/nemotron-3.5-content-safety",
-            "nvidia/nemotron-3.5-embed-8b",
-        }
-        if not model or model.removeprefix("stg/") in non_generation_models:
-            if model:
-                logger.warning("A non-generation NVIDIA model was configured. Using Nemotron Lightning.")
-            model = "nvidia/nemotron-3.5-lightning-30b-a3b"
-        if model.endswith(("/nemotron-3.5-bolt-e4b", "/nemotron-3.5-lightning-30b-a3b")):
-            generation_options["chat_template_kwargs"] = {"enable_thinking": False}
     now = monotonic()
     for ip, timestamps in list(requests_by_ip.items()):
         if timestamps[-1] <= now - 60:
@@ -165,21 +158,24 @@ async def answer_question(question: Question, request: Request):
     # Avoid letting chat history or the generation provider rewrite them.
     if hits and all(hit["match"] in {"education", "career-duration", "current-role", "location", "duties"} for hit in hits):
         return {"answer": "\n\n".join(hit.get("summary", hit["text"]) for hit in hits), "sources": hits}
+    # Use local aliases so the chat gateway never needs the visitor's email.
+    aliases = {}
+
+    def alias(match):
+        email = match.group()
+        return aliases.setdefault(email, f"visitor{len(aliases)}@example.invalid")
+
+    conversation = [{"role": m.role, "content": EMAIL.sub(alias, m.content)}
+                    for m in question.messages
+                    if m.role != "assistant" or not conflicting_identity(m.content)]
     try:
-        allowed = await allow_prompt(query)
+        allowed = await allow_prompt(conversation[-1]["content"])
     except HTTPException as exc:
         if exc.status_code != 503 or not hits:
             raise
-        # Serve only published excerpts. No generation, user text or contact actions.
-        excerpts = dict.fromkeys(hit["text"] for hit in hits)
-        return {"answer": "Live chat is unavailable. From my portfolio\n\n" + "\n\n".join(excerpts),
-                "sources": hits}
+        return portfolio_excerpts(hits)
     if not allowed:
         return {"answer": "I can help with a different question.", "sources": []}
-    if not key:
-        raise HTTPException(503, detail={"code": "assistant_provider_unconfigured"})
-    conversation = [message.model_dump() for message in question.messages
-                    if message.role != "assistant" or not conflicting_identity(message.content)]
     identity = next((c["text"] for c in index.chunks if c["section"] == "current-role"), "")
     messages[0]["content"] += f" Verified current employment for first-person replies: {identity}"
     if hits:
@@ -197,13 +193,12 @@ async def answer_question(question: Question, request: Request):
         )
     messages.extend(conversation)
     try:
-        async with httpx.AsyncClient(timeout=30) as client:
-            response = await client.post(base + "/chat/completions", headers={"Authorization": "Bearer " + key},
-                json={"model": model, "messages": messages, "max_tokens": 450, "temperature": 0.15,
-                      "tools": [CONTACT_TOOL], "tool_choice": "auto", **generation_options})
-            response.raise_for_status()
-            model_message = response.json()["choices"][0]["message"]
-            draft = contact_draft(model_message, question.messages)
+        options = {"tools": [CONTACT_TOOL], "tool_choice": "auto"} if aliases else {}
+        async with httpx.AsyncClient(timeout=None) as client:
+            model_message = await complete(client, {
+                "messages": messages, "max_tokens": 450, "temperature": 0.15, **options,
+            })
+            draft = contact_draft(model_message, question.messages, {v: k for k, v in aliases.items()})
             if draft:
                 return {"answer": "Review your project inquiry below before sending it.", "sources": hits, "contact_draft": draft}
             answer = model_message.get("content")
@@ -215,10 +210,15 @@ async def answer_question(question: Question, request: Request):
                 if role and profile.get("introduction"):
                     return {"answer": f"{profile['introduction']}\n\n{role['text']}", "sources": [profile, role]}
                 raise ValueError("Unsupported provider biography")
+            for placeholder in aliases.values():
+                answer = answer.replace(placeholder, "your email address")
             return {"answer": answer, "sources": hits}
-    except httpx.HTTPStatusError as exc:
-        logger.warning("Assistant generation provider returned HTTP %s", exc.response.status_code)
-        raise HTTPException(503, "Assistant provider is unavailable") from exc
+    except HTTPException as exc:
+        if exc.status_code == 503 and hits:
+            return portfolio_excerpts(hits)
+        raise
     except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
         logger.warning("Assistant generation failed (%s)", type(exc).__name__)
+        if hits:
+            return portfolio_excerpts(hits)
         raise HTTPException(503, "Assistant provider is unavailable") from exc

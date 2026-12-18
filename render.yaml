@@ -27,13 +27,7 @@ services:
         sync: false
       - key: RECIPIENT_EMAIL
         sync: false
-      - key: ASSISTANT_API_KEY
-        sync: false
-      - key: ASSISTANT_MODEL
-        value: "gpt-4o-mini"
-      - key: ASSISTANT_API_BASE
-        value: "https://api.openai.com/v1"
       - key: NVIDIA_API_KEY
         sync: false
-      - key: NVIDIA_GENERATION_MODEL
-        value: "nvidia/nemotron-3.5-lightning-30b-a3b"
+      - key: BANSOS_API_KEY
+        sync: false
