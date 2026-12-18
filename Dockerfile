@@ -36,6 +36,7 @@ COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY backend/ ./
+RUN python -m compileall -q server.py routes services models
 COPY --from=frontend-build /app/frontend/build /app/frontend/build
 
 EXPOSE 8000

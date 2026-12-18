@@ -165,7 +165,16 @@ async def answer_question(question: Question, request: Request):
     # Avoid letting chat history or the generation provider rewrite them.
     if hits and all(hit["match"] in {"education", "career-duration", "current-role", "location", "duties"} for hit in hits):
         return {"answer": "\n\n".join(hit.get("summary", hit["text"]) for hit in hits), "sources": hits}
-    if not await allow_prompt(question.messages[-1].content):
+    try:
+        allowed = await allow_prompt(query)
+    except HTTPException as exc:
+        if exc.status_code != 503 or not hits:
+            raise
+        # Serve only published excerpts. No generation, user text or contact actions.
+        excerpts = dict.fromkeys(hit["text"] for hit in hits)
+        return {"answer": "Live chat is unavailable. From my portfolio\n\n" + "\n\n".join(excerpts),
+                "sources": hits}
+    if not allowed:
         return {"answer": "I can help with a different question.", "sources": []}
     if not key:
         raise HTTPException(503, detail={"code": "assistant_provider_unconfigured"})
