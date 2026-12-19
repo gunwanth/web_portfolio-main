@@ -2238,7 +2238,8 @@ main {
   padding-block: 18px;
   border-top: 1px solid var(--pf-border);
 }
-.slimflux-flow li > span {
+.slimflux-flow li > span,
+.slimflux-step button > span[aria-hidden] {
   font: 600 20px/1.35 var(--folio-display);
   color: var(--pf-accent-text);
 }
@@ -2256,7 +2257,48 @@ main {
   color: var(--pf-accent-text);
 }
 .slimflux summary::-webkit-details-marker { display: none; }
-.slimflux details[open] svg { transform: rotate(180deg); }
+.slimflux details[open] > summary > svg { transform: rotate(180deg); }
+@media (max-width: 760px) {
+  .slimflux-flow li { display: block; padding-block: 0; }
+  .slimflux-step h4 { margin: 0; }
+  .slimflux-step button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    min-height: 56px;
+    padding-block: 10px;
+    gap: 12px;
+    color: var(--pf-text-primary);
+  }
+  .slimflux-step button > span[aria-hidden] { flex: 0 0 1.2em; }
+  .slimflux-step button svg { flex-shrink: 0; margin-left: auto; }
+  .slimflux-note button {
+    min-height: 44px;
+    font-weight: 500;
+    color: var(--pf-accent-text);
+  }
+  .slimflux-panel { display: grid; grid-template-rows: 0fr; }
+  .slimflux-panel > div { min-height: 0; overflow: hidden; }
+  .slimflux-step > .slimflux-panel > div > .slimflux-copy { padding: 0 0 16px 36px; }
+  .slimflux-copy { opacity: 0; transform: translateY(-8px); }
+  .slimflux-panel[aria-hidden="false"] { grid-template-rows: 1fr; }
+  .slimflux-panel[aria-hidden="false"] > div > .slimflux-copy {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .slimflux-step button[aria-expanded="true"] svg { transform: rotate(180deg); }
+}
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
+  .slimflux-step { --flow: 420ms cubic-bezier(.22, .8, .25, 1); }
+  .slimflux-panel { transition: grid-template-rows var(--flow); }
+  .slimflux-step button svg { transition: transform var(--flow); }
+  .slimflux-copy { transition: transform var(--flow), opacity 180ms ease; }
+  .slimflux-panel[aria-hidden="false"] > div > .slimflux-copy {
+    transition: transform var(--flow), opacity 300ms ease 55ms;
+  }
+}
 .slimflux-example {
   border-top: 1px solid var(--pf-border);
   padding-top: 18px;

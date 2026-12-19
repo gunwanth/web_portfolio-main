@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import { ArrowUpRight, ChevronDown, LockKeyhole, Play } from "lucide-react";
 import { slimFlux } from "../data/mock";
 import ScrollReveal from "./ScrollReveal";
@@ -8,6 +8,60 @@ const scenarios = [
   { label: "Slow network", quality: "360p", detail: "When the connection slows, the player can fetch a smaller segment to reduce buffering. The student stays at the same point in the lesson." },
   { label: "Shared link", quality: "Access denied", detail: "Someone opens the lesson link without a valid session. The app blocks playback until it can verify their access." },
 ];
+
+const mobileQuery = "(max-width: 760px)";
+
+function MobileDrop({ number, title, children }) {
+  const [open, setOpen] = useState(false);
+  const id = useId();
+  const trigger = (
+    <button type="button" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
+      {number}<span>{title}</span><ChevronDown size={number ? 18 : 16} aria-hidden="true" />
+    </button>
+  );
+  return (
+    <div className={number ? "slimflux-step" : "slimflux-note"}>
+      {number ? <h4>{trigger}</h4> : trigger}
+      <div className="slimflux-panel" id={id} aria-hidden={!open} inert={!open}>
+        <div><div className="slimflux-copy">{children}</div></div>
+      </div>
+    </div>
+  );
+}
+
+function SlimFluxFlow() {
+  const [mobile, setMobile] = useState(() => window.matchMedia(mobileQuery).matches);
+  useEffect(() => {
+    const query = window.matchMedia(mobileQuery);
+    const update = () => setMobile(query.matches);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  return (
+    <ol className="slimflux-flow">
+      {slimFlux.stages.map(({ title, text, note }, index) => {
+        const number = <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>;
+        const body = <>
+          <p>{text}</p>
+          {note && (mobile ? <MobileDrop title="How Azure SAS works"><p>{note}</p></MobileDrop> : <details>
+            <summary>How Azure SAS works <ChevronDown size={16} aria-hidden="true" /></summary>
+            <p>{note}</p>
+          </details>)}
+        </>;
+        return (
+          <li key={title}>
+            {mobile ? (
+              <MobileDrop number={number} title={title}>{body}</MobileDrop>
+            ) : (
+              <>{number}<div><h4>{title}</h4>{body}</div></>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 export default function SlimFluxFeature() {
   const [activePackage, setActivePackage] = useState(0);
@@ -30,21 +84,7 @@ export default function SlimFluxFeature() {
       </ScrollReveal>
       <ScrollReveal className="slimflux-story">
         <h3>From a course upload to the first frame</h3>
-        <ol className="slimflux-flow">
-          {slimFlux.stages.map(({ title, text, note }, index) => (
-            <li key={title}>
-              <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <div>
-                <h4>{title}</h4>
-                <p>{text}</p>
-                {note && <details>
-                  <summary>How Azure SAS works <ChevronDown size={16} aria-hidden="true" /></summary>
-                  <p>{note}</p>
-                </details>}
-              </div>
-            </li>
-          ))}
-        </ol>
+        <SlimFluxFlow />
         <div className="slimflux-example">
           <h4>Playback example</h4>
           <div className="slimflux-choices" role="group" aria-label="Choose a playback scenario">
