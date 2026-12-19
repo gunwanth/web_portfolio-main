@@ -21,8 +21,12 @@ export default function WorkbenchSection({ onOpenWikiScreen }) {
     <Disclosure className="about-entry" title="Education"><div>{education.map(item => <article key={item.id}>
       <h4><TypedText>{item.degree}</TypedText></h4><p><TypedText>{`${item.institution} · ${item.period} · ${item.grade}`}</TypedText></p><p><TypedText>{item.leadership}</TypedText></p><p><TypedText>{item.coursework.join(" · ")}</TypedText></p>
     </article>)}</div></Disclosure>
-    <Disclosure className="about-entry" title="Awards and certifications"><ul>
-      {achievements.map(item => <li key={item.title}><strong><TypedText>{item.title}</TypedText></strong><p><TypedText>{item.description}</TypedText></p></li>)}
+    <Disclosure className="about-entry" title="Achievements and certifications"><ul>
+      {achievements.map(item => <li key={item.title}>
+        <strong><TypedText>{item.title}</TypedText></strong>
+        <p><TypedText>{item.description}</TypedText></p>
+        {item.url && <a className="folio-link" href={item.url}>View on GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>}
+      </li>)}
       {certifications.map(item => <li key={item.name}><TypedText>{`${item.name} · ${item.provider}, ${item.year}`}</TypedText></li>)}
     </ul></Disclosure>
     <button className="folio-link" onClick={onOpenWikiScreen}>Architecture wiki <ArrowUpRight size={15} /></button>

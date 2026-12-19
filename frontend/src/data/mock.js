@@ -1254,7 +1254,85 @@ export const education = [
   }
 ];
 
+export const slimFlux = {
+  name: "SlimFlux",
+  repo: "https://github.com/gunwanth/SlimFlux",
+  problem: "A course platform needs to compress large uploads, keep lessons private and serve students on unreliable connections.",
+  approach: "I built SlimFlux so JavaScript and TypeScript teams can connect that entire workflow to their own storage and sign-in system.",
+  achievement: "I published three npm packages with 11 entry points for video compression, private storage and adaptive HLS video on demand. The SDK supports session-based access and CDN delivery through CloudFront signed cookies.",
+  stages: [
+    {
+      title: "Upload and identify",
+      text: "An instructor uploads a lesson. The course app verifies the instructor and reserves a unique asset ID (UUID). The ID ties the source, playlists and video segments together. Knowing it alone grants no access.",
+    },
+    {
+      title: "Compress and segment",
+      text: "SlimFlux inspects the source with ffprobe. FFmpeg encodes up to five quality levels from 240p to 1080p without upscaling, then splits them into aligned four-second HLS segments. A phone can download smaller segments without fetching the entire HD file.",
+    },
+    {
+      title: "Protect and publish",
+      text: "The worker writes segments and playlists to private storage. With AES-128 encryption enabled, the app stores the key separately. SlimFlux publishes the master playlist last, once the files are ready.",
+    },
+    {
+      title: "Authorize each viewer",
+      text: "When a student presses play, the app checks enrollment and issues a short-lived session for that UUID. The gateway checks access before serving playlists, segments or encryption keys.",
+      note: "On Azure, upload and playback use separate permissions. For playback, the gateway creates a read-only shared access signature (SAS) for one blob, valid for up to 60 seconds or until the session expires, whichever comes first. It streams the file to the browser and keeps the signed URL on the server.",
+    },
+    {
+      title: "Deliver HLS video on demand",
+      text: "Students can start or seek through a recorded lesson without downloading the whole file. The player uses native HLS or hls.js to fetch the segments it needs and adapt quality as bandwidth changes. A configured CDN can serve those segments from a nearby edge location.",
+    },
+  ],
+  packages: [
+    {
+      name: "@slimflux/video-server",
+      purpose: "Compression and storage",
+      entries: [
+        ["", "Inspect uploads, encode HLS and write files locally", "probe, processUpload, processVideo, local"],
+        ["/queue", "Run background encoding jobs with BullMQ and Redis", "createVideoQueue, createVideoWorker"],
+        ["/azure", "Write to Azure Blob Storage", "azure"],
+        ["/s3", "Write to Amazon S3 or Cloudflare R2", "s3, r2"],
+      ],
+    },
+    {
+      name: "@slimflux/video-auth",
+      purpose: "Sessions and access control",
+      entries: [
+        ["", "Create asset IDs and manage viewer sessions", "assetId, isUuid, sessions"],
+        ["/edge", "Check requests, enforce limits and proxy private media", "authorizeMedia, privatePlayback, signedPlayback, rateLimit"],
+        ["/redis", "Share rate limits across servers", "redisRateLimit"],
+        ["/local", "Serve authorized files from disk", "localPlayback"],
+        ["/azure", "Sign and proxy private Azure blobs", "azureOrigin, azurePlayback"],
+        ["/aws", "Presign S3 reads or issue CloudFront signed cookies for a single video", "s3Origin, cloudFront"],
+      ],
+    },
+    {
+      name: "@slimflux/video-playback",
+      purpose: "HLS playback and CDN delivery",
+      entries: [
+        ["", "Play adaptive HLS video on demand (VOD) from a private gateway or CDN. The player attaches to an HTML video element, renews the session, manages quality and reports buffering.", "mount"],
+      ],
+      delivery: "For CDN delivery, the backend uses @slimflux/video-auth/aws to issue signed cookies for the video UUID. A separately configured CloudFront distribution checks those cookies before serving files from its edge cache or private origin.",
+      requests: [
+        ["POST /session/{uuid}", "The app checks access and returns the master playlist URL and session expiry."],
+        ["/{uuid}/master.m3u8", "The master playlist lists the available resolutions and bitrates."],
+        ["/{uuid}/720/index.m3u8", "For example, the 720p playlist identifies the initialization file, media segments and optional key URL."],
+        ["/{uuid}/720/init.mp4", "The browser loads the information it needs to decode this rendition."],
+        ["/{uuid}/720/segN.m4s", "The player fetches four-second fragments and can switch renditions at segment boundaries."],
+        ["/keys/{uuid}/{keyId}", "For encrypted video, the player requests the key separately before decrypting a segment. The key endpoint checks access and disables caching."],
+      ],
+    },
+  ],
+};
+
 export const achievements = [
+  {
+    id: 7,
+    title: "SlimFlux — From video compression to private playback",
+    category: "Open source",
+    description: slimFlux.achievement,
+    url: slimFlux.repo,
+  },
   {
     id: 1,
     title: "Production Server Operations (700+ Requests)",

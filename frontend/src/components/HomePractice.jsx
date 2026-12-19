@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { spaceUrl } from "../lib/spaces";
 import ScrollReveal from "./ScrollReveal";
+import SlimFluxFeature from "./SlimFluxFeature";
 
 const services = [
   {
@@ -34,6 +35,7 @@ const process = [
 export default function HomePractice() {
   return (
     <>
+      <SlimFluxFeature />
       <section className="folio-wrap home-practice" aria-labelledby="services-heading">
         <ScrollReveal><h2 id="services-heading">What I can build for you</h2></ScrollReveal>
         <ul className="home-services">

@@ -13,6 +13,7 @@ const {
   certifications,
   education,
   achievements,
+  slimFlux,
   impactMetrics,
 } = await import("data:text/javascript;base64," + source.toString("base64"));
 
@@ -109,6 +110,16 @@ add(
 for (const [section, label, items] of skillCategories) {
   add("skills", `Skills — ${label}`, section, `My ${label.toLowerCase()} skills include: ${items.join(", ")}.`);
 }
+
+add("home", slimFlux.name, "slimflux",
+  [slimFlux.problem, slimFlux.approach, slimFlux.achievement, slimFlux.repo,
+    ...slimFlux.stages.flatMap(stage => [stage.text, stage.note].filter(Boolean))].join(" "));
+const playback = slimFlux.packages.find(pkg => pkg.requests);
+add("home", "SlimFlux HLS video on demand and CDN playback", "slimflux-playback",
+  [playback.delivery, ...playback.requests.map(([path, description]) => `${path} — ${description}`)].join("\n"));
+add("home", "SlimFlux SDK packages and subpaths", "slimflux-sdk",
+  slimFlux.packages.flatMap(pkg => pkg.entries.map(([suffix, description, names]) =>
+    `${pkg.name}${suffix} — ${description} (${names})`)).join("\n"));
 
 // Certifications, achievements & impact metrics
 add(
