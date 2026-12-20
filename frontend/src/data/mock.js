@@ -1254,21 +1254,7 @@ export const education = [
   }
 ];
 
-export const slimFluxSnapshot = { end: "2026-12-19", total: 508 + 533 + 509 };
-export function downloadLabels({ end, total }) {
-  const last = new Date(end);
-  const first = new Date(last.getTime() - 6 * 86400000);
-  const dates = new Intl.DateTimeFormat("en-GB", {
-    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
-  });
-  const week = dates.formatRange ? dates.formatRange(first, last) : `${dates.format(first)} – ${dates.format(last)}`;
-  return { metric: `${total.toLocaleString("en-US")} npm downloads`, week };
-}
 const sdkAchievement = "I published 11 entry points for video compression, private storage and adaptive HLS playback, including session-based access and CDN delivery through CloudFront signed cookies.";
-export function slimFluxAchievement(stats) {
-  const { metric, week } = downloadLabels(stats);
-  return `My three SlimFlux packages recorded ${metric} during ${week}. ${sdkAchievement}`;
-}
 
 export const slimFlux = {
   name: "SlimFlux",
@@ -1347,7 +1333,6 @@ export const achievements = [
     title: "SlimFlux — From video compression to private playback",
     category: "Open source",
     description: slimFlux.achievement,
-    weeklyDownloads: true,
     url: slimFlux.repo,
   },
   {

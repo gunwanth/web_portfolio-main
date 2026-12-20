@@ -1,7 +1,6 @@
 import React, { useEffect, useId, useState } from "react";
 import { ArrowUpRight, ChevronDown, LockKeyhole, Play } from "lucide-react";
-import { downloadLabels, slimFlux } from "../data/mock";
-import useSlimFluxDownloads from "../hooks/useSlimFluxDownloads";
+import { slimFlux } from "../data/mock";
 import ScrollReveal from "./ScrollReveal";
 
 const scenarios = [
@@ -65,7 +64,6 @@ function SlimFluxFlow() {
 }
 
 export default function SlimFluxFeature() {
-  const { metric, week } = downloadLabels(useSlimFluxDownloads());
   const [activePackage, setActivePackage] = useState(0);
   const sdk = slimFlux.packages[activePackage];
   const [selected, setSelected] = useState(1);
@@ -76,10 +74,6 @@ export default function SlimFluxFeature() {
       <ScrollReveal>
         <span className="slimflux-kicker">Open source · Video SDK</span>
         <h2 id="slimflux-heading">{slimFlux.name}</h2>
-        <p className="slimflux-downloads">
-          <strong>{metric}</strong>
-          <span>Across 3 packages · {week}</span>
-        </p>
         <p>{slimFlux.problem}</p>
         <p>{slimFlux.approach}</p>
         <div className="slimflux-links">

@@ -2229,11 +2229,6 @@ main {
 }
 
 .slimflux h2 + p, .slimflux p + p { margin-top: 16px; }
-.slimflux-downloads { display: grid; gap: 4px; font-size: 14px; }
-.slimflux-downloads strong {
-  font: 600 clamp(24px, 2vw, 32px)/1.1 var(--folio-display);
-  color: var(--pf-accent-text);
-}
 .slimflux > *, .slimflux-flow li > * { min-width: 0; }
 .slimflux-flow { list-style: none; padding: 0; }
 .slimflux-flow li {
