@@ -1264,9 +1264,10 @@ export function downloadLabels({ end, total }) {
   const week = dates.formatRange ? dates.formatRange(first, last) : `${dates.format(first)} – ${dates.format(last)}`;
   return { metric: `${total.toLocaleString("en-US")} npm downloads`, week };
 }
+const sdkAchievement = "I published 11 entry points for video compression, private storage and adaptive HLS playback, including session-based access and CDN delivery through CloudFront signed cookies.";
 export function slimFluxAchievement(stats) {
   const { metric, week } = downloadLabels(stats);
-  return `My three SlimFlux packages recorded ${metric} during ${week}. I published 11 entry points for video compression, private storage and adaptive HLS playback, including session-based access and CDN delivery through CloudFront signed cookies.`;
+  return `My three SlimFlux packages recorded ${metric} during ${week}. ${sdkAchievement}`;
 }
 
 export const slimFlux = {
@@ -1274,7 +1275,7 @@ export const slimFlux = {
   repo: "https://github.com/gunwanth/SlimFlux",
   problem: "A course platform needs to compress large uploads, keep lessons private and serve students on unreliable connections.",
   approach: "I built SlimFlux so JavaScript and TypeScript teams can connect that entire workflow to their own storage and sign-in system.",
-  achievement: slimFluxAchievement(slimFluxSnapshot),
+  achievement: sdkAchievement,
   stages: [
     {
       title: "Upload and identify",

@@ -9,6 +9,7 @@ from fastapi import APIRouter, HTTPException, Request
 from starlette.concurrency import run_in_threadpool
 from services.assistant_provider import allow_prompt, complete
 from services.portfolio_rag import MIN_COSINE, portfolio_index
+from services.slimflux_downloads import asks_downloads, download_record
 from models.contact import ContactSubmissionCreate
 from pydantic import BaseModel, Field, ValidationError
 
@@ -111,14 +112,16 @@ class RetrievalQuery(BaseModel):
 
 
 @router.post("/assistant/retrieve")
-def retrieve(query: RetrievalQuery):
-    idx = portfolio_index()
+async def retrieve(query: RetrievalQuery):
+    idx = await run_in_threadpool(portfolio_index)
+    chunks = ([await download_record()] if asks_downloads(query.question)
+              else await run_in_threadpool(idx.search, query.question))
     return {
         "dimensions": idx.dimensions,
         "chunk_count": len(idx.chunks),
         "min_cosine": MIN_COSINE,
         "whitened": True,
-        "chunks": idx.search(query.question),
+        "chunks": chunks,
     }
 
 
@@ -146,6 +149,9 @@ async def answer_question(question: Question, request: Request):
         raise HTTPException(422, "Expected a user question")
     query = question.messages[-1].content
     previous = next((m.content for m in reversed(question.messages[:-1]) if m.role == "user"), "")
+    if asks_downloads(query, previous):
+        record = await download_record()
+        return {"answer": record["text"], "sources": [record]}
     index = await run_in_threadpool(portfolio_index)
     hits = await run_in_threadpool(index.search, query, previous)
     # Public record lookups only render indexed fields, never user input or generated text.
