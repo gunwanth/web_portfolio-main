@@ -1,12 +1,14 @@
 import React from "react";
 import { ArrowUpRight } from "lucide-react";
-import { experiences, education, achievements, certifications } from "../data/mock";
+import { experiences, education, achievements, certifications, slimFluxAchievement } from "../data/mock";
+import useSlimFluxDownloads from "../hooks/useSlimFluxDownloads";
 import ScrollReveal from "./ScrollReveal";
 import TypedText from "./TypedText";
 
 import Disclosure from "./Disclosure";
 
 export default function WorkbenchSection({ onOpenWikiScreen }) {
+  const downloads = useSlimFluxDownloads();
   return <section id="workbench" className="folio-wrap about-section">
     <ScrollReveal as="h1">About</ScrollReveal>
     <Disclosure className="about-entry" title="Experience"><div>
@@ -24,7 +26,7 @@ export default function WorkbenchSection({ onOpenWikiScreen }) {
     <Disclosure className="about-entry" title="Achievements and certifications"><ul>
       {achievements.map(item => <li key={item.title}>
         <strong><TypedText>{item.title}</TypedText></strong>
-        <p><TypedText>{item.description}</TypedText></p>
+        <p><TypedText>{item.weeklyDownloads ? slimFluxAchievement(downloads) : item.description}</TypedText></p>
         {item.url && <a className="folio-link" href={item.url}>View on GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>}
       </li>)}
       {certifications.map(item => <li key={item.name}><TypedText>{`${item.name} · ${item.provider}, ${item.year}`}</TypedText></li>)}

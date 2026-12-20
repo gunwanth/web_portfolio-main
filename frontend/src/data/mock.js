@@ -1254,12 +1254,27 @@ export const education = [
   }
 ];
 
+export const slimFluxSnapshot = { end: "2026-12-19", total: 508 + 533 + 509 };
+export function downloadLabels({ end, total }) {
+  const last = new Date(end);
+  const first = new Date(last.getTime() - 6 * 86400000);
+  const dates = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  });
+  const week = dates.formatRange ? dates.formatRange(first, last) : `${dates.format(first)} – ${dates.format(last)}`;
+  return { metric: `${total.toLocaleString("en-US")} npm downloads`, week };
+}
+export function slimFluxAchievement(stats) {
+  const { metric, week } = downloadLabels(stats);
+  return `My three SlimFlux packages recorded ${metric} during ${week}. I published 11 entry points for video compression, private storage and adaptive HLS playback, including session-based access and CDN delivery through CloudFront signed cookies.`;
+}
+
 export const slimFlux = {
   name: "SlimFlux",
   repo: "https://github.com/gunwanth/SlimFlux",
   problem: "A course platform needs to compress large uploads, keep lessons private and serve students on unreliable connections.",
   approach: "I built SlimFlux so JavaScript and TypeScript teams can connect that entire workflow to their own storage and sign-in system.",
-  achievement: "I published three npm packages with 11 entry points for video compression, private storage and adaptive HLS video on demand. The SDK supports session-based access and CDN delivery through CloudFront signed cookies.",
+  achievement: slimFluxAchievement(slimFluxSnapshot),
   stages: [
     {
       title: "Upload and identify",
@@ -1331,6 +1346,7 @@ export const achievements = [
     title: "SlimFlux — From video compression to private playback",
     category: "Open source",
     description: slimFlux.achievement,
+    weeklyDownloads: true,
     url: slimFlux.repo,
   },
   {
