@@ -5,6 +5,7 @@ import { spaceUrl } from "../lib/spaces";
 import AssistantReply from "./AssistantReply";
 import CatRun, { CatIdle, CatPlay } from "./CatRun";
 import { classify, publicReply } from "../lib/portfolioIntent";
+import { saveSlimFluxDownloads } from "../lib/slimFluxDownloads";
 
 const poses = ["sit", "lie", "nap"];
 const games = ["wave", "pounce", "butterfly"];
@@ -58,6 +59,7 @@ async function reply(messages, signal) {
   if (!response.ok) throw new ChatServiceError("The chat service is temporarily unavailable. Your question is ready to retry.");
   const data = await response.json();
   if (!data.answer) throw new Error("Empty answer");
+  saveSlimFluxDownloads(data.downloads);
   const plain = data.answer.replace(/[*_`]/g, "");
   const employment = publicReply("current-role");
   if (/\b(?:i['’]m|i am|i live|i work|i reside) (?:currently )?(?:based |located )?in (?:bangalore|bengaluru)\b/i.test(plain)) {

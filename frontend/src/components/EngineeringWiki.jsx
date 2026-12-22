@@ -28,7 +28,8 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
       "## 1. System Architectures & Blueprints",
       ...engineeringWiki.tabs[0].items.map(
         (item) =>
-          `### ${item.title} (${item.status})\n- **Problem:** ${item.problem}\n- **Architecture Solution:** ${item.solution}\n- **Tradeoff:** ${item.tradeoff}\n- **Stack:** \`${item.stack}\`\n`
+          `### ${item.title} (${item.status})\n- **Problem:** ${item.problem}\n- **Architecture Solution:** ${item.solution}\n- **Tradeoff:** ${item.tradeoff}\n- **Stack:** \`${item.stack}\`\n` +
+          (item.flow?.map(({ title, detail }, index) => `${index + 1}. **${title}** — ${detail}\n`).join("") ?? "")
       ),
       "## 2. Accepted Architecture Decision Records (ADRs)",
       ...engineeringWiki.tabs[1].items.map(
@@ -138,7 +139,7 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
               {activeTab.items.map((item) => (
                 <ScrollReveal
                   key={item.id}
-                  className="p-5 rounded-xl pf-surface-raised flex flex-col justify-between"
+                  className={`p-5 rounded-xl pf-surface-raised flex flex-col justify-between${item.flow ? " md:col-span-2" : ""}`}
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
@@ -153,6 +154,17 @@ const EngineeringWiki = ({ isStandaloneScreen = false, onBack }) => {
                     <h4 className="font-display text-base font-bold mb-2.5">
                       {item.title}
                     </h4>
+
+                    {item.flow && (
+                      <ol aria-label="Example course video flow" className="mb-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                        {item.flow.map(({ title, detail }) => (
+                          <li key={title} className="pf-surface-raised rounded-lg border p-3" style={{ borderColor: "var(--pf-border)" }}>
+                            <h5 className="mb-1 font-display font-bold">{title}</h5>
+                            <p className="text-xs leading-relaxed" style={{ color: "var(--pf-text-secondary)" }}>{detail}</p>
+                          </li>
+                        ))}
+                      </ol>
+                    )}
 
                     <div className="space-y-2 text-xs leading-relaxed">
                       <div>

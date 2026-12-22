@@ -9,7 +9,7 @@ from fastapi import APIRouter, HTTPException, Request
 from starlette.concurrency import run_in_threadpool
 from services.assistant_provider import allow_prompt, complete
 from services.portfolio_rag import MIN_COSINE, portfolio_index
-from services.slimflux_downloads import asks_downloads, download_record
+from services.slimflux_downloads import asks_downloads, download_record, download_stats
 from models.contact import ContactSubmissionCreate
 from pydantic import BaseModel, Field, ValidationError
 
@@ -111,6 +111,11 @@ class RetrievalQuery(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
 
 
+@router.get("/slimflux/downloads")
+async def slimflux_downloads():
+    return await download_stats()
+
+
 @router.post("/assistant/retrieve")
 async def retrieve(query: RetrievalQuery):
     idx = await run_in_threadpool(portfolio_index)
@@ -151,7 +156,7 @@ async def answer_question(question: Question, request: Request):
     previous = next((m.content for m in reversed(question.messages[:-1]) if m.role == "user"), "")
     if asks_downloads(query, previous):
         record = await download_record()
-        return {"answer": record["text"], "sources": [record]}
+        return {"answer": record["text"], "sources": [record], "downloads": record["downloads"]}
     index = await run_in_threadpool(portfolio_index)
     hits = await run_in_threadpool(index.search, query, previous)
     # Public record lookups only render indexed fields, never user input or generated text.

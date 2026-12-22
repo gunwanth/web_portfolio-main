@@ -216,32 +216,39 @@
     "text": "My engineering wiki covers system architecture blueprints, architecture decision records, benchmarks, and delivery impact. Focus areas include Agentic RAG & Rubric Evaluation, Graph-RAG & Neuro-Symbolic Pipelines, Sandboxed Computer-Use Safety Kernels, High-Resilience Full-Stack Systems. Core engineering principle: Models propose actions and synthesis; deterministic contracts (Pydantic schemas, Ghost Validation, Rubric Evaluators, and Numeric Verifiers) govern execution and truth."
   },
   {
+    "id": "wiki/arch-slimflux-example",
+    "source": "wiki",
+    "title": "SlimFlux example · Private course video",
+    "section": "arch-slimflux-example",
+    "text": "System Architectures\nAn instructor needs to publish one lesson for enrolled students, including students watching on mobile data.\nThe course app tracks when an upload is ready and checks enrollment when a student presses play. An adaptive player requests smaller HLS segments as the connection slows.\nCourse app · SlimFlux SDK · Private storage · CDN · HLS player"
+  },
+  {
     "id": "wiki/arch-rag",
     "source": "wiki",
     "title": "1. Agentic RAG & Rubric Evaluation Pipeline",
     "section": "arch-rag",
-    "text": "System Architectures (4 Blueprints)\nUnverified RAG outputs suffer from context drift, ungrounded numbers, and brittle single-turn retrieval.\nDecoupled retrieval from generation using semantic vector top-K search, tool-calling orchestration, and a post-generation Rubric / Consolidated Numeric Verifier before returning responses.\nPython · FastAPI · Vector DB · Azure OpenAI · PostgreSQL"
+    "text": "System Architectures\nUnverified RAG outputs suffer from context drift, ungrounded numbers, and brittle single-turn retrieval.\nDecoupled retrieval from generation using semantic vector top-K search, tool-calling orchestration, and a post-generation Rubric / Consolidated Numeric Verifier before returning responses.\nPython · FastAPI · Vector DB · Azure OpenAI · PostgreSQL"
   },
   {
     "id": "wiki/arch-neuro-symbolic",
     "source": "wiki",
     "title": "2. Neuro-Symbolic Graph-RAG & ERP Transformation",
     "section": "arch-neuro-symbolic",
-    "text": "System Architectures (4 Blueprints)\nMulti-hop enterprise dependencies (SAP BW → S/4HANA / Neo4j Supply Chain) break standard text-chunk RAG.\nPaired a Semantic Router & ReAct Agent Harness with Neo4j Cypher templates and DuckDB rule evaluators, wrapped in strongly-typed Pydantic Evidence Contracts.\nPython · FastAPI · Neo4j AuraDB · DuckDB · Pydantic · Databricks"
+    "text": "System Architectures\nMulti-hop enterprise dependencies (SAP BW → S/4HANA / Neo4j Supply Chain) break standard text-chunk RAG.\nPaired a Semantic Router & ReAct Agent Harness with Neo4j Cypher templates and DuckDB rule evaluators, wrapped in strongly-typed Pydantic Evidence Contracts.\nPython · FastAPI · Neo4j AuraDB · DuckDB · Pydantic · Databricks"
   },
   {
     "id": "wiki/arch-os-agent",
     "source": "wiki",
     "title": "3. Dual-Brain Cognitive OS & 4-Stage Ghost Validation",
     "section": "arch-os-agent",
-    "text": "System Architectures (4 Blueprints)\nComputer-use agents face high latency on simple tasks and severe safety risks on destructive browser/OS mutations.\nRouted low-complexity intents (<0.35) through a <300ms Reflex Brain and complex multi-step tasks to a D-Brain DAG planner via a compact Semantic Meta State (<1.5KB), gated by T0–T3 Ghost Validation.\nTypeScript · Python · Playwright CDP · GPT-4o Vision · SQLite WAL"
+    "text": "System Architectures\nComputer-use agents face high latency on simple tasks and severe safety risks on destructive browser/OS mutations.\nRouted low-complexity intents (<0.35) through a <300ms Reflex Brain and complex multi-step tasks to a D-Brain DAG planner via a compact Semantic Meta State (<1.5KB), gated by T0–T3 Ghost Validation.\nTypeScript · Python · Playwright CDP · GPT-4o Vision · SQLite WAL"
   },
   {
     "id": "wiki/arch-resilience",
     "source": "wiki",
     "title": "4. Fault-Tolerant Commerce & Real-Time Client Sync",
     "section": "arch-resilience",
-    "text": "System Architectures (4 Blueprints)\nNetwork drops on Slow 3G cause blank white screens in trading apps, while unverified checkout states create ghost enrollments.\nBuilt Stale-While-Revalidate IndexedDB caching with WebSocket room auto-resubscription on the client, paired with a Dual-DB circuit-breaker router and cryptographic Cashfree webhook state machines on the server.\nReact · Next.js · MongoDB Atlas · Redis · IndexedDB · Cashfree v3"
+    "text": "System Architectures\nNetwork drops on Slow 3G cause blank white screens in trading apps, while unverified checkout states create ghost enrollments.\nBuilt Stale-While-Revalidate IndexedDB caching with WebSocket room auto-resubscription on the client, paired with a Dual-DB circuit-breaker router and cryptographic Cashfree webhook state machines on the server.\nReact · Next.js · MongoDB Atlas · Redis · IndexedDB · Cashfree v3"
   },
   {
     "id": "wiki/adr-01",

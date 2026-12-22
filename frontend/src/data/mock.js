@@ -1046,9 +1046,24 @@ export const engineeringWiki = {
   tabs: [
     {
       id: "architecture",
-      label: "System Architectures (4 Blueprints)",
-      badge: "4 Verified Patterns",
+      label: "System Architectures",
+      badge: "5 entries",
       items: [
+        {
+          id: "arch-slimflux-example",
+          title: "SlimFlux example · Private course video",
+          status: "Illustrative architecture",
+          problem: "An instructor needs to publish one lesson for enrolled students, including students watching on mobile data.",
+          solution: "The course app tracks when an upload is ready and checks enrollment when a student presses play. An adaptive player requests smaller HLS segments as the connection slows.",
+          tradeoff: "Preparing several video qualities uses more processing time and storage, while giving viewers a way to keep watching on slower connections.",
+          stack: "Course app · SlimFlux SDK · Private storage · CDN · HLS player",
+          flow: [
+            { title: "Upload", detail: "An instructor uploads a lesson. The app shows it as processing." },
+            { title: "Prepare", detail: "A worker compresses the video into HLS quality levels and stores the output privately." },
+            { title: "Authorize", detail: "When a student presses play, the app checks enrollment and issues a short-lived viewing session." },
+            { title: "Stream", detail: "The player fetches segments through the CDN and adjusts quality as bandwidth changes." },
+          ],
+        },
         {
           id: "arch-rag",
           title: "1. Agentic RAG & Rubric Evaluation Pipeline",
