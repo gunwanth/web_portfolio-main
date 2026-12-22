@@ -1333,6 +1333,7 @@ export const achievements = [
     title: "SlimFlux — From video compression to private playback",
     category: "Open source",
     description: slimFlux.achievement,
+    showSlimFluxDownloads: true,
     url: slimFlux.repo,
   },
   {

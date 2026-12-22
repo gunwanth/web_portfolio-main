@@ -1,6 +1,7 @@
 import React, { useEffect, useId, useState } from "react";
 import { ArrowUpRight, ChevronDown, LockKeyhole, Play } from "lucide-react";
 import { slimFlux } from "../data/mock";
+import useSlimFluxDownloads from "../hooks/useSlimFluxDownloads";
 import ScrollReveal from "./ScrollReveal";
 
 const scenarios = [
@@ -68,6 +69,7 @@ export default function SlimFluxFeature() {
   const sdk = slimFlux.packages[activePackage];
   const [selected, setSelected] = useState(1);
   const scenario = scenarios[selected];
+  const downloads = useSlimFluxDownloads();
   const blocked = selected === 2;
   return (
     <section className="folio-wrap home-practice slimflux" aria-labelledby="slimflux-heading">
@@ -76,6 +78,7 @@ export default function SlimFluxFeature() {
         <h2 id="slimflux-heading">{slimFlux.name}</h2>
         <p>{slimFlux.problem}</p>
         <p>{slimFlux.approach}</p>
+        <p>{downloads}</p>
         <div className="slimflux-links">
           <a className="folio-link" href={slimFlux.repo}>GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
           <a className="folio-link" href="https://www.npmjs.com/search?q=slimflux">npm <ArrowUpRight size={15} aria-hidden="true" /></a>
