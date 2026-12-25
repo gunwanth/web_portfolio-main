@@ -80,6 +80,7 @@ export default function SlimFluxFeature() {
         <p>{slimFlux.approach}</p>
         <p>{downloads}</p>
         <div className="slimflux-links">
+          <a className="folio-link" href={slimFlux.website}>Visit SlimFlux <ArrowUpRight size={15} aria-hidden="true" /></a>
           <a className="folio-link" href={slimFlux.repo}>GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>
           <a className="folio-link" href="https://www.npmjs.com/search?q=slimflux">npm <ArrowUpRight size={15} aria-hidden="true" /></a>
           <a className="folio-link" href={slimFlux.repo + "#sdk-integration"}>Integration guide <ArrowUpRight size={15} aria-hidden="true" /></a>

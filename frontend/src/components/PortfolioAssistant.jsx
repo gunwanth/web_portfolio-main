@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowUp, X } from "lucide-react";
 import { Link } from "react-router-dom";
 import { spaceUrl } from "../lib/spaces";
+import { slimFlux } from "../data/mock";
 import AssistantReply from "./AssistantReply";
 import CatRun, { CatIdle, CatPlay } from "./CatRun";
 import { classify, publicReply } from "../lib/portfolioIntent";
@@ -43,8 +44,19 @@ const contactCommand = /^(?:please\s+)?(?:send(?:\s+(?:me|you|gunvanth))?\s+(?:a
 
 class ChatServiceError extends Error {}
 
+const slimFluxName = /\b(?:sl[ui]m[\s-]*flux|slimslux)\b/i;
+const websiteRequest = /\b(?:web\s*site|home\s*page|official site|official link|url|site link)\b/i;
+const projectLinkRequest = /^(?:can you (?:send|share) (?:me )?|(?:send|share|give) me )?(?:the )?(?:slim\s*flux|slumflux|slimslux)(?:'s)?\s+(?:link|site)[?.! ]*$/i;
+
 async function reply(messages, signal) {
-  const local = publicReply(classify(messages.at(-1).content));
+  const question = messages.at(-1).content;
+  const previous = messages.at(-2)?.content || "";
+  const mentionsSlimFlux = slimFluxName.test(question);
+  if ((mentionsSlimFlux && websiteRequest.test(question)) || projectLinkRequest.test(question.trim()) ||
+      (slimFluxName.test(previous) && /^(?:and\s+)?(?:the|its|their)\s+(?:website|site|link|url)\s*[?.!]*$/i.test(question.trim()))) {
+    return { answer: "You can find the SDK overview and documentation on the SlimFlux website.", linksToSlimFlux: true };
+  }
+  const local = publicReply(classify(question));
   if (local) return local;
   const response = await fetch(endpoint, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({messages}), signal});
   if (response.status === 429) throw new ChatServiceError("Too many questions in a short time. Try again in a minute.");
@@ -73,7 +85,10 @@ async function reply(messages, signal) {
   if (employment && /\b(?:i am|i['’]m|i work|my name is|my employer is)\b[^.!?\n]{0,100}\b(?:at nvidia|for nvidia|nemotron|an? (?:ai |language )model)\b/i.test(plain)) {
     return employment;
   }
-  return data;
+  return {
+    ...data,
+    linksToSlimFlux: mentionsSlimFlux || data.sources?.some(source => /^slimflux(?:-|$)/.test(source.section)),
+  };
 }
 
 function ContactDraft({ draft, onCancel }) {
@@ -204,7 +219,10 @@ export default function PortfolioAssistant() {
         role, content: showsDownloads ? downloadReply : content,
       }));
       const result = await reply(history, controller.signal);
-      setMessages([...next, {role: "assistant", content: result.answer, sources: result.sources, showsDownloads: Boolean(result.downloads)}]);
+      setMessages([...next, {
+        role: "assistant", content: result.answer, sources: result.sources,
+        showsDownloads: Boolean(result.downloads), linksToSlimFlux: result.linksToSlimFlux,
+      }]);
       if (result.contact_draft) setInquiry(result.contact_draft);
     } catch (failure) {
       setMessages(previous); setDraft(question);
@@ -227,6 +245,9 @@ export default function PortfolioAssistant() {
           <div className="assistant-turn" data-role={m.role}>
             <span className="assistant-speaker">{m.role === "user" ? "You" : "Gunvanth"}</span>
             {m.role === "assistant" ? <AssistantReply content={m.showsDownloads ? downloadReply : m.content} /> : <p>{m.content}</p>}
+            {m.linksToSlimFlux && (
+              <a className="folio-link" href={slimFlux.website} target="_blank" rel="noopener noreferrer">Visit SlimFlux</a>
+            )}
           </div>
           {m.sources?.length > 0 && <details className="assistant-sources">
             <summary>Portfolio sources</summary>

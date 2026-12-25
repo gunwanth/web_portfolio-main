@@ -1273,6 +1273,7 @@ const sdkAchievement = "I published 11 entry points for video compression, priva
 
 export const slimFlux = {
   name: "SlimFlux",
+  website: "https://slumflux.slimflux.workers.dev/",
   repo: "https://github.com/gunwanth/SlimFlux",
   problem: "A course platform needs to compress large uploads, keep lessons private and serve students on unreliable connections.",
   approach: "I built SlimFlux so JavaScript and TypeScript teams can connect that entire workflow to their own storage and sign-in system.",
