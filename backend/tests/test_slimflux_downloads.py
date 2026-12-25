@@ -20,9 +20,14 @@ class CumulativeDownloads(IsolatedAsyncioTestCase):
     async def test_shared_total_and_failure(self):
         async def get(url):
             name = url.split("/@")[-1]
+            last_week = "/last-week/" in url
+            end = "2026-12-26" if last_week and name.endswith("auth") else (
+                "2026-12-27" if last_week else "2026-12-26"
+            )
             return httpx.Response(200, request=httpx.Request("GET", url), json={
                 "package": "@" + name, "downloads": 601,
-                "start": "2026-12-22", "end": "2026-12-28",
+                "start": "2026-12-21" if last_week else "2026-12-25",
+                "end": end,
             })
 
         client = AsyncMock()
@@ -35,13 +40,16 @@ class CumulativeDownloads(IsolatedAsyncioTestCase):
             result = await assistant.answer_question(
                 assistant.Question(messages=[{"role": "user", "content": "SlimFlux total npm downloads?"}]),
                 Request({"type": "http", "client": ("downloads", 1)}))
-            self.assertIn("4,090 total npm downloads", result["answer"])
-            self.assertIn("December 28, 2026", result["answer"])
+            self.assertIn("4,203 total npm downloads", result["answer"])
+            self.assertIn("December 26, 2026", result["answer"])
             self.assertEqual(await assistant.slimflux_downloads(), result["downloads"])
             self.assertEqual((await npm.download_record())["text"], result["answer"])
-            self.assertEqual(client.get.await_count, 3)
+            self.assertEqual(client.get.await_count, 6)
             model.assert_not_called()
-            clock.now.return_value = datetime(2027, 1, 5, tzinfo=timezone.utc)
-            stale = await npm.download_record()
+            clock.now.return_value = datetime(2027, 1, 6, tzinfo=timezone.utc)
+            client.get.side_effect = httpx.ConnectError("npm offline")
+            with patch.object(npm, "_retry_after", 0):
+                stale = await npm.download_record()
+            self.assertGreater(client.get.await_count, 6)
             self.assertEqual(stale["downloads"], result["downloads"])
             self.assertEqual(stale["text"], result["answer"])

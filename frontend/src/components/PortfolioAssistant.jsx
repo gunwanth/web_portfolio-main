@@ -6,6 +6,7 @@ import AssistantReply from "./AssistantReply";
 import CatRun, { CatIdle, CatPlay } from "./CatRun";
 import { classify, publicReply } from "../lib/portfolioIntent";
 import { saveSlimFluxDownloads } from "../lib/slimFluxDownloads";
+import useSlimFluxDownloads from "../hooks/useSlimFluxDownloads";
 
 const poses = ["sit", "lie", "nap"];
 const games = ["wave", "pounce", "butterfly"];
@@ -123,6 +124,10 @@ function ContactDraft({ draft, onCancel }) {
 export default function PortfolioAssistant() {
   const [open,setOpen] = useState(false);
   const [messages,setMessages] = useState([]);
+  const downloadReply = useSlimFluxDownloads({
+    enabled: open && messages.some(message => message.showsDownloads),
+    bold: true,
+  });
   const [draft,setDraft] = useState("");
   const [busy,setBusy] = useState(false);
   const [error,setError] = useState("");
@@ -195,9 +200,11 @@ export default function PortfolioAssistant() {
     pending.current = controller;
     const timer = setTimeout(() => controller.abort(), 90000);
     try {
-      const history = next.slice(-7).map(({role, content}) => ({role, content}));
+      const history = next.slice(-7).map(({role, content, showsDownloads}) => ({
+        role, content: showsDownloads ? downloadReply : content,
+      }));
       const result = await reply(history, controller.signal);
-      setMessages([...next, {role: "assistant", content: result.answer, sources: result.sources}]);
+      setMessages([...next, {role: "assistant", content: result.answer, sources: result.sources, showsDownloads: Boolean(result.downloads)}]);
       if (result.contact_draft) setInquiry(result.contact_draft);
     } catch (failure) {
       setMessages(previous); setDraft(question);
@@ -219,7 +226,7 @@ export default function PortfolioAssistant() {
         {messages.map((m,i) => <div key={i}>
           <div className="assistant-turn" data-role={m.role}>
             <span className="assistant-speaker">{m.role === "user" ? "You" : "Gunvanth"}</span>
-            {m.role === "assistant" ? <AssistantReply content={m.content} /> : <p>{m.content}</p>}
+            {m.role === "assistant" ? <AssistantReply content={m.showsDownloads ? downloadReply : m.content} /> : <p>{m.content}</p>}
           </div>
           {m.sources?.length > 0 && <details className="assistant-sources">
             <summary>Portfolio sources</summary>
