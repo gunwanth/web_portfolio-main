@@ -1,7 +1,6 @@
 const backend = (process.env.REACT_APP_BACKEND_URL || "").trim().replace(/\/+$/, "");
 const endpoint = backend + "/api/slimflux/downloads";
-const cacheKey = "slimflux.lifetime.v1";
-const initial = { end: "2026-12-25", total: 2452 };
+const cacheKey = "slimflux.lifetime.v2";
 const listeners = new Set();
 const refreshInterval = 60000;
 let timer;
@@ -11,8 +10,8 @@ let nextCheck = 0;
 function valid(stats) {
   const end = new Date(stats?.end);
   return typeof stats?.end === "string" && Number.isFinite(end.getTime())
-    && end.toISOString().slice(0, 10) === stats.end && stats.end >= initial.end
-    && Number.isSafeInteger(stats.total) && stats.total >= initial.total;
+    && end.toISOString().slice(0, 10) === stats.end
+    && Number.isSafeInteger(stats.total) && stats.total >= 0;
 }
 
 function cached() {
@@ -20,14 +19,14 @@ function cached() {
     const stats = JSON.parse(localStorage.getItem(cacheKey));
     if (valid(stats)) return stats;
   } catch { /* Storage may be disabled. */ }
-  return initial;
+  return null;
 }
 
 let latest = cached();
 
 export function saveSlimFluxDownloads(stats) {
-  if (!valid(stats) || stats.end < latest.end ||
-      (stats.end === latest.end && stats.total === latest.total)) return;
+  if (!valid(stats) || (latest && (stats.end < latest.end ||
+      (stats.end === latest.end && stats.total === latest.total)))) return;
   latest = { end: stats.end, total: stats.total };
   try { localStorage.setItem(cacheKey, JSON.stringify(latest)); } catch { /* Keep in memory. */ }
   listeners.forEach(listener => listener(latest));
@@ -53,6 +52,7 @@ function syncStorage(event) {
 }
 
 export function formatSlimFluxDownloads(stats, bold = false) {
+  if (!stats) return "";
   const date = new Date(stats.end).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
   const count = `${stats.total.toLocaleString("en-US")} total npm downloads`;
   return `${bold ? `**${count}**` : count} across three packages as of ${date}.`;

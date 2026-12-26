@@ -216,12 +216,13 @@ export default function PortfolioAssistant() {
     const timer = setTimeout(() => controller.abort(), 90000);
     try {
       const history = next.slice(-7).map(({role, content, showsDownloads}) => ({
-        role, content: showsDownloads ? downloadReply : content,
+        role, content: showsDownloads && downloadReply ? downloadReply : content,
       }));
       const result = await reply(history, controller.signal);
       setMessages([...next, {
         role: "assistant", content: result.answer, sources: result.sources,
-        showsDownloads: Boolean(result.downloads), linksToSlimFlux: result.linksToSlimFlux,
+        showsDownloads: Boolean(result.downloads || result.sources?.some(source => source.section === "slimflux-downloads")),
+        linksToSlimFlux: result.linksToSlimFlux,
       }]);
       if (result.contact_draft) setInquiry(result.contact_draft);
     } catch (failure) {
@@ -244,7 +245,7 @@ export default function PortfolioAssistant() {
         {messages.map((m,i) => <div key={i}>
           <div className="assistant-turn" data-role={m.role}>
             <span className="assistant-speaker">{m.role === "user" ? "You" : "Gunvanth"}</span>
-            {m.role === "assistant" ? <AssistantReply content={m.showsDownloads ? downloadReply : m.content} /> : <p>{m.content}</p>}
+            {m.role === "assistant" ? <AssistantReply content={m.showsDownloads && downloadReply ? downloadReply : m.content} /> : <p>{m.content}</p>}
             {m.linksToSlimFlux && (
               <a className="folio-link" href={slimFlux.website} target="_blank" rel="noopener noreferrer">Visit SlimFlux</a>
             )}

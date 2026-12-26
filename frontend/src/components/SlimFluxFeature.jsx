@@ -78,7 +78,7 @@ export default function SlimFluxFeature() {
         <h2 id="slimflux-heading">{slimFlux.name}</h2>
         <p>{slimFlux.problem}</p>
         <p>{slimFlux.approach}</p>
-        <p>{downloads}</p>
+        {downloads && <p>{downloads}</p>}
         <div className="slimflux-links">
           <a className="folio-link" href={slimFlux.website}>Visit SlimFlux <ArrowUpRight size={15} aria-hidden="true" /></a>
           <a className="folio-link" href={slimFlux.repo}>GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>

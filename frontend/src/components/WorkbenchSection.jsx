@@ -27,7 +27,7 @@ export default function WorkbenchSection({ onOpenWikiScreen }) {
       {achievements.map(item => <li key={item.title}>
         <strong><TypedText>{item.title}</TypedText></strong>
         <p><TypedText>{item.description}</TypedText></p>
-        {item.showSlimFluxDownloads && <p><TypedText>{downloads}</TypedText></p>}
+        {item.showSlimFluxDownloads && downloads && <p><TypedText>{downloads}</TypedText></p>}
         {item.url && <a className="folio-link" href={item.url}>View on GitHub <ArrowUpRight size={15} aria-hidden="true" /></a>}
       </li>)}
       {certifications.map(item => <li key={item.name}><TypedText>{`${item.name} · ${item.provider}, ${item.year}`}</TypedText></li>)}

@@ -9,8 +9,7 @@ PACKAGES = ("video-server", "video-auth", "video-playback")
 NAME = re.compile(r"\bslim[\s-]*flux\b", re.I)
 METRIC = re.compile(r"\b(?:down[\s-]*loads?|downloaded|installs?|installations?|installed|npm (?:numbers|stats|statistics|count))\b", re.I)
 _lock = asyncio.Lock()
-INITIAL = (date(2026, 12, 25), (794, 831, 827))
-_verified = INITIAL
+_verified = None
 _last_poll_day = None
 
 
@@ -29,8 +28,6 @@ def asks_downloads(question, previous=""):
 
 
 async def fetch_totals(today, previous):
-    reported, previous_counts = previous
-    counts = list(previous_counts)
     async with httpx.AsyncClient(timeout=5) as client:
         async def get(package, period):
             name = f"@slimflux/{package}"
@@ -48,27 +45,42 @@ async def fetch_totals(today, previous):
         if max(published) >= today:
             raise ValueError("Invalid npm reporting date")
         end = min(published)
-        if end <= reported:
-            return previous
+        if previous:
+            reported, previous_counts = previous
+            if end <= reported:
+                return previous
+            starts = [reported + timedelta(days=1)] * len(PACKAGES)
+            counts = list(previous_counts)
+        else:
+            async def published_since(package):
+                response = await client.get(f"https://registry.npmjs.org/@slimflux%2f{package}")
+                response.raise_for_status()
+                data = response.json()
+                times = data.get("time") if isinstance(data, dict) else None
+                created = times.get("created") if isinstance(times, dict) else None
+                if not isinstance(created, str):
+                    raise ValueError("Missing npm publication date")
+                return date.fromisoformat(created[:10])
 
-        start = reported + timedelta(days=1)
-        while start <= end:
-            through = min(start + timedelta(days=363), end)
+            starts = await asyncio.gather(*(published_since(package) for package in PACKAGES))
+            counts = [0] * len(PACKAGES)
 
-            async def count(package, window):
+        async def count(package, window, start, total):
+            while start <= end:
+                through = min(start + timedelta(days=363), end)
                 period = f"{start}:{through}"
                 data = window
                 if data["start"] != str(start) or data["end"] != str(through):
                     data = await get(package, period)
                 if data["start"] != str(start) or data["end"] != str(through):
                     raise ValueError("Incomplete npm counts")
-                return data["downloads"]
+                total += data["downloads"]
+                start = through + timedelta(days=1)
+            return total
 
-            increments = await asyncio.gather(
-                *(count(package, window) for package, window in zip(PACKAGES, windows))
-            )
-            counts = [total + increment for total, increment in zip(counts, increments)]
-            start = through + timedelta(days=1)
+        counts = await asyncio.gather(
+            *(count(*args) for args in zip(PACKAGES, windows, starts, counts))
+        )
     return end, counts
 
 
@@ -76,21 +88,27 @@ async def download_stats():
     global _verified, _last_poll_day
     async with _lock:
         today = datetime.now(timezone.utc).date()
-        if _verified[0] < today - timedelta(days=1) and _last_poll_day != today:
+        needs_refresh = _verified is None or _verified[0] < today - timedelta(days=1)
+        if needs_refresh and _last_poll_day != today:
             _last_poll_day = today
             try:
-                _verified = await asyncio.wait_for(fetch_totals(today, _verified), timeout=7)
+                _verified = await asyncio.wait_for(fetch_totals(today, _verified), timeout=10)
             except (httpx.HTTPError, asyncio.TimeoutError, ValueError):
                 pass
+        if _verified is None:
+            return None
         reported, counts = _verified
     return {"end": str(reported), "total": sum(counts), "packages": dict(zip(PACKAGES, counts))}
 
 
 async def download_record():
     stats = await download_stats()
-    reported = date.fromisoformat(stats["end"])
-    text = (f"SlimFlux has **{stats['total']:,} total npm downloads** across my three packages "
-            f"as of {reported:%B} {reported.day}, {reported.year}.")
+    if stats is None:
+        text = "I couldn’t verify SlimFlux’s npm download count right now."
+    else:
+        reported = date.fromisoformat(stats["end"])
+        text = (f"SlimFlux has **{stats['total']:,} total npm downloads** across my three packages "
+                f"as of {reported:%B} {reported.day}, {reported.year}.")
     return {"id": "home/slimflux-downloads", "title": "SlimFlux total npm downloads",
             "source": "home", "section": "slimflux-downloads", "match": "npm", "text": text,
             "downloads": stats}

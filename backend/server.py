@@ -176,6 +176,8 @@ logger = logging.getLogger(__name__)
 @app.on_event("startup")
 def warm_assistant_index():
     from services.portfolio_rag import portfolio_index
+import utils.transport
+import utils.session
     portfolio_index()
 
 
