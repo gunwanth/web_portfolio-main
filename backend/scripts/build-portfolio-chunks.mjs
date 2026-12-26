@@ -112,7 +112,7 @@ for (const [section, label, items] of skillCategories) {
 }
 
 add("home", slimFlux.name, "slimflux",
-  [slimFlux.problem, slimFlux.approach, slimFlux.achievement, slimFlux.repo,
+  [slimFlux.problem, slimFlux.approach, slimFlux.achievement, slimFlux.website, slimFlux.repo,
     ...slimFlux.stages.flatMap(stage => [stage.text, stage.note].filter(Boolean))].join(" "));
 const playback = slimFlux.packages.find(pkg => pkg.requests);
 add("home", "SlimFlux HLS video on demand and CDN playback", "slimflux-playback",
