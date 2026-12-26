@@ -2,7 +2,6 @@
 import asyncio
 import re
 from datetime import date, datetime, timedelta, timezone
-from time import monotonic
 
 import httpx
 
@@ -10,9 +9,9 @@ PACKAGES = ("video-server", "video-auth", "video-playback")
 NAME = re.compile(r"\bslim[\s-]*flux\b", re.I)
 METRIC = re.compile(r"\b(?:down[\s-]*loads?|downloaded|installs?|installations?|installed|npm (?:numbers|stats|statistics|count))\b", re.I)
 _lock = asyncio.Lock()
-INITIAL = (date(2026, 12, 24), (775, 814, 811))
+INITIAL = (date(2026, 12, 25), (794, 831, 827))
 _verified = INITIAL
-_retry_after = 0
+_last_poll_day = None
 
 
 def asks_downloads(question, previous=""):
@@ -74,15 +73,15 @@ async def fetch_totals(today, previous):
 
 
 async def download_stats():
-    global _verified, _retry_after
-    today = datetime.now(timezone.utc).date()
+    global _verified, _last_poll_day
     async with _lock:
-        if _verified[0] < today - timedelta(days=1) and monotonic() >= _retry_after:
+        today = datetime.now(timezone.utc).date()
+        if _verified[0] < today - timedelta(days=1) and _last_poll_day != today:
+            _last_poll_day = today
             try:
                 _verified = await asyncio.wait_for(fetch_totals(today, _verified), timeout=7)
             except (httpx.HTTPError, asyncio.TimeoutError, ValueError):
                 pass
-            _retry_after = monotonic() + 60
         reported, counts = _verified
     return {"end": str(reported), "total": sum(counts), "packages": dict(zip(PACKAGES, counts))}
 

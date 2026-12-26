@@ -26,13 +26,13 @@ class CumulativeDownloads(IsolatedAsyncioTestCase):
             )
             return httpx.Response(200, request=httpx.Request("GET", url), json={
                 "package": "@" + name, "downloads": 601,
-                "start": "2026-12-21" if last_week else "2026-12-25",
+                "start": "2026-12-21" if last_week else "2026-12-26",
                 "end": end,
             })
 
         client = AsyncMock()
         client.get.side_effect = get
-        with patch.multiple(npm, _verified=npm.INITIAL, _retry_after=0), patch.object(
+        with patch.multiple(npm, _verified=npm.INITIAL, _last_poll_day=None), patch.object(
             npm, "datetime"
         ) as clock, patch("httpx.AsyncClient") as factory, patch.object(assistant, "allow_prompt") as model:
             clock.now.return_value = datetime(2026, 12, 29, tzinfo=timezone.utc)
@@ -40,7 +40,7 @@ class CumulativeDownloads(IsolatedAsyncioTestCase):
             result = await assistant.answer_question(
                 assistant.Question(messages=[{"role": "user", "content": "SlimFlux total npm downloads?"}]),
                 Request({"type": "http", "client": ("downloads", 1)}))
-            self.assertIn("4,203 total npm downloads", result["answer"])
+            self.assertIn("4,255 total npm downloads", result["answer"])
             self.assertIn("December 26, 2026", result["answer"])
             self.assertEqual(await assistant.slimflux_downloads(), result["downloads"])
             self.assertEqual((await npm.download_record())["text"], result["answer"])
@@ -48,8 +48,9 @@ class CumulativeDownloads(IsolatedAsyncioTestCase):
             model.assert_not_called()
             clock.now.return_value = datetime(2027, 1, 6, tzinfo=timezone.utc)
             client.get.side_effect = httpx.ConnectError("npm offline")
-            with patch.object(npm, "_retry_after", 0):
-                stale = await npm.download_record()
-            self.assertGreater(client.get.await_count, 6)
+            stale = await npm.download_record()
+            self.assertEqual(client.get.await_count, 9)
             self.assertEqual(stale["downloads"], result["downloads"])
             self.assertEqual(stale["text"], result["answer"])
+            self.assertEqual(await assistant.slimflux_downloads(), result["downloads"])
+            self.assertEqual(client.get.await_count, 9)

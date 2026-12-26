@@ -1,7 +1,7 @@
 const backend = (process.env.REACT_APP_BACKEND_URL || "").trim().replace(/\/+$/, "");
 const endpoint = backend + "/api/slimflux/downloads";
 const cacheKey = "slimflux.lifetime.v1";
-const initial = { end: "2026-12-24", total: 2400 };
+const initial = { end: "2026-12-25", total: 2452 };
 const listeners = new Set();
 const refreshInterval = 60000;
 let timer;
